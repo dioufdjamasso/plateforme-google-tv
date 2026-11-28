@@ -846,6 +846,30 @@ button, label {
     font-weight: 900;
     color: #ffe21c;
   }
+  .card-display {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 9px;
+  padding: 8px 11px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 9px;
+  background: rgba(255,255,255,.10);
+}
+
+.card-label {
+  color: white;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.card-number {
+  color: white;
+  font-family: monospace;
+  font-size: 14px;
+  font-weight: 800;
+  }
 </style>
 </head>
 
@@ -943,6 +967,10 @@ function checkDemoCode() {
     <span>Vue</span>
 <span id="viewCount">0</span>
   </span>
+      <div class="card-display">
+  <span class="card-label">CARTE</span>
+  <span class="card-number">679*************00</span>
+      </div>
     </div>
 
     <button onclick="navigator.clipboard.writeText(CONFIG.phone)">
