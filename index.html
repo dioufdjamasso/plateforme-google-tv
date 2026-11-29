@@ -125,15 +125,16 @@ button:active {
 }
 
 .account-details {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-top: 14px;
-  padding: 11px 9px;
-  background: rgba(0,20,90,.35);
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: 16px;
-  min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    padding: 14px 12px;
+    background: linear-gradient(135deg, #102c55, #071a36);
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 16px;
+    box-shadow: 0 5px 15px rgba(0,0,0,.18);
+    min-width: 0;
 }
 
 .account-info {
@@ -864,12 +865,17 @@ button, label {
   letter-spacing: 2px;
 }
 
-.card-number {
-  color: white;
-  font-family: monospace;
-  font-size: 14px;
-  font-weight: 800;
-  }
+.account-details .card-number {
+    color: white;
+    background: transparent;
+    border: none;
+    padding: 3px 0;
+    text-align: left;
+    font-family: monospace;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
 </style>
 </head>
 
@@ -969,7 +975,18 @@ function checkDemoCode() {
   </span>
       <div class="card-display">
   <span class="card-label">CARTE</span>
-  <span class="card-number">679*************00</span>
+
+  <button type="button"
+    class="card-number"
+    id="demoCardNumber"
+    data-masked="679*************00"
+    data-full="67912345678901234500">
+    679*************00
+  </button>
+
+  <small style="color:#cbdcff;font-size:10px;">
+    Appuyez pour afficher ou masquer
+  </small>
       </div>
     </div>
 
@@ -1559,6 +1576,19 @@ function showInfo(title, message) {
 
   document.getElementById("modal").style.display = "flex";
 
+}
+const card = document.getElementById("demoCardNumber");
+
+if (card) {
+    card.addEventListener("click", function () {
+        const showing = this.dataset.showing === "true";
+
+        this.textContent = showing
+            ? this.dataset.masked
+            : this.dataset.full;
+
+        this.dataset.showing = showing ? "false" : "true";
+    });
 }
 
 function closeModal() {
