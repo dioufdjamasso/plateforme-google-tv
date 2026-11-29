@@ -510,9 +510,10 @@ select option {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 27px;
+    font-size: 16px;
     font-weight: bold;
-  }
+    border: none;
+}
   .generic-yellow-mark {
     width: 55px;
     height: 55px;
@@ -1360,11 +1361,16 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
     Wave
   </button>
 
-  <button class="method" data-method="MTN MoMo" onclick="selectMethod(this)">
+  <button class="method" data-method="MTN" onclick="selectMethod(this)">
+    <div class="method-icon">
+        <span class="generic-yellow-mark" aria-hidden="true">MTN</span>
+    </div>
+    MTN
+  </button>
     <div class="method-icon">
       <span class="generic-yellow-mark" aria-hidden="true">◆</span>
     </div>
-    Momo
+    MTN
   </button>
 
   <button class="method" data-method="Orange Money" onclick="selectMethod(this)">
