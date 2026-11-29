@@ -951,11 +951,34 @@ letter-spacing: 0.5px;
     margin-bottom: 5px !important;
 }
 
-/* REDUIRE LE CADRE VUE */
-.phone-view-badge {
-    margin-top: 3px !important;
-    padding: 3px 8px !important;
+/* CADRE NUMERO DE CARTE : FORMAT LONG */
+.card-display {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin-top: 8px !important;
+    padding: 10px 12px !important;
+    border-radius: 8px !important;
+    min-height: 48px !important;
+}
+
+/* TITRE DU NUMERO */
+.card-label {
     font-size: 10px !important;
+    letter-spacing: 1.5px !important;
+    margin-bottom: 5px !important;
+}
+
+/* CHIFFRES STYLE CARTE BANCAIRE */
+.account-details .card-number {
+    font-family: "OCR A Std", "OCR B", "Courier New", monospace !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: 2px !important;
+    white-space: nowrap !important;
+    padding: 3px 0 !important;
 }
 
 /* REDUIRE LE CADRE CARTE */
