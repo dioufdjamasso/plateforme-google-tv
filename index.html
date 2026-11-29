@@ -484,16 +484,22 @@ select option {
 }
 
 .method-icon {
-  width: 55px;
-  height: 55px;
-  margin: auto auto 7px;
-  border-radius: 50%;
-  background: #0879e8;
-  display: grid;
-  place-items: center;
-  font-size: 12px;
-  font-weight: bold;
-  color: white;
+   width: 55px;
+   height: 55px;
+   margin: auto auto 7px;
+   border-radius: 12px;
+   background: transparent !important;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   overflow: hidden;
+}
+
+.method-icon img {
+   width: 100%;
+   height: 100%;
+   object-fit: contain;
+   display: block;
 }
 
 .method:nth-child(2) .method-icon {
