@@ -501,7 +501,30 @@ select option {
    object-fit: contain;
    display: block;
 }
-
+.generic-yellow-mark {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #ffcc00;
+    color: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    font-weight: bold;
+  }
+  .generic-yellow-mark {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #ffcc00;
+    color: #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 27px;
+    font-weight: bold;
+  }
 .method:nth-child(2) .method-icon {
   background: #f2c600;
   color: #06417c;
@@ -1332,14 +1355,14 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
 
   <button class="method selected" data-method="Wave" onclick="selectMethod(this)">
     <div class="method-icon">
-      <img src="./vague.jpg" alt="Wave">
+      <span class="wave-mark" aria-hidden="true">W</span>
     </div>
     Wave
   </button>
 
   <button class="method" data-method="MTN MoMo" onclick="selectMethod(this)">
     <div class="method-icon">
-      <img src="./montagne.jpg" alt="MTN">
+      <span class="generic-yellow-mark" aria-hidden="true">◆</span>
     </div>
     Momo
   </button>
