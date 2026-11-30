@@ -1683,45 +1683,61 @@ function setPercent(percent) {
 function simulateWithdrawal() {
     const phone = document.getElementById("phoneNumber").value.trim();
     const amount = Number(document.getElementById("withdrawAmount").value);
-    const status = document.getElementById("withdrawStatus");
+    const overlay = document.getElementById("transactionOverlay");
+    const content = document.getElementById("transactionContent");
     const button = document.querySelector(".withdraw-button");
 
     if (!phone) {
-        status.textContent = "Veuillez saisir un numéro de téléphone.";
+        alert("Veuillez saisir un numéro de téléphone.");
         return;
     }
 
     if (!Number.isFinite(amount) || amount <= 0) {
-        status.textContent = "Veuillez saisir un montant valide.";
+        alert("Veuillez saisir un montant valide.");
         return;
     }
 
     if (amount > balance) {
-        status.textContent = "Solde insuffisant.";
+        alert("Solde insuffisant.");
         return;
     }
 
     button.disabled = true;
 
-    status.style.color = "white";
-    status.style.fontWeight = "bold";
+    overlay.style.display = "flex";
 
-    status.innerHTML = `
+    content.innerHTML = `
         <div class="transaction-loader"></div>
-        <strong>VÉRIFICATION DE LA DEMANDE...</strong>
-        <br>Veuillez patienter...
+        <h3>VÉRIFICATION DE LA DEMANDE...</h3>
+        <p>Veuillez patienter quelques instants.</p>
     `;
 
     setTimeout(() => {
-        status.style.color = "#ff3333";
-        status.style.fontWeight = "bold";
+        content.innerHTML = `
+            <h3 style="color:#ff4444;">
+                Désolé, votre transaction n’a pas pu aboutir.
+            </h3>
 
-        status.textContent =
-            "Désolé, votre transaction n’a pas pu aboutir. " +
-            "Veuillez contacter le service d’assistance officiel afin de connaître les démarches nécessaires à la finalisation de votre demande.";
+            <p style="margin-top:18px;">
+                Veuillez contacter le service d’assistance officiel
+                afin de connaître les démarches nécessaires
+                à la finalisation de votre demande.
+            </p>
+
+            <button onclick="fermerTransaction()"
+                style="margin-top:25px;padding:12px 25px;
+                border:0;border-radius:8px;background:white;
+                color:#092b59;font-weight:bold;">
+                Fermer
+            </button>
+        `;
 
         button.disabled = false;
     }, 7000);
+}
+
+function fermerTransaction() {
+    document.getElementById("transactionOverlay").style.display = "none";
 }
 
 function renderWithdrawalHistory() {
