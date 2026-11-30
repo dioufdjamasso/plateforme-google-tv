@@ -1502,11 +1502,20 @@ function formatMoney(value) {
     maximumFractionDigits: 2
   });
 }
+function formatXofBold(value) {
+    const chiffres = "0123456789";
+    const gras = "𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗";
 
+    return Math.round(Number(value))
+        .toLocaleString("fr-FR")
+        .replace(/[0-9]/g, chiffre =>
+            gras[chiffres.indexOf(chiffre)]
+        );
+  }
 function updateBalance() {
 
   document.getElementById("homeBalanceValue").textContent =
-    formatMoney(balance);
+    formatXofBold(balance);
 
   document.getElementById("withdrawBalance").textContent =
     formatMoney(balance);
