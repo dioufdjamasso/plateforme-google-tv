@@ -1503,14 +1503,9 @@ function formatMoney(value) {
   });
 }
 function formatXofBold(value) {
-    const chiffres = "0123456789";
-    const gras = "𝟎𝟏𝟐𝟑𝟒𝟓𝟔𝟕𝟖𝟗";
-
     return Math.round(Number(value))
         .toLocaleString("fr-FR")
-        .replace(/[0-9]/g, chiffre =>
-            gras[chiffres.indexOf(chiffre)]
-        );
+        .replace(/[\u202F\u00A0]/g, " ");
   }
 function updateBalance() {
 
