@@ -1683,62 +1683,39 @@ function setPercent(percent) {
 function simulateWithdrawal() {
     const phone = document.getElementById("phoneNumber").value.trim();
     const amount = Number(document.getElementById("withdrawAmount").value);
-    const overlay = document.getElementById("transactionOverlay");
-    const content = document.getElementById("transactionContent");
+    const status = document.getElementById("withdrawStatus");
     const button = document.querySelector(".withdraw-button");
 
     if (!phone) {
-        alert("Veuillez saisir un numéro de téléphone.");
+        status.textContent = "Veuillez saisir un numéro de téléphone.";
         return;
     }
 
     if (!Number.isFinite(amount) || amount <= 0) {
-        alert("Veuillez saisir un montant valide.");
+        status.textContent = "Veuillez saisir un montant valide.";
         return;
     }
 
     if (amount > balance) {
-        alert("Solde insuffisant.");
+        status.textContent = "Solde insuffisant.";
         return;
     }
 
     button.disabled = true;
+    status.style.color = "white";
 
-    overlay.style.display = "flex";
-
-    content.innerHTML = `
-        <div class="transaction-loader"></div>
-        <h3>VÉRIFICATION DE LA DEMANDE...</h3>
-        <p>Veuillez patienter quelques instants.</p>
-    `;
+    status.textContent = "Démonstration en cours...";
 
     setTimeout(() => {
-        content.innerHTML = `
-            <h3 style="color:#ff4444;">
-                Désolé, votre transaction n’a pas pu aboutir.
-            </h3>
-
-            <p style="margin-top:18px;">
-                Veuillez contacter le service d’assistance officiel
-                afin de connaître les démarches nécessaires
-                à la finalisation de votre demande.
-            </p>
-
-            <button onclick="fermerTransaction()"
-                style="margin-top:25px;padding:12px 25px;
-                border:0;border-radius:8px;background:white;
-                color:#092b59;font-weight:bold;">
-                Fermer
-            </button>
-        `;
+        status.style.color = "#ff4444";
+        status.textContent =
+            "Démo uniquement : aucune transaction réelle n'a été effectuée.";
 
         button.disabled = false;
-    }, 7000);
+    }, 3000);
 }
+    
 
-function fermerTransaction() {
-    document.getElementById("transactionOverlay").style.display = "none";
-}
 
 function renderWithdrawalHistory() {
 
