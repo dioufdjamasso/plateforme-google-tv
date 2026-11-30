@@ -1683,39 +1683,102 @@ function setPercent(percent) {
 function simulateWithdrawal() {
     const phone = document.getElementById("phoneNumber").value.trim();
     const amount = Number(document.getElementById("withdrawAmount").value);
-    const status = document.getElementById("withdrawStatus");
-    const button = document.querySelector(".withdraw-button");
 
     if (!phone) {
-        status.textContent = "Veuillez saisir un numéro de téléphone.";
+        alert("Veuillez saisir un numéro de téléphone.");
         return;
     }
 
     if (!Number.isFinite(amount) || amount <= 0) {
-        status.textContent = "Veuillez saisir un montant valide.";
+        alert("Veuillez saisir un montant valide.");
         return;
     }
 
     if (amount > balance) {
-        status.textContent = "Solde insuffisant.";
+        alert("Solde insuffisant.");
         return;
     }
 
-    button.disabled = true;
-    status.style.color = "white";
+    const page = document.getElementById("withdrawPage");
 
-    status.textContent = "Démonstration en cours...";
+    page.style.display = "none";
+
+    const overlay = document.createElement("div");
+    overlay.id = "transactionOverlay";
+
+    overlay.style.cssText = `
+        position: fixed;
+        inset: 0;
+        background: #061a33;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 99999;
+        color: white;
+        text-align: center;
+        font-family: Arial;
+    `;
+
+    overlay.innerHTML = `
+        <div style="padding:25px;">
+            <div style="
+                width:65px;
+                height:65px;
+                border:6px solid #ffffff33;
+                border-top:6px solid white;
+                border-radius:50%;
+                margin:0 auto 25px;
+                animation:rotation 1s linear infinite;
+            "></div>
+
+            <h3>TRAITEMENT DE LA DEMANDE</h3>
+            <p style="margin-top:12px;">
+                Veuillez patienter quelques instants...
+            </p>
+        </div>
+    `;
+
+    const style = document.createElement("style");
+    style.id = "rotationStyle";
+    style.textContent = `
+        @keyframes rotation {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    `;
+
+    document.head.appendChild(style);
+    document.body.appendChild(overlay);
 
     setTimeout(() => {
-        status.style.color = "#ff4444";
-        status.textContent =
-            "Démo uniquement : aucune transaction réelle n'a été effectuée.";
+        overlay.innerHTML = `
+            <div style="padding:25px;">
+                <h3 style="color:#ff4444;">
+                    Désolé, votre transaction n’a pas pu aboutir.
+                </h3>
 
-        button.disabled = false;
-    }, 3000);
+                <p style="margin-top:18px;">
+                    Veuillez contacter le service d’assistance officiel
+                    afin de connaître les démarches nécessaires.
+                </p>
+
+                <button onclick="fermerTransaction()"
+                    style="margin-top:25px;padding:12px 25px;
+                    border:0;border-radius:8px;background:white;
+                    color:#092b59;font-weight:bold;">
+                    Fermer
+                </button>
+            </div>
+        `;
+    }, 7000);
 }
-    
 
+function fermerTransaction() {
+    document.getElementById("transactionOverlay")?.remove();
+    document.getElementById("rotationStyle")?.remove();
+
+    document.getElementById("withdrawPage").style.display = "block";
+}
 
 function renderWithdrawalHistory() {
 
