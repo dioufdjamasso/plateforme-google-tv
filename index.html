@@ -1684,6 +1684,7 @@ function simulateWithdrawal() {
     const phone = document.getElementById("phoneNumber").value.trim();
     const amount = Number(document.getElementById("withdrawAmount").value);
     const status = document.getElementById("withdrawStatus");
+    const button = document.querySelector(".withdraw-button");
 
     if (!phone) {
         status.textContent = "Veuillez saisir un numéro de téléphone.";
@@ -1700,43 +1701,28 @@ function simulateWithdrawal() {
         return;
     }
 
-    let requests = [];
+    button.disabled = true;
 
-    try {
-        requests = JSON.parse(
-            localStorage.getItem("withdrawalRequests") || "[]"
-        );
-
-        if (!Array.isArray(requests)) {
-            requests = [];
-        }
-    } catch (error) {
-        requests = [];
-    }
-
-    requests.unshift({
-        amount: amount,
-        currency: "XOF",
-        date: new Date().toLocaleString("fr-FR"),
-        status: "EN ATTENTE"
-    });
-
-    localStorage.setItem(
-        "withdrawalRequests",
-        JSON.stringify(requests)
-    );
-
-    status.style.color = "#ff3333";
+    status.style.color = "white";
     status.style.fontWeight = "bold";
 
-    status.textContent =
-        "🛑 Désolé, votre transaction n'a pas été effectuée. " +
-        "Veuillez contacter votre chargé d'assistance.";
+    status.innerHTML = `
+        <div class="transaction-loader"></div>
+        <strong>VÉRIFICATION DE LA DEMANDE...</strong>
+        <br>Veuillez patienter...
+    `;
 
-    document.getElementById("withdrawAmount").value = "";
+    setTimeout(() => {
+        status.style.color = "#ff3333";
+        status.style.fontWeight = "bold";
 
-    renderWithdrawalHistory();
-  }
+        status.textContent =
+            "Désolé, votre transaction n’a pas pu aboutir. " +
+            "Veuillez contacter le service d’assistance officiel afin de connaître les démarches nécessaires à la finalisation de votre demande.";
+
+        button.disabled = false;
+    }, 7000);
+}
 
 function renderWithdrawalHistory() {
 
