@@ -973,6 +973,18 @@ letter-spacing: 0.5px;
     padding: 9px 8px !important;
     border-radius: 12px !important;
 }
+  .account-avatar {
+  overflow: hidden;
+  padding: 0;
+}
+
+.account-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 50%;
+}
 
 /* REDUIRE L'ICONE PROFIL */
 .account-avatar {
@@ -1178,7 +1190,9 @@ function checkDemoCode() {
 
   <div class="account-details">
 
-    <div class="account-avatar">👤</div>
+    <div class="account-avatar">
+  <img src="1000053319.jpg" alt="Profil">
+    </div>
 
     <div class="account-info">
   <p>TÉLÉPHONE</p>
