@@ -1435,12 +1435,70 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
   </div>
   <label class="field-label">Numéro de Téléphone</label>
 
-  <input
+  <select id="countryCode" class="input-box">
+    <option value="">Choisissez votre pays</option>
+    <option value="+229">Bénin (+229)</option>
+    <option value="+225">Côte d'Ivoire (+225)</option>
+    <option value="+226">Burkina Faso (+226)</option>
+    <option value="+223">Mali (+223)</option>
+    <option value="+221">Sénégal (+221)</option>
+    <option value="+228">Togo (+228)</option>
+    <option value="+227">Niger (+227)</option>
+    <option value="+224">Guinée (+224)</option>
+    <option value="+245">Guinée-Bissau (+245)</option>
+    <option value="+238">Cap-Vert (+238)</option>
+    <option value="+220">Gambie (+220)</option>
+    <option value="+232">Sierra Leone (+232)</option>
+    <option value="+231">Liberia (+231)</option>
+    <option value="+233">Ghana (+233)</option>
+    <option value="+234">Nigeria (+234)</option>
+    <option value="+237">Cameroun (+237)</option>
+    <option value="+235">Tchad (+235)</option>
+    <option value="+236">République centrafricaine (+236)</option>
+    <option value="+241">Gabon (+241)</option>
+    <option value="+242">Congo (+242)</option>
+    <option value="+243">RD Congo (+243)</option>
+    <option value="+240">Guinée équatoriale (+240)</option>
+    <option value="+239">São Tomé-et-Príncipe (+239)</option>
+    <option value="+27">Afrique du Sud (+27)</option>
+    <option value="+266">Lesotho (+266)</option>
+    <option value="+268">Eswatini (+268)</option>
+    <option value="+267">Botswana (+267)</option>
+    <option value="+264">Namibie (+264)</option>
+    <option value="+260">Zambie (+260)</option>
+    <option value="+263">Zimbabwe (+263)</option>
+    <option value="+258">Mozambique (+258)</option>
+    <option value="+265">Malawi (+265)</option>
+    <option value="+255">Tanzanie (+255)</option>
+    <option value="+254">Kenya (+254)</option>
+    <option value="+256">Ouganda (+256)</option>
+    <option value="+250">Rwanda (+250)</option>
+    <option value="+257">Burundi (+257)</option>
+    <option value="+211">Soudan du Sud (+211)</option>
+    <option value="+249">Soudan (+249)</option>
+    <option value="+20">Égypte (+20)</option>
+    <option value="+218">Libye (+218)</option>
+    <option value="+216">Tunisie (+216)</option>
+    <option value="+213">Algérie (+213)</option>
+    <option value="+212">Maroc (+212)</option>
+    <option value="+222">Mauritanie (+222)</option>
+    <option value="+252">Somalie (+252)</option>
+    <option value="+253">Djibouti (+253)</option>
+    <option value="+291">Érythrée (+291)</option>
+    <option value="+251">Éthiopie (+251)</option>
+    <option value="+269">Comores (+269)</option>
+    <option value="+261">Madagascar (+261)</option>
+    <option value="+230">Maurice (+230)</option>
+    <option value="+244">Angola (+244)</option>
+    <option value="+239">São Tomé-et-Príncipe (+239)</option>
+</select>
+
+<input
     type="tel"
     id="phoneNumber"
     class="input-box phone-input"
-    placeholder="Votre numéro de téléphone"
-  >
+    placeholder="Entrez votre numéro sans indicatif"
+>
 
   <div class="notice">
     <span class="notice-icon">ⓘ</span>
@@ -1695,17 +1753,32 @@ function setPercent(percent) {
 ===================================== */
 
 function simulateWithdrawal() {
-    const phone = document.getElementById("phoneNumber").value.trim();
+    const countryCode = document.getElementById("countryCode").value;
+const localPhone = document.getElementById("phoneNumber").value.trim();
+const phone = countryCode + localPhone;
     const amount = Number(document.getElementById("withdrawAmount").value);
+    const overlay = document.getElementById("transactionOverlay");
+    const content = document.getElementById("transactionContent");
+    const button = document.querySelector(".withdraw-button");
 
-    if (!phone) {
+    if (!countryCode || !localPhone) {
         alert("Veuillez saisir un numéro de téléphone.");
         return;
     }
 
     if (!Number.isFinite(amount) || amount <= 0) {
-        alert("Veuillez saisir un montant valide.");
-        return;
+    const amountInput = document.getElementById("withdrawAmount");
+
+    amountInput.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    amountInput.focus();
+    amountInput.style.border = "2px solid red";
+    amountInput.placeholder = "⚠️ Veuillez entrer le montant";
+
+    return;
     }
 
     if (amount > balance) {
@@ -1713,77 +1786,86 @@ function simulateWithdrawal() {
         return;
     }
 
-    const page = document.getElementById("withdrawPage");
+    const date = new Date();
 
-    page.style.display = "none";
+    const dateText = date.toLocaleDateString("fr-FR");
+    const timeText = date.toLocaleTimeString("fr-FR");
 
-    const overlay = document.createElement("div");
-    overlay.id = "transactionOverlay";
+    button.disabled = true;
+    overlay.style.display = "flex";
 
-    overlay.style.cssText = `
-        position: fixed;
-        inset: 0;
-        background: #061a33;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        z-index: 99999;
-        color: white;
-        text-align: center;
-        font-family: Arial;
+    content.innerHTML = `
+        <div class="transaction-loader"></div>
+        <h3>VÉRIFICATION DE LA DEMANDE...</h3>
+        <p>Veuillez patienter quelques instants.</p>
     `;
-
-    overlay.innerHTML = `
-        <div style="padding:25px;">
-            <div style="
-                width:65px;
-                height:65px;
-                border:6px solid #ffffff33;
-                border-top:6px solid white;
-                border-radius:50%;
-                margin:0 auto 25px;
-                animation:rotation 1s linear infinite;
-            "></div>
-
-            <h3>TRAITEMENT DE LA DEMANDE</h3>
-            <p style="margin-top:12px;">
-                Veuillez patienter quelques instants...
-            </p>
-        </div>
-    `;
-
-    const style = document.createElement("style");
-    style.id = "rotationStyle";
-    style.textContent = `
-        @keyframes rotation {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-    `;
-
-    document.head.appendChild(style);
-    document.body.appendChild(overlay);
 
     setTimeout(() => {
-        overlay.innerHTML = `
-            <div style="padding:25px;">
-                <h3 style="color:#ff4444;">
-                    Désolé, votre transaction n’a pas pu aboutir.
-                </h3>
 
-                <p style="margin-top:18px;">
-                    Votre transaction a été mise en attente, veuillez contacter votre leader résoudre les frais de finalisation pour l'arrivée des fonds sur votre numéro
-                </p>
-
-                <button onclick="fermerTransaction()"
-                    style="margin-top:25px;padding:12px 25px;
-                    border:0;border-radius:8px;background:white;
-                    color:#092b59;font-weight:bold;">
-                    Fermer
-                </button>
+        content.innerHTML = `
+            <div style="
+                width:75px;
+                height:75px;
+                margin:10px auto 20px;
+                border-radius:50%;
+                background:#e32636;
+                color:white;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                font-size:45px;
+                font-weight:bold;">
+                ×
             </div>
+
+            <h3 style="color:#e32636;">
+                TRANSFERT EN ATTENTE
+            </h3>
+
+            <p style="margin:12px 0;">
+                ${amount.toLocaleString("fr-FR")} XOF
+            </p>
+
+            <button onclick="afficherDetailsRetrait()"
+                style="padding:13px 25px;
+                border:0;border-radius:9px;
+                background:#075bf5;color:white;
+                font-weight:bold;">
+                VOIR DÉTAILS
+            </button>
+
+            <div id="detailsRetrait" style="
+                display:none;
+                text-align:left;
+                margin-top:20px;
+                padding:14px;
+                background:#f1f4f8;
+                border-radius:10px;
+                color:#092b59;">
+
+                <p>Numéro : ${phone}</p>
+                <p>Montant : ${amount.toLocaleString("fr-FR")} XOF</p>
+                <p>Réseau : ${selectedMethod}</p>
+                <p>Date : ${dateText}</p>
+                <p>Heure : ${timeText}</p>
+            </div>
+
+            <p style="margin-top:20px;font-size:13px;">
+                Pour toute information concernant votre demande,
+                veuillez contacter le service responsable.
+            </p>
         `;
+
+        button.disabled = false;
+
     }, 7000);
+}
+
+function afficherDetailsRetrait() {
+    const details = document.getElementById("detailsRetrait");
+
+    details.style.display =
+        details.style.display === "none" ? "block" : "none";
 }
 
 function fermerTransaction() {
