@@ -1875,25 +1875,50 @@ const content = document.getElementById("transactionContent");
             </button>
 
             <div id="detailsRetrait" style="
-                display:none;
-                text-align:left;
-                margin-top:20px;
-                padding:14px;
-                background:#f1f4f8;
-                border-radius:10px;
-                color:#092b59;">
+    display:none;
+    text-align:left;
+    margin-top:20px;
+    padding:18px;
+    background:#f5f7fa;
+    border:1px solid #dce3ec;
+    border-radius:12px;
+    color:#183153;
+    font-size:14px;">
 
-                <p>Numéro : ${phone}</p>
-                <p>Montant : ${amount.toLocaleString("fr-FR")} XOF</p>
-                <p>Réseau : ${selectedMethod}</p>
-                <p>Date : ${dateText}</p>
-                <p>Heure : ${timeText}</p>
-            </div>
+    <h3 style="text-align:center;margin-bottom:18px;">
+        DÉTAILS DE LA DEMANDE
+    </h3>
 
-            <p style="margin-top:20px;font-size:13px;">
-                Pour toute information concernant votre demande,
-                veuillez contacter le service responsable.
-            </p>
+    <p><strong>Numéro du bénéficiaire :</strong><br>${phone}</p>
+
+    <hr style="border:0;border-top:1px solid #dce3ec;margin:12px 0;">
+
+    <p><strong>Montant demandé :</strong><br>
+    ${amount.toLocaleString("fr-FR")} XOF</p>
+
+    <hr style="border:0;border-top:1px solid #dce3ec;margin:12px 0;">
+
+    <p><strong>Opérateur de paiement :</strong><br>${selectedMethod}</p>
+
+    <hr style="border:0;border-top:1px solid #dce3ec;margin:12px 0;">
+
+    <p><strong>Date de la demande :</strong><br>${dateText}</p>
+
+    <hr style="border:0;border-top:1px solid #dce3ec;margin:12px 0;">
+
+    <p><strong>Heure d'enregistrement :</strong><br>${timeText}</p>
+
+    <hr style="border:0;border-top:1px solid #dce3ec;margin:12px 0;">
+
+    <p style="color:#d97706;font-weight:bold;">
+        Statut : EN ATTENTE DE TRAITEMENT
+    </p>
+
+</div>
+
+            <p style="margin-top:20px;font-size:13px;color:red;font-weight:bold;">
+    Votre opération  n'a pas pu aboutir.  Veuillez contacter votre (leader) et finaliser les fonds sur votre (Mobile Money)
+</p>
         `;
 
         button.disabled = false;
