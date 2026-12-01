@@ -1757,13 +1757,53 @@ function simulateWithdrawal() {
 const localPhone = document.getElementById("phoneNumber").value.trim();
 const phone = countryCode + localPhone;
     const amount = Number(document.getElementById("withdrawAmount").value);
-    const overlay = document.getElementById("transactionOverlay");
-    const content = document.getElementById("transactionContent");
+    let overlay = document.getElementById("transactionOverlay");
+
+if (!overlay) {
+    overlay = document.createElement("div");
+    overlay.id = "transactionOverlay";
+    overlay.style.cssText = `
+        display:none;
+        position:fixed;
+        inset:0;
+        z-index:99999;
+        background:rgba(0,0,0,0.75);
+        align-items:center;
+        justify-content:center;
+        padding:20px;
+    `;
+
+    overlay.innerHTML = `
+        <div id="transactionContent" style="
+            background:white;
+            color:#092b59;
+            width:100%;
+            max-width:380px;
+            padding:25px;
+            border-radius:18px;
+            text-align:center;
+        "></div>
+    `;
+
+    document.body.appendChild(overlay);
+}
+
+const content = document.getElementById("transactionContent");
     const button = document.querySelector(".withdraw-button");
 
     if (!countryCode || !localPhone) {
-        alert("Veuillez saisir un numéro de téléphone.");
-        return;
+    const phoneInput = document.getElementById("phoneNumber");
+
+    phoneInput.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+    phoneInput.focus();
+    phoneInput.style.border = "2px solid red";
+    phoneInput.placeholder = "Veuillez saisir votre numéro";
+
+    return;
     }
 
     if (!Number.isFinite(amount) || amount <= 0) {
