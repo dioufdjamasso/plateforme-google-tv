@@ -1860,7 +1860,118 @@ function setPercent(percent) {
     Math.floor(amount);
 
 }
+/* =====================================
+   VALIDATION DES CHAMPS
+===================================== */
 
+const PHONE_LENGTHS = {
+    "+229": 8,  // Bénin
+    "+225": 10, // Côte d'Ivoire
+    "+226": 8,  // Burkina Faso
+    "+223": 8,  // Mali
+    "+221": 9,  // Sénégal
+    "+228": 8,  // Togo
+    "+227": 8,  // Niger
+    "+224": 9,  // Guinée
+    "+245": 7,  // Guinée-Bissau
+    "+238": 7,  // Cap-Vert
+    "+220": 7,  // Gambie
+    "+232": 8,  // Sierra Leone
+    "+233": 9,  // Ghana
+    "+234": 10, // Nigeria
+    "+237": 9,  // Cameroun
+    "+235": 8,  // Tchad
+    "+236": 8,  // Centrafrique
+    "+241": 8,  // Gabon
+    "+242": 9,  // Congo
+    "+243": 9,  // RD Congo
+    "+240": 9,  // Guinée équatoriale
+    "+27": 9,   // Afrique du Sud
+    "+266": 8,  // Lesotho
+    "+268": 8,  // Eswatini
+    "+267": 8,  // Botswana
+    "+264": 9,  // Namibie
+    "+260": 9,  // Zambie
+    "+263": 9,  // Zimbabwe
+    "+258": 9,  // Mozambique
+    "+265": 9,  // Malawi
+    "+255": 9,  // Tanzanie
+    "+254": 9,  // Kenya
+    "+256": 9,  // Ouganda
+    "+250": 9,  // Rwanda
+    "+257": 8   // Burundi
+};
+
+function colorerChamp(champ, valide) {
+    champ.style.border = valide
+        ? "2px solid #16a34a"
+        : "2px solid #dc2626";
+
+    champ.style.boxShadow = valide
+        ? "0 0 6px rgba(22,163,74,0.25)"
+        : "0 0 6px rgba(220,38,38,0.25)";
+}
+
+function verifierPays() {
+    const pays = document.getElementById("countryCode");
+    const valide = pays.value !== "";
+
+    if (valide) {
+        colorerChamp(pays, true);
+    }
+
+    verifierTelephone();
+}
+
+function verifierTelephone() {
+    const pays = document.getElementById("countryCode").value;
+    const telephone = document.getElementById("phoneNumber");
+    const numero = telephone.value.trim();
+
+    const longueur = PHONE_LENGTHS[pays];
+
+    if (!numero) {
+        telephone.style.border = "";
+        telephone.style.boxShadow = "";
+        return false;
+    }
+
+    const valide =
+        longueur !== undefined &&
+        /^[0-9]+$/.test(numero) &&
+        numero.length === longueur;
+
+    colorerChamp(telephone, valide);
+    return valide;
+}
+
+function verifierMontant() {
+    const champ = document.getElementById("withdrawAmount");
+    const montant = Number(champ.value);
+
+    if (champ.value.trim() === "") {
+        champ.style.border = "";
+        champ.style.boxShadow = "";
+        return false;
+    }
+
+    const valide =
+        Number.isFinite(montant) &&
+        montant > 0 &&
+        montant <= balance;
+
+    colorerChamp(champ, valide);
+    return valide;
+}
+
+document.getElementById("countryCode")
+    .addEventListener("change", verifierPays);
+
+document.getElementById("phoneNumber")
+    .addEventListener("input", verifierTelephone);
+
+document.getElementById("withdrawAmount")
+    .addEventListener("input", verifierMontant);
 /* =====================================
    SIMULATION DU RETRAIT
 ===================================== */
@@ -1905,21 +2016,17 @@ if (countryField.value.trim() === "") {
     return;
 }
 
-// Vérifier le numéro
-if (localPhone === "" || !/^[0-9]+$/.test(localPhone)) {
+// Vérifier le numéro de téléphone
+if (!verifierTelephone()) {
     signalerChamp(phoneField);
     return;
 }
 
     // Vérifier le montant
-    if (
-        amountField.value.trim() === "" ||
-        !Number.isFinite(amount) ||
-        amount <= 0
-    ) {
-        signalerChamp(amountField);
-        return;
-    }
+if (!verifierMontant()) {
+    signalerChamp(amountField);
+    return;
+}
 
     // Vérifier le solde
     if (amount > balance) {
