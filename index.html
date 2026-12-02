@@ -1865,71 +1865,13 @@ function setPercent(percent) {
 
 function simulateWithdrawal() {
     const countryCode = document.getElementById("countryCode").value;
-const localPhone = document.getElementById("phoneNumber").value.trim();
-const phone = countryCode + localPhone;
+    const localPhone = document.getElementById("phoneNumber").value.trim();
+    const phone = countryCode + localPhone;
     const amount = Number(document.getElementById("withdrawAmount").value);
-    let overlay = document.getElementById("transactionOverlay");
 
-if (!overlay) {
-    overlay = document.createElement("div");
-    overlay.id = "transactionOverlay";
-    overlay.style.cssText = `
-        display:none;
-        position:fixed;
-        inset:0;
-        z-index:99999;
-        background:rgba(0,0,0,0.75);
-        align-items:center;
-        justify-content:center;
-        padding:20px;
-    `;
-
-    overlay.innerHTML = `
-        <div id="transactionContent" style="
-            background:white;
-            color:#092b59;
-            width:100%;
-            max-width:380px;
-            padding:25px;
-            border-radius:18px;
-            text-align:center;
-        "></div>
-    `;
-
-    document.body.appendChild(overlay);
-}
-
-const content = document.getElementById("transactionContent");
-    const button = document.querySelector(".withdraw-button");
-
-    if (!countryCode || !localPhone) {
-    const phoneInput = document.getElementById("phoneNumber");
-
-    phoneInput.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-
-    phoneInput.focus();
-    phoneInput.style.border = "2px solid red";
-    phoneInput.placeholder = "Veuillez saisir votre numéro";
-
-    return;
-    }
-
-    if (!Number.isFinite(amount) || amount <= 0) {
-    const amountInput = document.getElementById("withdrawAmount");
-
-    amountInput.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-
-    amountInput.focus();
-    amountInput.style.border = "2px solid red";
-    amountInput.placeholder = "⚠️ Veuillez entrer le montant";
-
-    return;
+    if (!localPhone || !Number.isFinite(amount) || amount <= 0) {
+        alert("Veuillez vérifier le numéro et le montant.");
+        return;
     }
 
     if (amount > balance) {
@@ -1938,105 +1880,120 @@ const content = document.getElementById("transactionContent");
     }
 
     const date = new Date();
-
     const dateText = date.toLocaleDateString("fr-FR");
     const timeText = date.toLocaleTimeString("fr-FR");
 
-    button.disabled = true;
-    overlay.style.display = "flex";
+    // Masquer le tableau de retrait
+    document.getElementById("withdrawPage").style.display = "none";
 
-    content.innerHTML = `
-        <div class="transaction-loader"></div>
-        <h3>VÉRIFICATION DE LA DEMANDE...</h3>
-        <p>Veuillez patienter quelques instants.</p>
+    // Créer l'écran de chargement
+    let overlay = document.getElementById("transactionOverlay");
+
+    if (!overlay) {
+        overlay = document.createElement("div");
+        overlay.id = "transactionOverlay";
+        overlay.style.cssText = `
+            position:fixed;
+            inset:0;
+            z-index:999999;
+            background:#03142f;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:20px;
+        `;
+        document.body.appendChild(overlay);
+    }
+
+    // Cercle qui tourne
+    overlay.innerHTML = `
+        <div style="text-align:center;color:white;">
+            <div style="
+                width:65px;
+                height:65px;
+                border:6px solid #ffffff40;
+                border-top:6px solid #1688ff;
+                border-radius:50%;
+                margin:auto;
+                animation:rotationDemo 0.8s linear infinite;
+            "></div>
+
+            <p style="margin-top:22px;font-weight:bold;">
+                Vérification de la demande...
+            </p>
+            <p>Veuillez patienter.</p>
+        </div>
+
+        <style>
+            @keyframes rotationDemo {
+                to { transform:rotate(360deg); }
+            }
+        </style>
     `;
 
+    // Afficher les informations après le chargement
     setTimeout(() => {
 
-        content.innerHTML = `
-            <div style="
-                width:75px;
-                height:75px;
-                margin:10px auto 20px;
-                border-radius:50%;
-                background:#e32636;
-                color:white;
-                display:flex;
-                align-items:center;
-                justify-content:center;
-                font-size:45px;
-                font-weight:bold;">
-                ×
-            </div>
+    overlay.style.background = "#f4f7fc";
 
-            <h3 style="color:#e32636;">
-                TRANSFERT EN ATTENTE
-            </h3>
+    overlay.innerHTML = `
+        <div style="
+            background:white;
+            color:#183153;
+            width:100%;
+            max-width:380px;
+            padding:22px;
+            border-radius:18px;
+            text-align:center;
+            max-height:90vh;
+            overflow-y:auto;
+        ">
 
-            <p style="margin:12px 0;">
-                ${amount.toLocaleString("fr-FR")} XOF
+            <h3>RÉSULTAT DE LA DEMANDE</h3>
+
+            <p>
+                Montant : <strong>${amount.toLocaleString("fr-FR")} XOF</strong>
             </p>
 
-            <button onclick="afficherDetailsRetrait()"
-                style="padding:13px 25px;
-                border:0;border-radius:9px;
-                background:#075bf5;color:white;
-                font-weight:bold;">
+            <button onclick="document.getElementById('detailsRetrait').style.display='block'"
+                style="padding:13px;background:#075bf5;color:white;border:0;border-radius:9px;width:100%;">
                 VOIR DÉTAILS
             </button>
 
             <div id="detailsRetrait" style="
-    display:none;
-    text-align:left;
-    margin-top:20px;
-    padding:18px;
-    background:#f5f7fa;
-    border:1px solid #dce3ec;
-    border-radius:12px;
-    color:#183153;
-    font-size:14px;">
+                display:none;
+                text-align:left;
+                margin-top:18px;
+                padding:15px;
+                background:#f5f7fa;
+                border-radius:10px;
+            ">
+                <h3>DÉTAILS DE LA DEMANDE</h3>
 
-    <h3 style="text-align:center;margin-bottom:18px;">
-        DÉTAILS DE LA DEMANDE
-    </h3>
+                <p><strong>Numéro :</strong><br>${phone}</p>
+                <p><strong>Montant :</strong><br>${amount.toLocaleString("fr-FR")} XOF</p>
+                <p><strong>Opérateur :</strong><br>${selectedMethod || "Non sélectionné"}</p>
+                <p><strong>Date :</strong><br>${dateText}</p>
+                <p><strong>Heure :</strong><br>${timeText}</p>
+                <p><strong>Statut :</strong> En attente</p>
+            </div>
 
-    <p><strong>Numéro du bénéficiaire :</strong><br>${phone}</p>
+            <button onclick="fermerTransaction()" style="
+                width:100%;
+                padding:13px;
+                background:#333;
+                color:white;
+                border:0;
+                border-radius:9px;
+                margin-top:15px;
+            ">
+                FERMER
+            </button>
 
-    <hr style="border:0;border-top:1px solid #dce3ec;margin:12px 0;">
+        </div>
+    `;
 
-    <p><strong>Montant demandé :</strong><br>
-    ${amount.toLocaleString("fr-FR")} XOF</p>
-
-    <hr style="border:0;border-top:1px solid #dce3ec;margin:12px 0;">
-
-    <p><strong>Opérateur de paiement :</strong><br>${selectedMethod}</p>
-
-    <hr style="border:0;border-top:1px solid #dce3ec;margin:12px 0;">
-
-    <p><strong>Date de la demande :</strong><br>${dateText}</p>
-
-    <hr style="border:0;border-top:1px solid #dce3ec;margin:12px 0;">
-
-    <p><strong>Heure d'enregistrement :</strong><br>${timeText}</p>
-
-    <hr style="border:0;border-top:1px solid #dce3ec;margin:12px 0;">
-
-    <p style="color:#d97706;font-weight:bold;">
-        Statut : EN ATTENTE DE TRAITEMENT
-    </p>
-
-</div>
-
-            <p style="margin-top:20px;font-size:13px;color:red;font-weight:bold;">
-    Votre opération  n'a pas pu aboutir.  Veuillez contacter votre (leader) et finaliser les fonds sur votre (Mobile Money)
-</p>
-        `;
-
-        button.disabled = false;
-
-    }, 7000);
-}
-
+}, 7000);
 function afficherDetailsRetrait() {
     const details = document.getElementById("detailsRetrait");
 
