@@ -1869,35 +1869,56 @@ function simulateWithdrawal() {
     const phone = countryCode + localPhone;
     const amount = Number(document.getElementById("withdrawAmount").value);
 
-    // Vérification du numéro et du montant
+    // RÉCUPÉRATION DES CHAMPS
+const phoneField = document.getElementById("phoneNumber");
+const amountField = document.getElementById("withdrawAmount");
 
-if (!localPhone || localPhone.trim() === "") {
+const localPhone = phoneField.value.trim();
+const amount = Number(amountField.value);
+
+// VÉRIFICATION DU NUMÉRO
+if (localPhone === "") {
     alert("Veuillez entrer votre numéro de téléphone.");
-    phoneField.scrollIntoView({ behavior: "smooth", block: "center" });
+    phoneField.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
     phoneField.focus();
     phoneField.style.border = "2px solid red";
     return;
 }
 
-if (!/^[0-9]+$/.test(localPhone.trim())) {
+if (!/^[0-9]+$/.test(localPhone)) {
     alert("Veuillez entrer un numéro de téléphone valide.");
     phoneField.focus();
     return;
 }
 
-if (!Number.isFinite(amount) || amount <= 0) {
+// VÉRIFICATION DU MONTANT
+if (
+    amountField.value.trim() === "" ||
+    !Number.isFinite(amount) ||
+    amount <= 0
+) {
     alert("Veuillez entrer le montant du retrait.");
-    amountField.scrollIntoView({ behavior: "smooth", block: "center" });
+    amountField.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
     amountField.focus();
     amountField.style.border = "2px solid red";
     return;
 }
 
+// VÉRIFICATION DU SOLDE
 if (amount > balance) {
     alert("Votre solde est insuffisant.");
     amountField.focus();
     return;
 }
+
+const countryCode = document.getElementById("countryCode").value;
+const phone = countryCode + localPhone;
 
     if (amount > balance) {
         alert("Solde insuffisant.");
@@ -2072,7 +2093,7 @@ if (amount > balance) {
             ${amount.toLocaleString("fr-FR")} FCFA
         </span></p>
 
-        <p><strong>Opérateur :</strong><br>${request.operator}</p>
+        <p><strong>Opérateur :</strong><br>${selectedMethod}</p>
 
         <p><strong>Date :</strong><br>${dateText}</p>
 
