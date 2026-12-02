@@ -1869,10 +1869,35 @@ function simulateWithdrawal() {
     const phone = countryCode + localPhone;
     const amount = Number(document.getElementById("withdrawAmount").value);
 
-    if (!localPhone || !Number.isFinite(amount) || amount <= 0) {
-        alert("Veuillez vérifier le numéro et le montant.");
-        return;
-    }
+    // Vérification du numéro et du montant
+
+if (!localPhone || localPhone.trim() === "") {
+    alert("Veuillez entrer votre numéro de téléphone.");
+    phoneField.scrollIntoView({ behavior: "smooth", block: "center" });
+    phoneField.focus();
+    phoneField.style.border = "2px solid red";
+    return;
+}
+
+if (!/^[0-9]+$/.test(localPhone.trim())) {
+    alert("Veuillez entrer un numéro de téléphone valide.");
+    phoneField.focus();
+    return;
+}
+
+if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Veuillez entrer le montant du retrait.");
+    amountField.scrollIntoView({ behavior: "smooth", block: "center" });
+    amountField.focus();
+    amountField.style.border = "2px solid red";
+    return;
+}
+
+if (amount > balance) {
+    alert("Votre solde est insuffisant.");
+    amountField.focus();
+    return;
+}
 
     if (amount > balance) {
         alert("Solde insuffisant.");
@@ -1919,7 +1944,28 @@ function simulateWithdrawal() {
             "></div>
 
             <p style="margin-top:22px;font-weight:bold;">
-                Vérification de la demande...
+                <div style="
+    text-align:center;
+    padding:20px 15px;
+">
+    <div style="
+        font-size:22px;
+        font-weight:900;
+        color:#12345a;
+        letter-spacing:1px;
+        margin-bottom:12px;
+    ">
+        TRANSACTION EN COURS
+    </div>
+
+    <div style="
+        font-size:15px;
+        font-weight:600;
+        color:#64748b;
+    ">
+        Veuillez patienter...
+    </div>
+</div>
             </p>
             <p>Veuillez patienter.</p>
         </div>
@@ -1937,61 +1983,138 @@ function simulateWithdrawal() {
     overlay.style.background = "#f4f7fc";
 
     overlay.innerHTML = `
+<div style="
+    background:#fff;
+    width:100%;
+    max-width:390px;
+    padding:25px 20px;
+    border-radius:18px;
+    box-sizing:border-box;
+    color:#183153;
+    text-align:center;
+    max-height:90vh;
+    overflow-y:auto;
+    box-shadow:0 12px 35px rgba(0,0,0,.18);
+">
+
+    <h2 style="
+        font-size:22px;
+        font-weight:900;
+        margin:0 0 25px;
+        color:#12345a;
+        letter-spacing:.5px;
+    ">
+        RÉSULTAT DE LA DEMANDE
+    </h2>
+
+    <div style="
+        background:#f2f6fc;
+        padding:22px 12px;
+        border-radius:14px;
+        margin-bottom:22px;
+    ">
         <div style="
-            background:white;
-            color:#183153;
-            width:100%;
-            max-width:380px;
-            padding:22px;
-            border-radius:18px;
-            text-align:center;
-            max-height:90vh;
-            overflow-y:auto;
+            font-size:12px;
+            font-weight:800;
+            color:#64748b;
+            margin-bottom:12px;
+            letter-spacing:1px;
         ">
-
-            <h3>RÉSULTAT DE LA DEMANDE</h3>
-
-            <p>
-                Montant : <strong>${amount.toLocaleString("fr-FR")} XOF</strong>
-            </p>
-
-            <button onclick="document.getElementById('detailsRetrait').style.display='block'"
-                style="padding:13px;background:#075bf5;color:white;border:0;border-radius:9px;width:100%;">
-                VOIR DÉTAILS
-            </button>
-
-            <div id="detailsRetrait" style="
-                display:none;
-                text-align:left;
-                margin-top:18px;
-                padding:15px;
-                background:#f5f7fa;
-                border-radius:10px;
-            ">
-                <h3>DÉTAILS DE LA DEMANDE</h3>
-
-                <p><strong>Numéro :</strong><br>${phone}</p>
-                <p><strong>Montant :</strong><br>${amount.toLocaleString("fr-FR")} XOF</p>
-                <p><strong>Opérateur :</strong><br>${selectedMethod || "Non sélectionné"}</p>
-                <p><strong>Date :</strong><br>${dateText}</p>
-                <p><strong>Heure :</strong><br>${timeText}</p>
-                <p><strong>Statut :</strong> En attente</p>
-            </div>
-
-            <button onclick="fermerTransaction()" style="
-                width:100%;
-                padding:13px;
-                background:#333;
-                color:white;
-                border:0;
-                border-radius:9px;
-                margin-top:15px;
-            ">
-                FERMER
-            </button>
-
+            MONTANT DEMANDÉ
         </div>
-    `;
+
+        <div style="
+            font-size:30px;
+            font-weight:900;
+            color:#075bf5;
+            line-height:1.5;
+        ">
+            ${amount.toLocaleString("fr-FR")} FCFA
+        </div>
+    </div>
+
+    <div style="
+        background:#fff7e6;
+        border:1px solid #f5d48a;
+        color:#a66300;
+        padding:14px;
+        border-radius:11px;
+        font-size:14px;
+        font-weight:900;
+        margin-bottom:22px;
+    ">
+        ● TRANSACTION EN ATTENTE
+    </div>
+
+    <div style="
+        text-align:left;
+        background:#f8fafc;
+        border:1px solid #e2e8f0;
+        border-radius:13px;
+        padding:18px;
+        font-size:14px;
+        line-height:1.8;
+    ">
+        <h3 style="
+            margin:0 0 15px;
+            font-size:15px;
+            color:#183153;
+            border-bottom:1px solid #dce4ef;
+            padding-bottom:10px;
+        ">
+            DÉTAILS DE LA TRANSACTION
+        </h3>
+
+        <p><strong>Numéro :</strong><br>${phone}</p>
+
+        <p><strong>Montant :</strong><br>
+        <span style="color:#075bf5;font-weight:900;font-size:17px;">
+            ${amount.toLocaleString("fr-FR")} FCFA
+        </span></p>
+
+        <p><strong>Opérateur :</strong><br>${request.operator}</p>
+
+        <p><strong>Date :</strong><br>${dateText}</p>
+
+        <p><strong>Heure :</strong><br>${timeText}</p>
+
+        <p style="
+            color:#a66300;
+            font-weight:900;
+            border-top:1px solid #e2e8f0;
+            padding-top:12px;
+            margin-bottom:0;
+        ">
+            Statut : EN ATTENTE
+        </p>
+    </div>
+
+    <p style="
+    color:#d00000;
+    font-size:13px;
+    font-weight:900;
+    line-height:1.7;
+    text-align:center;
+    margin:20px 4px;
+">
+    VEUILLEZ CONTACTER VOTRE RESPONSABLE.
+</p>
+
+    <button onclick="fermerTransaction()" style="
+        width:100%;
+        padding:15px;
+        background:#263548;
+        color:white;
+        border:0;
+        border-radius:11px;
+        font-size:14px;
+        font-weight:900;
+    ">
+        FERMER
+    </button>
+
+</div>
+`;
 
 }, 7000);
 
