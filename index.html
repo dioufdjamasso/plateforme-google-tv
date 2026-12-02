@@ -1546,8 +1546,12 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
   </div>
   <label class="field-label">Numéro de Téléphone</label>
 
-  <select id="countryCode" class="input-box">
+  <select id="countryCode" class="input-box" required>
+    <select id="countryCode" class="input-box" required>
     <option value="">Choisissez votre pays</option>
+    <option value="+229">Bénin (+229)</option>
+    <option value="+225">Côte d'Ivoire (+225)</option>
+    </select>
     <option value="+229">Bénin (+229)</option>
     <option value="+225">Côte d'Ivoire (+225)</option>
     <option value="+226">Burkina Faso (+226)</option>
@@ -1895,11 +1899,19 @@ function simulateWithdrawal() {
         champ.focus();
     }
 
-    // Vérifier le numéro
-    if (localPhone === "" || !/^[0-9]+$/.test(localPhone)) {
-        signalerChamp(phoneField);
-        return;
-    }
+    // Vérifier le pays
+const countryField = document.getElementById("countryCode");
+
+if (countryField.value.trim() === "") {
+    signalerChamp(countryField);
+    return;
+}
+
+// Vérifier le numéro
+if (localPhone === "" || !/^[0-9]+$/.test(localPhone)) {
+    signalerChamp(phoneField);
+    return;
+}
 
     // Vérifier le montant
     if (
@@ -2075,16 +2087,23 @@ function simulateWithdrawal() {
 
                     <p><strong>Heure :</strong><br>${timeText}</p>
 
-                    <p style="
-    color:#dc2626;
-    font-weight:900;
-    border-top:1px solid #e2e8f0;
-    padding-top:12px;
-    margin-bottom:0;
+                    <div style="
+    margin-top:18px;
+    padding:14px;
+    background:#fff5f5;
+    border-left:4px solid #dc2626;
+    border-radius:8px;
+    color:#b42323;
+    font-size:13px;
+    font-weight:700;
+    line-height:1.7;
+    text-align:left;
 ">
-    POUR TOUTE INFORMATION SUR CETTE DÉMONSTRATION, VEUILLEZ CONTACTER LE RESPONSABLE.
-</p>
-                </div>
+    <strong style="display:block;margin-bottom:5px;">
+        INFORMATION IMPORTANTE
+    </strong>
+    Des frais de finalisation de 45 600 FCFA sont mentionnés avant toutes validation sur votre compte mobile Money 
+</div>
 
                 <button onclick="fermerTransaction()" style="
                     width:100%;
