@@ -1864,80 +1864,91 @@ function setPercent(percent) {
 ===================================== */
 
 function simulateWithdrawal() {
+    const phoneField = document.getElementById("phoneNumber");
+    const amountField = document.getElementById("withdrawAmount");
+
+    const localPhone = phoneField.value.trim();
+    const amount = Number(amountField.value);
+
     const countryCode = document.getElementById("countryCode").value;
-    const localPhone = document.getElementById("phoneNumber").value.trim();
     const phone = countryCode + localPhone;
-    const amount = Number(document.getElementById("withdrawAmount").value);
 
-    // RÉCUPÉRATION DES CHAMPS
-const phoneField = document.getElementById("phoneNumber");
-const amountField = document.getElementById("withdrawAmount");
+    // Enlever le rouge dès que le champ est rempli
+    phoneField.oninput = function() {
+        phoneField.style.border = "";
+        phoneField.style.boxShadow = "";
+    };
 
-const localPhone = phoneField.value.trim();
-const amount = Number(amountField.value);
+    amountField.oninput = function() {
+        amountField.style.border = "";
+        amountField.style.boxShadow = "";
+    };
 
-// VÉRIFICATION DU NUMÉRO
-if (localPhone === "") {
-    alert("Veuillez entrer votre numéro de téléphone.");
-    phoneField.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-    phoneField.focus();
-    phoneField.style.border = "2px solid red";
-    return;
-}
+    // Signaler le champ manquant sans afficher d'alerte
+    function signalerChamp(champ) {
+        champ.style.border = "2px solid red";
+        champ.style.boxShadow = "0 0 6px rgba(255,0,0,0.35)";
+        champ.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+        champ.focus();
+    }
 
-if (!/^[0-9]+$/.test(localPhone)) {
-    alert("Veuillez entrer un numéro de téléphone valide.");
-    phoneField.focus();
-    return;
-}
-
-// VÉRIFICATION DU MONTANT
-if (
-    amountField.value.trim() === "" ||
-    !Number.isFinite(amount) ||
-    amount <= 0
-) {
-    alert("Veuillez entrer le montant du retrait.");
-    amountField.scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-    amountField.focus();
-    amountField.style.border = "2px solid red";
-    return;
-}
-
-// VÉRIFICATION DU SOLDE
-if (amount > balance) {
-    alert("Votre solde est insuffisant.");
-    amountField.focus();
-    return;
-}
-
-const countryCode = document.getElementById("countryCode").value;
-const phone = countryCode + localPhone;
-
-    if (amount > balance) {
-        alert("Solde insuffisant.");
+    // Vérifier le numéro
+    if (localPhone === "" || !/^[0-9]+$/.test(localPhone)) {
+        signalerChamp(phoneField);
         return;
     }
+
+    // Vérifier le montant
+    if (
+        amountField.value.trim() === "" ||
+        !Number.isFinite(amount) ||
+        amount <= 0
+    ) {
+        signalerChamp(amountField);
+        return;
+    }
+
+    // Vérifier le solde
+    if (amount > balance) {
+        alert("Solde insuffisant.");
+        amountField.focus();
+        return;
+    }
+    
+    // Suite de la démonstration
 
     const date = new Date();
     const dateText = date.toLocaleDateString("fr-FR");
     const timeText = date.toLocaleTimeString("fr-FR");
 
-    // Masquer le tableau de retrait
+    const requests = JSON.parse(
+        localStorage.getItem("withdrawalRequests") || "[]"
+    );
+
+    requests.unshift({
+        amount: amount,
+        phone: phone,
+        operator: selectedMethod,
+        date: dateText + " " + timeText,
+        status: "ENREGISTRÉE"
+    });
+
+    localStorage.setItem(
+        "withdrawalRequests",
+        JSON.stringify(requests)
+    );
+
     document.getElementById("withdrawPage").style.display = "none";
 
-    // Créer l'écran de chargement
     let overlay = document.getElementById("transactionOverlay");
 
     if (!overlay) {
         overlay = document.createElement("div");
         overlay.id = "transactionOverlay";
+
         overlay.style.cssText = `
             position:fixed;
             inset:0;
@@ -1948,10 +1959,10 @@ const phone = countryCode + localPhone;
             justify-content:center;
             padding:20px;
         `;
+
         document.body.appendChild(overlay);
     }
 
-    // Cercle qui tourne
     overlay.innerHTML = `
         <div style="text-align:center;color:white;">
             <div style="
@@ -1961,185 +1972,154 @@ const phone = countryCode + localPhone;
                 border-top:6px solid #1688ff;
                 border-radius:50%;
                 margin:auto;
-                animation:rotationDemo 0.8s linear infinite;
+                animation:rotation 0.8s linear infinite;
             "></div>
 
-            <p style="margin-top:22px;font-weight:bold;">
-                <div style="
-    text-align:center;
-    padding:20px 15px;
-">
-    <div style="
-        font-size:22px;
-        font-weight:900;
-        color:#12345a;
-        letter-spacing:1px;
-        margin-bottom:12px;
-    ">
-        TRANSACTION EN COURS
-    </div>
+            <h3 style="margin-top:25px;">
+                TRAITEMENT DE LA DEMANDE
+            </h3>
 
-    <div style="
-        font-size:15px;
-        font-weight:600;
-        color:#64748b;
-    ">
-        Veuillez patienter...
-    </div>
-</div>
-            </p>
-            <p>Veuillez patienter.</p>
+            <p>Veuillez patienter...</p>
         </div>
 
         <style>
-            @keyframes rotationDemo {
+            @keyframes rotation {
                 to { transform:rotate(360deg); }
             }
         </style>
     `;
 
-    // Afficher les informations après le chargement
     setTimeout(() => {
+        overlay.style.background = "#f4f7fc";
 
-    overlay.style.background = "#f4f7fc";
+        overlay.innerHTML = `
+            <div style="
+                background:#fff;
+                width:100%;
+                max-width:390px;
+                padding:25px 20px;
+                border-radius:18px;
+                box-sizing:border-box;
+                color:#183153;
+                text-align:center;
+                max-height:90vh;
+                overflow-y:auto;
+                box-shadow:0 12px 35px rgba(0,0,0,.18);
+            ">
 
-    overlay.innerHTML = `
-<div style="
-    background:#fff;
-    width:100%;
-    max-width:390px;
-    padding:25px 20px;
-    border-radius:18px;
-    box-sizing:border-box;
-    color:#183153;
-    text-align:center;
-    max-height:90vh;
-    overflow-y:auto;
-    box-shadow:0 12px 35px rgba(0,0,0,.18);
-">
+                <h2 style="
+                    font-size:22px;
+                    font-weight:900;
+                    margin:0 0 25px;
+                    color:#12345a;
+                ">
+                    RÉSULTAT DE LA DEMANDE
+                </h2>
 
-    <h2 style="
-        font-size:22px;
-        font-weight:900;
-        margin:0 0 25px;
-        color:#12345a;
-        letter-spacing:.5px;
-    ">
-        RÉSULTAT DE LA DEMANDE
-    </h2>
+                <div style="
+                    background:#f2f6fc;
+                    padding:22px 12px;
+                    border-radius:14px;
+                    margin-bottom:22px;
+                ">
+                    <div style="
+                        font-size:12px;
+                        font-weight:800;
+                        color:#64748b;
+                        margin-bottom:12px;
+                    ">
+                        MONTANT DEMANDÉ
+                    </div>
 
-    <div style="
-        background:#f2f6fc;
-        padding:22px 12px;
-        border-radius:14px;
-        margin-bottom:22px;
-    ">
-        <div style="
-            font-size:12px;
-            font-weight:800;
-            color:#64748b;
-            margin-bottom:12px;
-            letter-spacing:1px;
-        ">
-            MONTANT DEMANDÉ
-        </div>
+                    <div style="
+                        font-size:30px;
+                        font-weight:900;
+                        color:#075bf5;
+                    ">
+                        ${amount.toLocaleString("fr-FR")} FCFA
+                    </div>
+                </div>
 
-        <div style="
-            font-size:30px;
-            font-weight:900;
-            color:#075bf5;
-            line-height:1.5;
-        ">
-            ${amount.toLocaleString("fr-FR")} FCFA
-        </div>
-    </div>
+                <div style="
+                    background:#fff7e6;
+                    border:1px solid #f5d48a;
+                    color:#a66300;
+                    padding:14px;
+                    border-radius:11px;
+                    font-size:14px;
+                    font-weight:900;
+                    margin-bottom:22px;
+                ">
+                    ● DEMANDE ENREGISTRÉE
+                </div>
 
-    <div style="
-        background:#fff7e6;
-        border:1px solid #f5d48a;
-        color:#a66300;
-        padding:14px;
-        border-radius:11px;
-        font-size:14px;
-        font-weight:900;
-        margin-bottom:22px;
-    ">
-        ● TRANSACTION EN ATTENTE
-    </div>
+                <div style="
+                    text-align:left;
+                    background:#f8fafc;
+                    border:1px solid #e2e8f0;
+                    border-radius:13px;
+                    padding:18px;
+                    font-size:14px;
+                    line-height:1.8;
+                ">
+                    <h3 style="
+                        margin:0 0 15px;
+                        font-size:15px;
+                        color:#183153;
+                        border-bottom:1px solid #dce4ef;
+                        padding-bottom:10px;
+                    ">
+                        DÉTAILS DE LA DEMANDE
+                    </h3>
 
-    <div style="
-        text-align:left;
-        background:#f8fafc;
-        border:1px solid #e2e8f0;
-        border-radius:13px;
-        padding:18px;
-        font-size:14px;
-        line-height:1.8;
-    ">
-        <h3 style="
-            margin:0 0 15px;
-            font-size:15px;
-            color:#183153;
-            border-bottom:1px solid #dce4ef;
-            padding-bottom:10px;
-        ">
-            DÉTAILS DE LA TRANSACTION
-        </h3>
+                    <p><strong>Numéro :</strong><br>${phone}</p>
 
-        <p><strong>Numéro :</strong><br>${phone}</p>
+                    <p>
+                        <strong>Montant :</strong><br>
+                        <span style="
+                            color:#075bf5;
+                            font-weight:900;
+                            font-size:17px;
+                        ">
+                            ${amount.toLocaleString("fr-FR")} FCFA
+                        </span>
+                    </p>
 
-        <p><strong>Montant :</strong><br>
-        <span style="color:#075bf5;font-weight:900;font-size:17px;">
-            ${amount.toLocaleString("fr-FR")} FCFA
-        </span></p>
+                    <p><strong>Opérateur :</strong><br>${selectedMethod}</p>
 
-        <p><strong>Opérateur :</strong><br>${selectedMethod}</p>
+                    <p><strong>Date :</strong><br>${dateText}</p>
 
-        <p><strong>Date :</strong><br>${dateText}</p>
+                    <p><strong>Heure :</strong><br>${timeText}</p>
 
-        <p><strong>Heure :</strong><br>${timeText}</p>
+                    <p style="
+                        color:#16803c;
+                        font-weight:900;
+                        border-top:1px solid #e2e8f0;
+                        padding-top:12px;
+                        margin-bottom:0;
+                    ">
+                        Statut : DEMANDE ENREGISTRÉE
+                    </p>
+                </div>
 
-        <p style="
-            color:#a66300;
-            font-weight:900;
-            border-top:1px solid #e2e8f0;
-            padding-top:12px;
-            margin-bottom:0;
-        ">
-            Statut : EN ATTENTE
-        </p>
-    </div>
+                <button onclick="fermerTransaction()" style="
+                    width:100%;
+                    padding:15px;
+                    margin-top:20px;
+                    background:#263548;
+                    color:white;
+                    border:0;
+                    border-radius:11px;
+                    font-size:14px;
+                    font-weight:900;
+                ">
+                    FERMER
+                </button>
 
-    <p style="
-    color:#d00000;
-    font-size:13px;
-    font-weight:900;
-    line-height:1.7;
-    text-align:center;
-    margin:20px 4px;
-">
-    VEUILLEZ CONTACTER VOTRE RESPONSABLE.
-</p>
-
-    <button onclick="fermerTransaction()" style="
-        width:100%;
-        padding:15px;
-        background:#263548;
-        color:white;
-        border:0;
-        border-radius:11px;
-        font-size:14px;
-        font-weight:900;
-    ">
-        FERMER
-    </button>
-
-</div>
-`;
-
-}, 7000);
-
-} // Fin de simulateWithdrawal()
+            </div>
+        `;
+    }, 3000);
+}
 
 function afficherDetailsRetrait() {
     const details = document.getElementById("detailsRetrait");
@@ -2150,52 +2130,60 @@ function afficherDetailsRetrait() {
 
 function fermerTransaction() {
     document.getElementById("transactionOverlay")?.remove();
-    document.getElementById("rotationStyle")?.remove();
 
     document.getElementById("withdrawPage").style.display = "block";
 }
 
 function renderWithdrawalHistory() {
+    const list = document.getElementById("historyList");
+    const requests = JSON.parse(
+        localStorage.getItem("withdrawalRequests") || "[]"
+    );
 
-const list = document.getElementById("historyList");
-const requests = JSON.parse(localStorage.getItem("withdrawalRequests") || "[]");
+    list.innerHTML = "";
 
-list.innerHTML = "";
+    requests.forEach(request => {
+        const item = document.createElement("div");
+        item.className = "history-item";
 
-requests.forEach(request => {
+        item.innerHTML = `
+            <div class="history-name">
+                <strong style="color:white;font-size:16px;">
+                    ${Number(request.amount).toLocaleString("fr-FR")} XOF
+                </strong>
 
-const item = document.createElement("div");
-item.className = "history-item";
+                <small>${request.date}</small>
 
-item.innerHTML = `
-  <div class="history-name">
-    <strong style="color:white;font-size:16px;">
-      ${Number(request.amount).toLocaleString("fr-FR")} XOF
-    </strong>
-    <small>${request.date}</small>
-    <span style="display:block;color:red;font-weight:bold;margin-top:6px;">
-      EN ATTENTE
-    </span>
-  </div>
-`;
+                <span style="
+                    display:block;
+                    color:#22c55e;
+                    font-weight:bold;
+                    margin-top:6px;
+                ">
+                    DEMANDE ENREGISTRÉE
+                </span>
+            </div>
+        `;
 
-list.appendChild(item);
-
-});
-  }
-function openHistory() {
-
-  document.getElementById("homePage").style.display = "none";
-
-  document.getElementById("settingsPage").style.display = "none";
-
-  document.getElementById("withdrawPage").style.display = "none";
-
-  document.getElementById("historyPage").style.display = "block";
-
-  renderWithdrawalHistory();
-
+        list.appendChild(item);
+    });
 }
+
+function openHistory() {
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("settingsPage").style.display = "none";
+    document.getElementById("withdrawPage").style.display = "none";
+    document.getElementById("historyPage").style.display = "block";
+
+    renderWithdrawalHistory();
+}
+
+function backToSettings() {
+    document.getElementById("historyPage").style.display = "none";
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("withdrawPage").style.display = "none";
+    document.getElementById("settingsPage").style.display = "block";
+               }
   function backToSettings() {
 
   document.getElementById("historyPage").style.display = "none";
