@@ -2252,32 +2252,45 @@ updateBalance();
     </div>
 
     <div style="
-        text-align:left;
-        background:#f7faff;
-        border:1px solid #dbe7f5;
-        border-radius:15px;
-        padding:20px;
-        font-size:14px;
-        line-height:1.9;
-    ">
-        <h3 style="
-            font-size:15px;
-            color:#1e3a8a;
-            border-bottom:1px solid #dce4ef;
-            padding-bottom:10px;
-        ">
-            DÉTAILS DE LA DEMANDE
-        </h3>
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:14px;
+    overflow:hidden;
+    text-align:left;
+    color:#111;
+">
 
-        <p><strong>Numéro :</strong><br>${phone}</p>
-        <p><strong>Opérateur :</strong><br>${selectedMethod}</p>
-        <p><strong>Date :</strong><br>${dateText}</p>
-        <p><strong>Heure :</strong><br>${timeText}</p>
-
-        <p style="color:#b77900;font-weight:bold;">
-            Statut : En attente de traitement
-        </p>
+    <div style="display:flex;align-items:center;padding:15px 12px;border-bottom:1px solid #e5e7eb;gap:14px;">
+        <span style="background:#e5f9eb;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:23px;">👤</span>
+        <span style="flex:1;font-size:15px;">Nom du bénéficiaire</span>
+        <strong style="font-size:17px;text-align:right;">${CONFIG.name}</strong>
     </div>
+
+    <div style="display:flex;align-items:center;padding:15px 12px;border-bottom:1px solid #e5e7eb;gap:14px;">
+        <span style="background:#e5f9eb;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:23px;">📱</span>
+        <span style="flex:1;font-size:15px;">Compte destinataire</span>
+        <strong style="font-size:17px;">Mobile Money</strong>
+    </div>
+
+    <div style="display:flex;align-items:center;padding:15px 12px;border-bottom:1px solid #e5e7eb;gap:14px;">
+        <span style="background:#e5f9eb;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:23px;">🏦</span>
+        <span style="flex:1;font-size:15px;">Mode de paiement</span>
+        <strong style="font-size:17px;text-align:right;">${selectedMethod}</strong>
+    </div>
+
+    <div style="display:flex;align-items:center;padding:15px 12px;border-bottom:1px solid #e5e7eb;gap:14px;">
+        <span style="background:#e5f9eb;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:23px;">📅</span>
+        <span style="flex:1;font-size:15px;">Date et heure</span>
+        <strong style="font-size:17px;text-align:right;">
+            ${dateText}<br>${timeText}
+        </strong>
+    </div>
+
+    <div style="padding:15px;text-align:center;color:#b77900;font-weight:bold;">
+        Statut : Demande en attente
+    </div>
+
+</div>
 
     <button onclick="fermerTransaction()" style="
         width:100%;
