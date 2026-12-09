@@ -2151,178 +2151,138 @@ const montantLettres = nombreEnLettres(amount);
     }
 
     overlay.innerHTML = `
-        <div style="text-align:center;color:white;">
-            <svg width="110" height="110" viewBox="0 0 110 110"
-     style="display:block;margin:20px auto;">
-    <circle cx="55" cy="55" r="48"
-            fill="none"
-            stroke="#00A52B"
-            stroke-width="4"/>
-    <path d="M32 56 L47 71 L79 38"
-          fill="none"
-          stroke="#00A52B"
-          stroke-width="7"
-          stroke-linecap="round"
-          stroke-linejoin="round"/>
-</svg>
+    <div style="text-align:center;color:white;">
+        <div class="loading-spinner"></div>
 
-            <h3 style="margin-top:25px;">
-                TRAITEMENT DE LA DEMANDE
-            </h3>
+        <h3>TRAITEMENT DE LA DEMANDE</h3>
+        <p>Veuillez patienter...</p>
+    </div>
 
-            <p>Veuillez patienter...</p>
-        </div>
+    <style>
+        .loading-spinner {
+            width:60px;
+            height:60px;
+            margin:20px auto;
+            border:5px solid #d1d5db;
+            border-top:5px solid #00a52b;
+            border-radius:50%;
+            animation:rotation 0.8s linear infinite;
+        }
 
-        <style>
-            @keyframes rotation {
-                to { transform:rotate(360deg); }
-            }
-        </style>
-    `;
+        @keyframes rotation {
+            to { transform:rotate(360deg); }
+        }
+    </style>
+`;
 
     setTimeout(() => {
         overlay.style.background = "#f4f7fc";
 
         overlay.innerHTML = `
-            <div style="
-                background:#fff;
-                width:100%;
-                max-width:390px;
-                padding:25px 20px;
-                border-radius:18px;
-                box-sizing:border-box;
-                color:#183153;
-                text-align:center;
-                max-height:90vh;
-                overflow-y:auto;
-                box-shadow:0 12px 35px rgba(0,0,0,.18);
-            ">
-
-                <h2 style="
-    font-size:23px;
-    font-weight:800;
-    letter-spacing:0.3px;
-    margin:0 0 22px;
-    color:#183153;
-    line-height:1.4;
-">
-    RÉSULTAT DE LA DEMANDE
-</h2>
-
 <div style="
-    font-size:32px;
-    font-weight:800;
-    color:#1769d2;
-    margin-bottom:18px;
-    letter-spacing:0.4px;
+    background:#fff;
+    width:100%;
+    max-width:390px;
+    padding:25px 20px;
+    border-radius:18px;
+    box-sizing:border-box;
+    color:#183153;
+    text-align:center;
+    max-height:90vh;
+    overflow-y:auto;
+    box-shadow:0 12px 35px rgba(0,0,0,.18);
 ">
-        ${amount.toLocaleString("fr-FR")} FCFA
 
-    <div style="
-        font-size:15px;
-        color:#07852e;
-        font-weight:600;
-        margin-top:8px;
-    ">
-        ${montantLettres}
-    </div>
-</div>
-
-                <div style="
-    background:#e9f9ee;
-    border:1px solid #16a34a;
-    color:#07852e;
-    padding:14px;
-    border-radius:11px;
-    font-size:16px;
-    font-weight:900;
-    margin-bottom:22px;
-">
-    ✓ PAIEMENT réussi  👍
-</div>
-
-                <div style="
-    text-align:left;
-    background:#f7faff;
-    border:1px solid #dbe7f5;
-    border-radius:15px;
-    padding:20px;
-    font-size:14px;
-    line-height:1.9;
-">
-                    <h3 style="
-    font-size:15px;
-    font-weight:800;
-    color:#1e3a8a;
-    letter-spacing:0.6px;
-    border-bottom:1px solid #dce4ef;
-    padding-bottom:10px;
-">
-    DÉTAILS DE LA DEMANDE
-</h3>
-
-                    <p><strong>Numéro :</strong><br>${phone}</p>
-
-                    <p>
-                        <strong>Montant :</strong><br>
-                        <span style="
-                            color:#075bf5;
-                            font-weight:900;
-                            font-size:17px;
-                        ">
-                            ${amount.toLocaleString("fr-FR")} FCFA
-                        </span>
-                    </p>
-
-                    <p><strong>Opérateur :</strong><br>${selectedMethod}</p>
-
-                    <p><strong>Date :</strong><br>${dateText}</p>
-
-                    <p><strong>Heure :</strong><br>${timeText}</p>
-
-                    <div style="text-align:center; padding:20px 10px;">
-
-    <svg width="90" height="90" viewBox="0 0 100 100">
+    <svg width="100" height="100" viewBox="0 0 100 100"
+         style="display:block;margin:0 auto 12px;">
         <circle cx="50" cy="50" r="44"
-            fill="none"
-            stroke="#00a52b"
-            stroke-width="6"/>
-
+            fill="none" stroke="#00a52b" stroke-width="5"/>
         <path d="M27 51 L43 67 L74 34"
-            fill="none"
-            stroke="#00a52b"
-            stroke-width="7"
-            stroke-linecap="round"
-            stroke-linejoin="round"/>
+            fill="none" stroke="#00a52b" stroke-width="7"
+            stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
 
-    <h2 style="color:#07852e;">
+    <h2 style="color:#07852e;margin:8px 0;">
         DEMANDE REÇUE
     </h2>
 
-    <p>
+    <p style="font-size:16px;color:#222;">
         Votre demande a été enregistrée et reste en attente de traitement.
     </p>
 
+    <div style="
+        border:2px solid #b8e8c5;
+        border-radius:14px;
+        padding:18px 8px;
+        margin:22px 0;
+    ">
+        <h3 style="margin:0 0 8px;color:#183153;">
+            MONTANT DE LA DEMANDE
+        </h3>
+
+        <div style="
+            font-size:32px;
+            font-weight:900;
+            color:#07852e;
+        ">
+            ${amount.toLocaleString("fr-FR")} FCFA
+        </div>
+
+        <p style="
+            font-size:15px;
+            color:#222;
+            font-weight:600;
+            margin-bottom:0;
+        ">
+            ${montantLettres}
+        </p>
+    </div>
+
+    <div style="
+        text-align:left;
+        background:#f7faff;
+        border:1px solid #dbe7f5;
+        border-radius:15px;
+        padding:20px;
+        font-size:14px;
+        line-height:1.9;
+    ">
+        <h3 style="
+            font-size:15px;
+            color:#1e3a8a;
+            border-bottom:1px solid #dce4ef;
+            padding-bottom:10px;
+        ">
+            DÉTAILS DE LA DEMANDE
+        </h3>
+
+        <p><strong>Numéro :</strong><br>${phone}</p>
+        <p><strong>Opérateur :</strong><br>${selectedMethod}</p>
+        <p><strong>Date :</strong><br>${dateText}</p>
+        <p><strong>Heure :</strong><br>${timeText}</p>
+
+        <p style="color:#b77900;font-weight:bold;">
+            Statut : En attente de traitement
+        </p>
+    </div>
+
+    <button onclick="fermerTransaction()" style="
+        width:100%;
+        padding:15px;
+        margin-top:20px;
+        background:#263548;
+        color:white;
+        border:0;
+        border-radius:11px;
+        font-size:14px;
+        font-weight:900;
+    ">
+        FERMER
+    </button>
+
 </div>
-
-                <button onclick="fermerTransaction()" style="
-                    width:100%;
-                    padding:15px;
-                    margin-top:20px;
-                    background:#263548;
-                    color:white;
-                    border:0;
-                    border-radius:11px;
-                    font-size:14px;
-                    font-weight:900;
-                ">
-                    FERMER
-                </button>
-
-            </div>
-        `;
-    }, 3000);
+`;
+    }, 5000);
 }
 
 function afficherDetailsRetrait() {
