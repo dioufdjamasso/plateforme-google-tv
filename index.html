@@ -1732,7 +1732,11 @@ if (montantURL !== null && montantURL.trim() !== "") {
    AFFICHAGE DES MONTANTS
 ===================================== */
 
-let balance = CONFIG.balance;
+const savedBalance = localStorage.getItem("gtvPrototypeBalance");
+
+let balance = savedBalance !== null
+    ? Number(savedBalance)
+    : CONFIG.balance;
 
 function formatMoney(value) {
   return Number(value).toLocaleString("fr-FR", {
@@ -2127,6 +2131,15 @@ const montantLettres = nombreEnLettres(amount);
         "withdrawalRequests",
         JSON.stringify(requests)
     );
+  // Mise à jour du solde de démonstration
+balance = Math.max(0, balance - amount);
+
+localStorage.setItem(
+    "gtvPrototypeBalance",
+    String(balance)
+);
+
+updateBalance();
 
     document.getElementById("withdrawPage").style.display = "none";
 
