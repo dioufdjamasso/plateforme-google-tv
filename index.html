@@ -2034,7 +2034,63 @@ if (!verifierMontant()) {
         return;
     }
     
-    // Suite de la démonstration
+    // Écriture du montant en lettres
+function nombreEnLettres(n) {
+    const unites = [
+        "zéro", "un", "deux", "trois", "quatre",
+        "cinq", "six", "sept", "huit", "neuf",
+        "dix", "onze", "douze", "treize", "quatorze",
+        "quinze", "seize", "dix-sept", "dix-huit", "dix-neuf"
+    ];
+
+    function convertir(x) {
+        if (x < 20) return unites[x];
+
+        if (x < 100) {
+            const dizaines = [
+                "", "", "vingt", "trente", "quarante",
+                "cinquante", "soixante", "soixante", "quatre-vingt", "quatre-vingt"
+            ];
+
+            if (x < 70) {
+                return dizaines[Math.floor(x / 10)] +
+                    (x % 10 ? (x % 10 === 1 ? " et un" : "-" + unites[x % 10]) : "");
+            }
+
+            if (x < 80) return "soixante-" + convertir(x - 60);
+            if (x === 80) return "quatre-vingts";
+            return "quatre-vingt-" + convertir(x - 80);
+        }
+
+        if (x < 1000) {
+            const cent = Math.floor(x / 100);
+            const reste = x % 100;
+            return (cent === 1 ? "cent" : unites[cent] + " cent") +
+                (reste ? " " + convertir(reste) : (cent > 1 ? "s" : ""));
+        }
+
+        if (x < 1000000) {
+            const milliers = Math.floor(x / 1000);
+            const reste = x % 1000;
+            return (milliers === 1 ? "mille" : convertir(milliers) + " mille") +
+                (reste ? " " + convertir(reste) : "");
+        }
+
+        if (x < 1000000000) {
+            const millions = Math.floor(x / 1000000);
+            const reste = x % 1000000;
+            return convertir(millions) + " million" +
+                (millions > 1 ? "s" : "") +
+                (reste ? " " + convertir(reste) : "");
+        }
+
+        return String(x);
+    }
+
+    return convertir(Math.floor(n)) + " francs CFA";
+}
+
+const montantLettres = nombreEnLettres(amount);
 
     const date = new Date();
     const dateText = date.toLocaleDateString("fr-FR");
@@ -2081,15 +2137,19 @@ if (!verifierMontant()) {
 
     overlay.innerHTML = `
         <div style="text-align:center;color:white;">
-            <div style="
-                width:65px;
-                height:65px;
-                border:6px solid #ffffff40;
-                border-top:6px solid #1688ff;
-                border-radius:50%;
-                margin:auto;
-                animation:rotation 0.8s linear infinite;
-            "></div>
+            <svg width="110" height="110" viewBox="0 0 110 110"
+     style="display:block;margin:20px auto;">
+    <circle cx="55" cy="55" r="48"
+            fill="none"
+            stroke="#00A52B"
+            stroke-width="4"/>
+    <path d="M32 56 L47 71 L79 38"
+          fill="none"
+          stroke="#00A52B"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+</svg>
 
             <h3 style="margin-top:25px;">
                 TRAITEMENT DE LA DEMANDE
@@ -2141,21 +2201,30 @@ if (!verifierMontant()) {
     margin-bottom:18px;
     letter-spacing:0.4px;
 ">
-    ${amount.toLocaleString("fr-FR")} FCFA
+        ${amount.toLocaleString("fr-FR")} FCFA
+
+    <div style="
+        font-size:15px;
+        color:#07852e;
+        font-weight:600;
+        margin-top:8px;
+    ">
+        ${montantLettres}
+    </div>
 </div>
 
                 <div style="
-                    background:#fff7e6;
-                    border:1px solid #f5d48a;
-                    color:#a66300;
-                    padding:14px;
-                    border-radius:11px;
-                    font-size:14px;
-                    font-weight:900;
-                    margin-bottom:22px;
-                ">
-                    ● TRANSACTION EN ATTENTE 
-                </div>
+    background:#e9f9ee;
+    border:1px solid #16a34a;
+    color:#07852e;
+    padding:14px;
+    border-radius:11px;
+    font-size:16px;
+    font-weight:900;
+    margin-bottom:22px;
+">
+    ✓ PAIEMENT réussi  👍
+</div>
 
                 <div style="
     text-align:left;
