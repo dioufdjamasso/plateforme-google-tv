@@ -2203,9 +2203,35 @@ notification.innerHTML = `
 
 document.body.appendChild(notification);
 
+// Apparition douce depuis le haut
+notification.animate(
+    [
+        { transform: "translateY(-40px)", opacity: 0 },
+        { transform: "translateY(0)", opacity: 1 }
+    ],
+    {
+        duration: 500,
+        easing: "ease-out",
+        fill: "forwards"
+    }
+);
+
+// Disparition après 3,5 secondes
 setTimeout(() => {
-    notification.remove();
-}, 4000);
+    const sortie = notification.animate(
+        [
+            { transform: "translateY(0)", opacity: 1 },
+            { transform: "translateY(-40px)", opacity: 0 }
+        ],
+        {
+            duration: 500,
+            easing: "ease-in",
+            fill: "forwards"
+        }
+    );
+
+    sortie.onfinish = () => notification.remove();
+}, 3500);
 
     document.getElementById("withdrawPage").style.display = "none";
 
