@@ -2149,39 +2149,6 @@ const logos = {
     "Orange Money": "Orange.jpg",
     "Moov Money": "moov.jpg"
 };
-
-notification.innerHTML = `
-    <img src="${logos[selectedMethod]}"
-         style="
-            width: 65px;
-            height: 65px;
-            flex-shrink: 0;
-            object-fit: cover;
-            border-radius: 14px;
-         ">
-
-    <div style="min-width:0; flex:1; color:white;">
-        <div style="
-            font-size:19px;
-            font-weight:bold;
-            margin-bottom:9px;
-            white-space:nowrap;
-            color:white;
-        ">
-            Demande enregistrée
-        </div>
-
-        <div style="
-            font-size:clamp(13px, 3.8vw, 17px);
-            font-weight:500;
-            white-space:nowrap;
-            color:white;
-        ">
-            Montant : ${amount.toLocaleString("fr-FR")} F — Démonstration
-        </div>
-    </div>
-`;
-
 notification.innerHTML = `
     <img src="${logos[selectedMethod]}"
          style="
@@ -2214,7 +2181,7 @@ notification.innerHTML = `
         </div>
     </div>
 `;
-
+notification.style.cssText = "position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 1000001; display: flex; align-items: center; gap: 12px; width: calc(100% - 24px); max-width: 420px; box-sizing: border-box; padding: 14px; background: #183153; border-radius: 14px; box-shadow: 0 5px 20px rgba(0,0,0,0.30); color: white; font-family: Arial, sans-serif;";
 document.body.appendChild(notification);
 
 // Apparition douce depuis le haut
