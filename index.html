@@ -1732,7 +1732,14 @@ if (montantURL !== null && montantURL.trim() !== "") {
    AFFICHAGE DES MONTANTS
 ===================================== */
 
-const savedBalance = localStorage.getItem("gtvPrototypeBalance");
+// IDENTIFIANT UNIQUE POUR CHAQUE PROFIL DE DÉMONSTRATION
+const profileId = (CONFIG.phone || CONFIG.name)
+    .replace(/\D/g, "") || CONFIG.name.trim().toLowerCase();
+
+const balanceStorageKey = "gtvPrototypeBalance_" + profileId;
+
+// RÉCUPÉRATION DU SOLDE DU PROFIL
+const savedBalance = localStorage.getItem(balanceStorageKey);
 
 let balance = savedBalance !== null
     ? Number(savedBalance)
@@ -2128,9 +2135,9 @@ const montantLettres = nombreEnLettres(amount);
     });
 
     localStorage.setItem(
-        "withdrawalRequests",
-        JSON.stringify(requests)
-    );
+    balanceStorageKey,
+    String(balance)
+);
   // Mise à jour du solde de démonstration
 balance = Math.max(0, balance - amount);
 
