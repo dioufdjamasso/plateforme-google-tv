@@ -1340,6 +1340,30 @@ setTimeout(function () {
     font-size: 15px;
     font-weight: bold;
 }
+  .movie-card-demo iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 25px;
+}
+
+.movie-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+    padding: 18px 5px;
+    color: white;
+    font-size: 25px;
+}
+
+.movie-demo-label {
+    display: block;
+    text-align: center;
+    color: #aaa;
+    font-size: 11px;
+}
 </style>
 <section id="homePage">
 
@@ -1494,22 +1518,24 @@ data-full="679 000 344 900">
     </button>
 
   </div>
-<!-- CARTE FILM - DÉMONSTRATION -->
+<!-- CARTE SPIDER-MAN - DÉMONSTRATION -->
 <div class="movie-card-demo">
 
-    <img
-        src="https://images.contentstack.io/v3/assets/blt13adb7e2033fcee5/blte52a903d095cd8b6/6acd0e9e04e8522ff87cfbb4/TheOdyssey_keyart_mobile_3840x2160.jpg"
-        alt="Visuel du film L'Odyssée">
+    <iframe
+        src="https://www.youtube-nocookie.com/embed/8TZMtslA3UY"
+        title="Spider-Man Brand New Day - Bande-annonce"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowfullscreen>
+    </iframe>
 
-    <p>L’Odyssée</p>
+    <div class="movie-info">
+        <span>3 000 F CFA</span>
+        <span>🍅 90%</span>
+    </div>
 
-    <small>APERÇU — DÉMONSTRATION</small>
-
-    <a href="https://www.odysseymovie.com/"
-       target="_blank"
-       rel="noopener noreferrer">
-       Découvrir le film
-    </a>
+    <small class="movie-demo-label">
+        Prix et note de démonstration
+    </small>
 
 </div>
 </section>
