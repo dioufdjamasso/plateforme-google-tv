@@ -1425,14 +1425,23 @@ font-weight: 700;
         </div>
     </div>
 
-    <!-- CADRE USD -->
-    <div class="balance-box">
-        <h3>PORTEFEUILLE USD</h3>
-        <div class="balance-amount">
-            <span>0</span>
-            <span class="balance-currency">$</span>
-        </div>
+    <!-- PORTEFEUILLE USD - DÉMONSTRATION -->
+<div class="balance-box">
+    <h3>PORTEFEUILLE USD</h3>
+
+    <div class="balance-amount">
+        <span id="demoUsdBalance">0.00</span>
+        <span class="balance-currency">$</span>
     </div>
+
+    <small style="display:block;margin-top:6px;font-size:10px;">
+        Solde actuel 
+    </small>
+
+    <small id="demoProgress" style="display:block;margin-top:5px;font-size:11px;">
+        0/4 cadres consultés
+    </small>
+</div>
 
   </div>
 
@@ -1554,6 +1563,11 @@ data-full="679 000 344 900">
     </button>
 
   </div>
+  <div style="background:#eef4ff;padding:12px;border-radius:10px;margin:15px 0;text-align:center;">
+    <strong>Progression de démonstration</strong>
+    <p id="demoProgress">0/2 cadres consultés</p>
+    <small>Cette progression ne représente pas un revenu.</small>
+  </div>
 <!-- CARTE SPIDER-MAN - DÉMONSTRATION -->
 <div class="movie-card-demo">
 
@@ -1568,6 +1582,26 @@ data-full="679 000 344 900">
         <span>3 000 F CFA</span>
         <span>🍅 90%</span>
     </div>
+  <div class="video-actions">
+    <button onclick="toggleAction(this, 'J’aime', 'Aimé')">
+        ♡<br>J’aime
+    </button>
+
+    <button onclick="toggleAction(this, 'Déjà vu', 'Vu ✓')">
+        ◉<br>Déjà vu
+    </button>
+
+    <button onclick="toggleAction(this, 'Favori', 'Ajouté ✓')">
+        ♡<br>Favori
+    </button>
+
+    <button onclick="toggleAction(this, 'Informations', 'Consulté ✓')">
+        ⓘ<br>encaissé 
+    </button>
+  </div>
+  <button type="button" onclick="markDemoViewed(1, this)">
+    Marquer comme consultée
+  </button>
     <small class="movie-demo-label">
         prix 
     </small>
@@ -1608,9 +1642,12 @@ data-full="679 000 344 900">
     </button>
 
     <button onclick="toggleAction(this, 'Informations', 'Consulté ✓')">
-        ⓘ<br>Informations
+        ⓘ<br>encaissé 
     </button>
 </div>
+  <button type="button" onclick="markDemoViewed(2, this)">
+    Marquer comme consultée
+  </button>
     <small class="movie-demo-label">
         prix 
     </small>
@@ -1624,6 +1661,17 @@ function playObsession() {
 }
 </script>
   <script>
+    const demoViewed = new Set();
+
+function markDemoViewed(number, button) {
+    demoViewed.add(number);
+
+    document.getElementById("demoProgress").textContent =
+        demoViewed.size + "/2 cadres consultés";
+
+    button.textContent = "✓ Consultée";
+    button.disabled = true;
+    }
 function toggleAction(button, normal, active) {
     const clicked = button.classList.toggle('selected');
     button.innerHTML = clicked
