@@ -1543,25 +1543,22 @@ data-full="679 000 344 900">
         gain du vidéo 
     </small>
 
-</div>
-  <!-- CARTE OBSESSION - DÉMONSTRATION -->
+<!-- CARTE OBSESSION - DÉMONSTRATION -->
 <div class="movie-card-demo">
 
-    <div style="position:relative;">
-        <iframe
-            id="obsessionVideo"
-            src="https://www.youtube-nocookie.com/embed/fWLaCC8L6Jo"
-            title="Obsession - Bande-annonce"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowfullscreen
-            style="width:100%;">
-        </iframe>
+    <div id="obsessionPlayer" style="position:relative;width:100%;aspect-ratio:16/9;">
+
+        <img
+            src="https://img.youtube.com/vi/fWLaCC8L6Jo/hqdefault.jpg"
+            alt="Affiche vidéo Obsession"
+            style="width:100%;height:100%;object-fit:cover;">
 
         <button
-            onclick="document.getElementById('obsessionVideo').src='https://www.youtube-nocookie.com/embed/fWLaCC8L6Jo?autoplay=1'; this.style.display='none';"
-            style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);padding:12px 20px;background:#092b59;color:white;border:0;border-radius:8px;">
-            ▶ REGARDER LA VIDÉO
+            onclick="playObsession()"
+            style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#092b59;color:white;padding:13px 20px;border:0;border-radius:8px;font-weight:bold;">
+            ▶ REGARDER
         </button>
+
     </div>
 
     <div class="movie-info">
@@ -1570,10 +1567,17 @@ data-full="679 000 344 900">
     </div>
 
     <small class="movie-demo-label">
-        Prix et note fictifs — Démonstration uniquement.
+        Valeurs fictives — Démonstration uniquement.
     </small>
 
 </div>
+
+<script>
+function playObsession() {
+    document.getElementById("obsessionPlayer").innerHTML =
+    '<iframe src="https://www.youtube.com/embed/fWLaCC8L6Jo?autoplay=1" style="width:100%;height:100%;border:0;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+}
+</script>
 </section>
 
 <!-- PAGE RETRAIT -->
