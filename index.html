@@ -1699,11 +1699,25 @@ function markDemoViewed(number, button) {
     button.textContent = "✓ Consultée";
     button.disabled = true;
     }
-const completedDemoVideos = new Set();
+const completedDemoVideos = new Set(
+    JSON.parse(
+        localStorage.getItem("gtvDemoCompletedVideos_" + profileId) || "[]"
+    )
+);
 
 function toggleVideoAction(button, videoId) {
     button.classList.toggle('selected');
+    const container = button.parentElement;
 
+    const selectedButtons = Array.from(
+        container.querySelectorAll('button')
+    ).map((btn, index) => btn.classList.contains('selected') ? index : null)
+     .filter(index => index !== null);
+
+    localStorage.setItem(
+        "gtvSelectedButtons_" + profileId + "_" + videoId,
+        JSON.stringify(selectedButtons)
+    );
     const container = button.parentElement;
     const buttons = container.querySelectorAll('button');
 
@@ -1717,7 +1731,10 @@ function toggleVideoAction(button, videoId) {
     }
 
     let total = 0;
-
+    localStorage.setItem(
+        "gtvDemoCompletedVideos_" + profileId,
+        JSON.stringify([...completedDemoVideos])
+    );
     document.querySelectorAll('.video-actions').forEach(card => {
         const id = Number(card.dataset.demoId);
 
@@ -1736,6 +1753,24 @@ function toggleVideoAction(button, videoId) {
         ? '✓<br>Activé'
         : '♡<br>Réessayer';
 }
+    document.querySelectorAll('.video-actions').forEach(card => {
+    const videoId = Number(card.dataset.demoId);
+
+    const saved = JSON.parse(
+        localStorage.getItem(
+            "gtvSelectedButtons_" + profileId + "_" + videoId
+        ) || "[]"
+    );
+
+    const buttons = card.querySelectorAll('button');
+
+    saved.forEach(index => {
+        if (buttons[index]) {
+            buttons[index].classList.add('selected');
+            buttons[index].innerHTML = '✓<br>Activé';
+        }
+    });
+});
   </script>
 </section>
 
