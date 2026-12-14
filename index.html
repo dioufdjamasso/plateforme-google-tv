@@ -1214,6 +1214,27 @@ max-width: 100% !important;
     color: #d8f77b;
     border: 1px solid #d8f77b;
   }
+  /* Réduction des cadres SOLDE PRINCIPAL et PORTEFEUILLE USD */
+.balance-box {
+    padding: 6px 5px !important;
+    min-height: 0 !important;
+    border-radius: 8px !important;
+}
+
+.balance-box h3 {
+    font-size: 9px !important;
+    margin: 0 0 4px !important;
+}
+
+.balance-box .balance-amount {
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+}
+
+.balance-box small {
+    font-size: 8px !important;
+    margin-top: 3px !important;
+}
 </style>
 </head>
 
@@ -1435,11 +1456,11 @@ font-weight: 700;
     </div>
 
     <small style="display:block;margin-top:6px;font-size:10px;">
-        Solde actuel 
+        Démo : valeur fictive, non retirable
     </small>
 
     <small id="demoProgress" style="display:block;margin-top:5px;font-size:11px;">
-        0/4 cadres consultés
+        0/2 vidéos complétées
     </small>
 </div>
 
@@ -1582,21 +1603,24 @@ data-full="679 000 344 900">
         <span>3 000 F CFA</span>
         <span>🍅 90%</span>
     </div>
-  <div class="video-actions">
-    <button onclick="toggleAction(this, 'J’aime', 'Aimé')">
+  <div class="video-actions"
+     data-demo-id="1"
+     data-demo-usd="5.00">
+
+    <button onclick="toggleVideoAction(this, 1)">
         ♡<br>J’aime
     </button>
 
-    <button onclick="toggleAction(this, 'Déjà vu', 'Vu ✓')">
+    <button onclick="toggleVideoAction(this, 1)">
         ◉<br>Déjà vu
     </button>
 
-    <button onclick="toggleAction(this, 'Favori', 'Ajouté ✓')">
+    <button onclick="toggleVideoAction(this, 1)">
         ♡<br>Favori
     </button>
 
-    <button onclick="toggleAction(this, 'Informations', 'Consulté ✓')">
-        ⓘ<br>encaissé 
+    <button onclick="toggleVideoAction(this, 1)">
+        ⓘ<br>encaissé
     </button>
   </div>
   <button type="button" onclick="markDemoViewed(1, this)">
@@ -1628,21 +1652,24 @@ data-full="679 000 344 900">
         <span>9 900 F CFA</span>
         <span>🍅 90%</span>
     </div>
-<div class="video-actions">
-    <button onclick="toggleAction(this, 'J’aime', 'Aimé')">
+<div class="video-actions"
+     data-demo-id="2"
+     data-demo-usd="16.50">
+
+    <button onclick="toggleVideoAction(this, 2)">
         ♡<br>J’aime
     </button>
 
-    <button onclick="toggleAction(this, 'Déjà vu', 'Vu ✓')">
+    <button onclick="toggleVideoAction(this, 2)">
         ◉<br>Déjà vu
     </button>
 
-    <button onclick="toggleAction(this, 'Favori', 'Ajouté ✓')">
+    <button onclick="toggleVideoAction(this, 2)">
         ♡<br>Favori
     </button>
 
-    <button onclick="toggleAction(this, 'Informations', 'Consulté ✓')">
-        ⓘ<br>encaissé 
+    <button onclick="toggleVideoAction(this, 2)">
+        ⓘ<br>encaissé
     </button>
 </div>
   <button type="button" onclick="markDemoViewed(2, this)">
@@ -1672,11 +1699,42 @@ function markDemoViewed(number, button) {
     button.textContent = "✓ Consultée";
     button.disabled = true;
     }
-function toggleAction(button, normal, active) {
-    const clicked = button.classList.toggle('selected');
-    button.innerHTML = clicked
-        ? '✓<br>' + active
-        : '♡<br>' + normal;
+const completedDemoVideos = new Set();
+
+function toggleVideoAction(button, videoId) {
+    button.classList.toggle('selected');
+
+    const container = button.parentElement;
+    const buttons = container.querySelectorAll('button');
+
+    const allSelected = Array.from(buttons)
+        .every(btn => btn.classList.contains('selected'));
+
+    if (allSelected) {
+        completedDemoVideos.add(videoId);
+    } else {
+        completedDemoVideos.delete(videoId);
+    }
+
+    let total = 0;
+
+    document.querySelectorAll('.video-actions').forEach(card => {
+        const id = Number(card.dataset.demoId);
+
+        if (completedDemoVideos.has(id)) {
+            total += Number(card.dataset.demoUsd);
+        }
+    });
+
+    document.getElementById('demoUsdBalance').textContent =
+        total.toFixed(2);
+
+    document.getElementById('demoProgress').textContent =
+        completedDemoVideos.size + '/2 vidéos complétées';
+
+    button.innerHTML = button.classList.contains('selected')
+        ? '✓<br>Activé'
+        : '♡<br>Réessayer';
 }
   </script>
 </section>
