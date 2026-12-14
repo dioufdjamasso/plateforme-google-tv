@@ -1568,32 +1568,6 @@ data-full="679 000 344 900">
         <span>3 000 F CFA</span>
         <span>🍅 90%</span>
     </div>
-<div class="video-actions">
-
-    <button onclick="toggleAction(this, 'J’aime', 'Aimé')">
-        ♡<br>J’aime
-    </button>
-
-    <button onclick="toggleAction(this, 'Déjà vu', 'Vu ✓')">
-        ◉<br>Déjà vu
-    </button>
-
-    <button onclick="toggleAction(this, 'Favori', 'Ajouté ✓')">
-        ♡<br>Favori
-    </button>
-
-    <button onclick="toggleAction(this, 'Informations', 'Consulté ✓')">
-        ⓘ<br>Informations
-    </button>
-
-</div>
-
-<script>
-function toggleAction(button, normal, active) {
-    const clicked = button.classList.toggle('selected');
-    button.innerHTML = (clicked ? '✓<br>' + active : '♡<br>' + normal);
-}
-</script>
     <small class="movie-demo-label">
         prix 
     </small>
@@ -1620,11 +1594,27 @@ function toggleAction(button, normal, active) {
         <span>9 900 F CFA</span>
         <span>🍅 90%</span>
     </div>
+<div class="video-actions">
+    <button onclick="toggleAction(this, 'J’aime', 'Aimé')">
+        ♡<br>J’aime
+    </button>
 
+    <button onclick="toggleAction(this, 'Déjà vu', 'Vu ✓')">
+        ◉<br>Déjà vu
+    </button>
+
+    <button onclick="toggleAction(this, 'Favori', 'Ajouté ✓')">
+        ♡<br>Favori
+    </button>
+
+    <button onclick="toggleAction(this, 'Informations', 'Consulté ✓')">
+        ⓘ<br>Informations
+    </button>
+</div>
     <small class="movie-demo-label">
         prix 
     </small>
-
+</div>
 </div>
 
 <script>
@@ -1633,6 +1623,14 @@ function playObsession() {
     '<iframe src="https://www.youtube.com/embed/gMC8kkwbIQQ?autoplay=1" style="width:100%;height:100%;border:0;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
 }
 </script>
+  <script>
+function toggleAction(button, normal, active) {
+    const clicked = button.classList.toggle('selected');
+    button.innerHTML = clicked
+        ? '✓<br>' + active
+        : '♡<br>' + normal;
+}
+  </script>
 </section>
 
 <!-- PAGE RETRAIT -->
