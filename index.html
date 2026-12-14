@@ -1209,6 +1209,11 @@ max-width: 100% !important;
         transform: rotate(360deg);
     }
 }
+  .video-actions button.selected {
+    background: #354b2b;
+    color: #d8f77b;
+    border: 1px solid #d8f77b;
+  }
 </style>
 </head>
 
@@ -1370,6 +1375,31 @@ font-weight: 700;
     color: #aaa;
     font-size: 11px;
 }
+  .video-actions {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.video-actions button {
+    background: #151b25;
+    color: white;
+    border: 1px solid #343b48;
+    border-radius: 12px;
+    padding: 12px 3px;
+    font-size: 12px;
+}
+
+.video-price {
+    display: inline-block;
+    background: #d8f77b;
+    color: #18200b;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+    margin-top: 8px;
+    }
 </style>
 <section id="homePage">
 
@@ -1538,7 +1568,32 @@ data-full="679 000 344 900">
         <span>3 000 F CFA</span>
         <span>🍅 90%</span>
     </div>
+<div class="video-actions">
 
+    <button onclick="toggleAction(this, 'J’aime', 'Aimé')">
+        ♡<br>J’aime
+    </button>
+
+    <button onclick="toggleAction(this, 'Déjà vu', 'Vu ✓')">
+        ◉<br>Déjà vu
+    </button>
+
+    <button onclick="toggleAction(this, 'Favori', 'Ajouté ✓')">
+        ♡<br>Favori
+    </button>
+
+    <button onclick="toggleAction(this, 'Informations', 'Consulté ✓')">
+        ⓘ<br>Informations
+    </button>
+
+</div>
+
+<script>
+function toggleAction(button, normal, active) {
+    const clicked = button.classList.toggle('selected');
+    button.innerHTML = (clicked ? '✓<br>' + active : '♡<br>' + normal);
+}
+</script>
     <small class="movie-demo-label">
         prix 
     </small>
