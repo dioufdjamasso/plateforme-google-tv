@@ -1321,6 +1321,25 @@ setTimeout(function () {
     padding:11px;
     border-radius:10px;
 }
+  .movie-card-demo {
+    width: 100%;
+    margin: 18px 0;
+    color: white;
+}
+
+.movie-card-demo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.movie-card-demo p {
+    margin-top: 10px;
+    font-size: 15px;
+    font-weight: bold;
+}
 </style>
 <section id="homePage">
 
@@ -1475,20 +1494,23 @@ data-full="679 000 344 900">
     </button>
 
   </div>
-<!-- Présentation du film -->
-<div class="film-preview-card">
-    <span class="film-tag">APERÇU DU FILM · DÉMONSTRATION</span>
-    <h2>L’Odyssée</h2>
-    <p>
-        Découvrez la présentation du film sur Google TV.
-        Le visionnage s’ouvre sur la page Google TV.
-    </p>
-    <a class="film-preview-link"
-       href="https://tv.google.com/share/title/L%27Odyss%C3%A9e?m=Cg0vZy8xMWx5d3k2Z3Jy"
+<!-- CARTE FILM - DÉMONSTRATION -->
+<div class="movie-card-demo">
+
+    <img
+        src="https://images.contentstack.io/v3/assets/blt13adb7e2033fcee5/blte52a903d095cd8b6/6acd0e9e04e8522ff87cfbb4/TheOdyssey_keyart_mobile_3840x2160.jpg"
+        alt="Visuel du film L'Odyssée">
+
+    <p>L’Odyssée</p>
+
+    <small>APERÇU — DÉMONSTRATION</small>
+
+    <a href="https://www.odysseymovie.com/"
        target="_blank"
        rel="noopener noreferrer">
-       Voir sur Google TV ↗
+       Découvrir le film
     </a>
+
 </div>
 </section>
 
