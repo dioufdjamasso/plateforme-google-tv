@@ -1718,7 +1718,6 @@ function toggleVideoAction(button, videoId) {
         "gtvSelectedButtons_" + profileId + "_" + videoId,
         JSON.stringify(selectedButtons)
     );
-    const container = button.parentElement;
     const buttons = container.querySelectorAll('button');
 
     const allSelected = Array.from(buttons)
