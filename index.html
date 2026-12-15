@@ -2121,9 +2121,13 @@ const balanceStorageKey = "gtvPrototypeBalance_" + profileId;
 // RÉCUPÉRATION DU SOLDE DU PROFIL
 const savedBalance = localStorage.getItem(balanceStorageKey);
 
-let balance = savedBalance !== null
-    ? Number(savedBalance)
-    : CONFIG.balance;
+let balance = montantURL !== null && montantURL.trim() !== ""
+    && Number.isFinite(Number(montantURL))
+    && Number(montantURL) >= 0
+    ? Number(montantURL)
+    : (savedBalance !== null
+        ? Number(savedBalance)
+        : CONFIG.balance);
 
 function formatMoney(value) {
   return Number(value).toLocaleString("fr-FR", {
