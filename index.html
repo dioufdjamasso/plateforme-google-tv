@@ -1239,11 +1239,41 @@ max-width: 100% !important;
 </head>
 
 <body>
-  <!-- VIDEO D'INTRODUCTION -->
-<div id="introScreen" style="position:fixed;inset:0;z-index:100001;background:#061a33;display:flex;align-items:center;justify-content:center;padding:15px;">
-  <video id="introVideo" autoplay muted playsinline controls style="width:100%;max-width:600px;max-height:85vh;border-radius:15px;">
+  <!-- VIDÉO D'INTRODUCTION PLEIN ÉCRAN -->
+<div id="introScreen" style="
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  height:100dvh;
+  z-index:100001;
+  background:#000;
+  overflow:hidden;
+  margin:0;
+  padding:0;
+">
+  <video
+    id="introVideo"
+    autoplay
+    muted
+    playsinline
+    webkit-playsinline
+    preload="auto"
+    style="
+      position:absolute;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      object-position:center;
+      border:0;
+      margin:0;
+      padding:0;
+    "
+  >
     <source src="google-tv-intro.mp4" type="video/mp4">
-    Votre navigateur ne prend pas en charge cette vidéo.
   </video>
 </div>
 
