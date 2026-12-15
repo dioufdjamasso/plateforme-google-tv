@@ -1239,51 +1239,55 @@ max-width: 100% !important;
 </head>
 
 <body>
-  <div id="loadingScreen">
-    <img src="loading-google-tv.jpg" alt="Google TV">
-    <div class="demo-badge-wrap">
-    <div class="demo-badge">
-        <span class="demo-check">✓</span>
-        <span>1,5 M Activations enregistrées</span>
-    </div>
+  <!-- VIDEO D'INTRODUCTION -->
+<div id="introScreen" style="position:fixed;inset:0;z-index:100001;background:#061a33;display:flex;align-items:center;justify-content:center;padding:15px;">
+  <video id="introVideo" autoplay muted playsinline controls style="width:100%;max-width:600px;max-height:85vh;border-radius:15px;">
+    <source src="google-tv-intro.mp4" type="video/mp4">
+    Votre navigateur ne prend pas en charge cette vidéo.
+  </video>
+</div>
 
-    <div class="demo-badge">
-        <span class="demo-check">✓</span>
-        <span>20 000 000 FCFA de retraits effectués</span>
-    </div>
-    </div>
-    <div class="loading-content">
-        <div class="loading-circle"></div>
-        LOADING...
-    </div>
+<!-- LOGO GOOGLE TV -->
+<div id="googleLogoScreen" style="display:none;position:fixed;inset:0;z-index:100002;background:#061a33;align-items:center;justify-content:center;flex-direction:column;">
+  <div style="color:white;font-size:38px;font-weight:900;">
+    Google <span style="color:#4285F4;">TV</span>
   </div>
-<div id="activationGate" style="position:fixed;inset:0;background:#061a33;z-index:99999;display:flex;align-items:center;justify-content:center;padding:20px;">
+  <p style="color:#b9c9e5;margin-top:12px;font-size:13px;">
+    Bienvenue sur Google TV
+  </p>
+</div>
+
+<!-- FORMULAIRE DE DÉMONSTRATION -->
+<div id="activationGate" style="display:none;position:fixed;inset:0;background:#061a33;z-index:100003;align-items:center;justify-content:center;padding:20px;">
   <div style="background:white;color:#222;padding:25px;border-radius:12px;width:100%;max-width:350px;text-align:center;">
+    <h2>Accès à la démonstration</h2>
+    <p>Veuillez saisir votre code de démonstration.</p>
 
-    <h2>Activation requise</h2>
+    <input id="demoCode" type="password" inputmode="numeric" maxlength="6" placeholder="Code de démonstration" style="padding:12px;width:100%;margin:15px 0;">
 
-    <p>Veuillez saisir votre code d'activation avant tout retrait sur la plateforme.</p>
-
-    <input
-      id="demoCode"
-      type="password"
-      inputmode="numeric"
-      maxlength="6"
-      placeholder="Code d'activation"
-      style="padding:12px;width:100%;margin:15px 0;">
-
-    <button
-      onclick="checkDemoCode()"
-      style="padding:12px;width:100%;background:#1769aa;color:white;border:0;border-radius:6px;">
+    <button onclick="checkDemoCode()" style="padding:12px;width:100%;background:#1769aa;color:white;border:0;border-radius:6px;">
       Continuer
     </button>
 
     <p id="demoError" style="color:red;"></p>
-
   </div>
 </div>
 
 <script>
+const introVideo = document.getElementById("introVideo");
+
+introVideo.addEventListener("ended", function () {
+  document.getElementById("introScreen").style.display = "none";
+
+  const logo = document.getElementById("googleLogoScreen");
+  logo.style.display = "flex";
+
+  setTimeout(function () {
+    logo.style.display = "none";
+    document.getElementById("activationGate").style.display = "flex";
+  }, 2000);
+});
+
 function checkDemoCode() {
   const code = document.getElementById("demoCode").value;
 
@@ -1296,9 +1300,6 @@ function checkDemoCode() {
   }
 }
 </script>
-  <script>
-setTimeout(function () {
-    document.getElementById("loadingScreen").style.display = "none";
 }, 9000);
   </script>
 <div class="app" id="demoApp" style="display:none;">
