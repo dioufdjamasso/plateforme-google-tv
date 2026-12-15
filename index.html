@@ -1699,30 +1699,35 @@ function markDemoViewed(number, button) {
     button.textContent = "✓ Consultée";
     button.disabled = true;
     }
-    const videoDemovideoDemoProfileId = "prototype";
+    const videoDemoProfileId = "prototype";
+
 const completedDemoVideos = new Set(
     JSON.parse(
-        localStorage.getItem("gtvDemoCompletedVideos_" + profileId) || "[]"
+        localStorage.getItem(
+            "gtvDemoCompletedVideos_" + videoDemoProfileId
+        ) || "[]"
     )
 );
 
 function toggleVideoAction(button, videoId) {
-    button.classList.toggle('selected');
-    const container = button.parentElement;
+    button.classList.toggle("selected");
 
-    const selectedButtons = Array.from(
-        container.querySelectorAll('button')
-    ).map((btn, index) => btn.classList.contains('selected') ? index : null)
-     .filter(index => index !== null);
+    const container = button.parentElement;
+    const buttons = container.querySelectorAll("button");
+
+    const selectedButtons = Array.from(buttons)
+        .map((btn, index) =>
+            btn.classList.contains("selected") ? index : null
+        )
+        .filter(index => index !== null);
 
     localStorage.setItem(
-        "gtvSelectedButtons_" + profileId + "_" + videoId,
+        "gtvSelectedButtons_" + videoDemoProfileId + "_" + videoId,
         JSON.stringify(selectedButtons)
     );
-    const buttons = container.querySelectorAll('button');
 
     const allSelected = Array.from(buttons)
-        .every(btn => btn.classList.contains('selected'));
+        .every(btn => btn.classList.contains("selected"));
 
     if (allSelected) {
         completedDemoVideos.add(videoId);
@@ -1730,12 +1735,14 @@ function toggleVideoAction(button, videoId) {
         completedDemoVideos.delete(videoId);
     }
 
-    let total = 0;
     localStorage.setItem(
-        "gtvDemoCompletedVideos_" + profileId,
+        "gtvDemoCompletedVideos_" + videoDemoProfileId,
         JSON.stringify([...completedDemoVideos])
     );
-    document.querySelectorAll('.video-actions').forEach(card => {
+
+    let total = 0;
+
+    document.querySelectorAll(".video-actions").forEach(card => {
         const id = Number(card.dataset.demoId);
 
         if (completedDemoVideos.has(id)) {
@@ -1743,34 +1750,46 @@ function toggleVideoAction(button, videoId) {
         }
     });
 
-    document.getElementById('demoUsdBalance').textContent =
+    document.getElementById("demoUsdBalance").textContent =
         total.toFixed(2);
 
-    document.getElementById('demoProgress').textContent =
-        completedDemoVideos.size + '/2 vidéos complétées';
+    document.getElementById("demoProgress").textContent =
+        completedDemoVideos.size + "/2 vidéos complétées";
 
-    button.innerHTML = button.classList.contains('selected')
-        ? '✓<br>Activé'
-        : '♡<br>Réessayer';
+    button.innerHTML = button.classList.contains("selected")
+        ? "✓<br>Activé"
+        : "♡<br>Réessayer";
 }
-    document.querySelectorAll('.video-actions').forEach(card => {
+
+document.querySelectorAll(".video-actions").forEach(card => {
     const videoId = Number(card.dataset.demoId);
 
     const saved = JSON.parse(
         localStorage.getItem(
-            "gtvSelectedButtons_" + profileId + "_" + videoId
+            "gtvSelectedButtons_" + videoDemoProfileId + "_" + videoId
         ) || "[]"
     );
 
-    const buttons = card.querySelectorAll('button');
+    const buttons = card.querySelectorAll("button");
 
     saved.forEach(index => {
         if (buttons[index]) {
-            buttons[index].classList.add('selected');
-            buttons[index].innerHTML = '✓<br>Activé';
+            buttons[index].classList.add("selected");
+            buttons[index].innerHTML = "✓<br>Activé";
         }
     });
 });
+
+let initialTotal = 0;
+
+document.querySelectorAll(".video-actions").forEach(card => {
+    if (completedDemoVideos.has(Number(card.dataset.demoId))) {
+        initialTotal += Number(card.dataset.demoUsd);
+    }
+});
+
+document.getElementById("demoUsdBalance").textContent =
+    initialTotal.toFixed(2);
   </script>
 </section>
 
