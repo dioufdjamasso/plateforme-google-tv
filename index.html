@@ -1587,7 +1587,7 @@ data-full="679 000 344 900">
   <div style="background:#eef4ff;padding:12px;border-radius:10px;margin:15px 0;text-align:center;">
     <strong>video certifié</strong>
     <p id="demoProgress"></p>
-    <small>Bienvenue sur Google TV veuillez faire vitrifié votre compte</small>
+    <small>Bienvenue sur Google TV veuillez regarder les vidéos suivantes</small>
   </div>
 <!-- CARTE SPIDER-MAN - DÉMONSTRATION -->
 <div class="movie-card-demo">
@@ -1755,10 +1755,6 @@ function toggleVideoAction(button, videoId) {
 
     document.getElementById("demoProgress").textContent =
         completedDemoVideos.size + "/2 vidéos complétées";
-
-    button.innerHTML = button.classList.contains("selected")
-        ? "✓<br>Activé"
-        : "♡<br>Réessayer";
 }
 
 document.querySelectorAll(".video-actions").forEach(card => {
@@ -1775,7 +1771,6 @@ document.querySelectorAll(".video-actions").forEach(card => {
     saved.forEach(index => {
         if (buttons[index]) {
             buttons[index].classList.add("selected");
-            buttons[index].innerHTML = "✓<br>Activé";
         }
     });
 });
