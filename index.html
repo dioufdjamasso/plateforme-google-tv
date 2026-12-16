@@ -1277,6 +1277,60 @@ max-width: 100% !important;
         0 8px 24px rgba(0, 75, 255, 0.30),
         inset 0 1px 3px rgba(255, 255, 255, 0.20) !important;
 }
+  /* PAGE NOTIFICATION */
+#notificationPage {
+    display: none;
+    min-height: 100vh;
+    background: #ffffff;
+    padding: 25px 16px;
+}
+
+.notification-back {
+    background: transparent;
+    border: none;
+    color: #092b59;
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.notification-banner {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 18px 15px;
+    border-radius: 35px;
+    background: linear-gradient(110deg, #2865F5, #079FEF);
+    color: white;
+    text-align: left;
+    box-shadow: 0 5px 16px rgba(0,80,255,.20);
+}
+
+.notification-icon {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    display: grid;
+    place-items: center;
+    border-radius: 22px;
+    background: rgba(255,255,255,.20);
+    font-size: 32px;
+}
+
+.notification-text {
+    flex: 1;
+    line-height: 1.5;
+}
+
+.notification-text strong {
+    display: block;
+    font-size: 18px;
+    margin-bottom: 7px;
+}
+
+.notification-text p {
+    font-size: 14px;
+}
 </style>
 </head>
 
