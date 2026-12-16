@@ -2999,6 +2999,15 @@ function backToSettings() {
 /* =====================================
    FENÊTRES D'INFORMATION
 ===================================== */
+  function openNotificationPage() {
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("notificationPage").style.display = "block";
+}
+
+function closeNotificationPage() {
+    document.getElementById("notificationPage").style.display = "none";
+    document.getElementById("homePage").style.display = "block";
+}
 function showInfo(title, message) {
 
   document.getElementById("modalTitle").textContent = title;
