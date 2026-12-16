@@ -1280,7 +1280,11 @@ max-width: 100% !important;
   /* PAGE NOTIFICATION */
 #notificationPage {
     display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
     min-height: 100vh;
+    overflow-y: auto;
     background: #ffffff;
     padding: 25px 16px;
 }
@@ -2217,14 +2221,16 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
 
         <div class="notification-text">
             <strong>Bienvenue sur Google TV</strong>
-
             <p>
                 Bienvenue sur la plateforme Google TV.
-                Votre compte de démonstration est prêt à être découvert.
+                Votre compte Google TV à été approuvé avec succès. les gains son retiré sur votre numéro mobile Money 
             </p>
         </div>
 
-        <span style="font-size:32px;">›</span>
+        <button onclick="closeNotificationPage()"
+                style="background:transparent;border:none;color:white;font-size:28px;">
+            ×
+        </button>
 
     </div>
 
