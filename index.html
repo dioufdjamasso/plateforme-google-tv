@@ -1591,29 +1591,12 @@ max-width: 100% !important;
 
   <div style="background:white;color:#222;padding:25px;border-radius:12px;width:100%;max-width:350px;text-align:center;">
 
-    <h2>TABLEAU DE DÉMONSTRATION</h2>
-
-    <p>Choisissez votre pays</p>
-
-    <select id="demoCountry" style="padding:12px;width:100%;margin:10px 0;">
-      <option value="+225">🇨🇮 Côte d’Ivoire (+225)</option>
-      <option value="+229">🇧🇯 Bénin (+229)</option>
-      <option value="+221">🇸🇳 Sénégal (+221)</option>
-      <option value="+223">🇲🇱 Mali (+223)</option>
-      <option value="+226">🇧🇫 Burkina Faso (+226)</option>
-      <option value="+228">🇹🇬 Togo (+228)</option>
-      <option value="+224">🇬🇳 Guinée (+224)</option>
-      <option value="+237">🇨🇲 Cameroun (+237)</option>
-      <option value="+33">🇫🇷 France (+33)</option>
-    </select>
-
-    <input id="demoPhone" type="tel"
-      placeholder="Numéro de téléphone de démonstration"
+    <h2>VEUILLEZ SAISIR VOTRE CODE D'ACTIVATION</h2>
       style="padding:12px;width:100%;margin:10px 0;">
 
     <input id="demoCode" type="password"
       inputmode="numeric" maxlength="6"
-      placeholder="Code de démonstration"
+      placeholder="Code d'accès"
       style="padding:12px;width:100%;margin:10px 0;">
 
     <button onclick="checkDemoCode()"
@@ -1623,7 +1606,7 @@ max-width: 100% !important;
 
     <p id="demoError" style="color:red;"></p>
 
-    <small>PROTOTYPE — ACCÈS DE DÉMONSTRATION</small>
+    <small>CODE D'ACTIVATION REQUISES</small>
 
   </div>
 </div>
@@ -1918,10 +1901,10 @@ padding: 3px;
     Bienvenue,<br>
     <span id="homePhone"></span>
   </div>
-<!-- QR CODE EN HAUT À DROITE -->
-<div class="qr-prototype" style="position:absolute; top:12px; right:14px; z-index:5;">
+<!-- QR CODE INDÉPENDANT -->
+<div class="qr-prototype" style="position:fixed; top:130px; right:14px; z-index:9999;">
     <div id="qrCode"></div>
-    <small>FICHE PROTOTYPE</small>
+    <small>QR</small>
 </div>
   <div class="balances-grid">
 
