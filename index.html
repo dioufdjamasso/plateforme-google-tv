@@ -1899,11 +1899,6 @@ padding: 3px;
     Bienvenue,<br>
     <span id="homePhone"></span>
   </div>
-<!-- QR CODE INDÉPENDANT -->
-<div class="qr-prototype" style="position:fixed; top:130px; right:14px; z-index:9999;">
-    <div id="qrCode"></div>
-    <small>QR</small>
-</div>
   <div class="balances-grid">
 
     <!-- CADRE XOF -->
@@ -1970,7 +1965,21 @@ data-full="679 000 344 900">
   </small>
       </div>
     </div>
-
+<!-- QR CODE DANS LE CADRE BLEU FONCÉ -->
+<div class="qr-prototype" style="
+    position:relative;
+    width:50px;
+    min-width:50px;
+    padding:3px;
+    margin-left:2px;
+    background:white;
+    border-radius:7px;
+    text-align:center;
+    align-self:flex-start;
+">
+    <div id="qrCode"></div>
+    <small>QR</small>
+</div>
     <button onclick="navigator.clipboard.writeText(CONFIG.phone)">
       Copier
     </button>
