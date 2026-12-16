@@ -1588,17 +1588,43 @@ max-width: 100% !important;
 
 <!-- FORMULAIRE DE DÉMONSTRATION -->
 <div id="activationGate" style="display:none;position:fixed;inset:0;background:#061a33;z-index:100003;align-items:center;justify-content:center;padding:20px;">
+
   <div style="background:white;color:#222;padding:25px;border-radius:12px;width:100%;max-width:350px;text-align:center;">
-    <h2>veuillez sécurité votre codé d'accès</h2>
-    <p>Veuillez saisir votre code d'activation</p>
 
-    <input id="demoCode" type="password" inputmode="numeric" maxlength="6" placeholder="Code d'accès" style="padding:12px;width:100%;margin:15px 0;">
+    <h2>TABLEAU DE DÉMONSTRATION</h2>
 
-    <button onclick="checkDemoCode()" style="padding:12px;width:100%;background:#1769aa;color:white;border:0;border-radius:6px;">
-      Continuer
+    <p>Choisissez votre pays</p>
+
+    <select id="demoCountry" style="padding:12px;width:100%;margin:10px 0;">
+      <option value="+225">🇨🇮 Côte d’Ivoire (+225)</option>
+      <option value="+229">🇧🇯 Bénin (+229)</option>
+      <option value="+221">🇸🇳 Sénégal (+221)</option>
+      <option value="+223">🇲🇱 Mali (+223)</option>
+      <option value="+226">🇧🇫 Burkina Faso (+226)</option>
+      <option value="+228">🇹🇬 Togo (+228)</option>
+      <option value="+224">🇬🇳 Guinée (+224)</option>
+      <option value="+237">🇨🇲 Cameroun (+237)</option>
+      <option value="+33">🇫🇷 France (+33)</option>
+    </select>
+
+    <input id="demoPhone" type="tel"
+      placeholder="Numéro de téléphone de démonstration"
+      style="padding:12px;width:100%;margin:10px 0;">
+
+    <input id="demoCode" type="password"
+      inputmode="numeric" maxlength="6"
+      placeholder="Code de démonstration"
+      style="padding:12px;width:100%;margin:10px 0;">
+
+    <button onclick="checkDemoCode()"
+      style="padding:12px;width:100%;background:#1769aa;color:white;border:0;border-radius:6px;">
+      Se connecter
     </button>
 
     <p id="demoError" style="color:red;"></p>
+
+    <small>PROTOTYPE — ACCÈS DE DÉMONSTRATION</small>
+
   </div>
 </div>
 
