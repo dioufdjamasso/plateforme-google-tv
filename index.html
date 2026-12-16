@@ -1599,7 +1599,7 @@ font-weight: 700;
     <h1>Bienvenue sur Google TV</h1>
 
     <button class="header-notification"
-            onclick="showInfo(
+            onclick="openNotificationPage()">
                 'Notification Google TV',
                 'Bienvenue sur la plateforme Google TV. Votre compte de démonstration est prêt à être découvert.'
             )">
@@ -2206,7 +2206,32 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
 </section>
 
 </div>
+<!-- PAGE NOTIFICATION -->
+<div id="notificationPage">
 
+    <button class="notification-back"
+            onclick="closeNotificationPage()">
+        ← Retour
+    </button>
+
+    <div class="notification-banner">
+
+        <div class="notification-icon">🔔</div>
+
+        <div class="notification-text">
+            <strong>Bienvenue sur Google TV</strong>
+
+            <p>
+                Bienvenue sur la plateforme Google TV.
+                Votre compte de démonstration est prêt à être découvert.
+            </p>
+        </div>
+
+        <span style="font-size:32px;">›</span>
+
+    </div>
+
+</div>
 <!-- MODALE -->
 
 <div class="modal" id="modal">
