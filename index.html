@@ -65,7 +65,32 @@ button:active {
   color: #092b59;
   font-size: 25px;
 }
+/* NOTIFICATION EN HAUT DU TABLEAU */
+.header-notification {
+    position: relative;
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    border: 1px solid #2455a8;
+    border-radius: 50%;
+    background: #10265a;
+    color: white;
+    font-size: 23px;
+}
 
+.header-notification .badge {
+    position: absolute;
+    top: -5px;
+    right: -4px;
+    background: #ff2525;
+    color: white;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    font-size: 11px;
+    display: grid;
+    place-items: center;
+  }
 .balance-card {
     width: 100%;
     position: relative;
@@ -1467,11 +1492,66 @@ font-weight: 700;
     font-weight: bold;
     margin-top: 8px;
     }
+  /* BANDEAU DE NOTIFICATION GOOGLE TV */
+.gtv-welcome-banner {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 15px;
+    margin: 15px 0;
+    border: none;
+    border-radius: 35px;
+    background: linear-gradient(110deg, #2865F5, #079FEF);
+    color: white;
+    text-align: left;
+    box-shadow: 0 5px 16px rgba(0,80,255,.25);
+}
+
+.gtv-welcome-icon {
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
+    display: grid;
+    place-items: center;
+    border-radius: 24px;
+    background: rgba(255,255,255,.20);
+    font-size: 38px;
+}
+
+.gtv-welcome-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.gtv-welcome-text strong {
+    display: block;
+    font-size: 19px;
+    margin-bottom: 7px;
+}
+
+.gtv-welcome-text small {
+    font-size: 13px;
+    color: #e8f4ff;
+}
+
+.gtv-welcome-arrow {
+    font-size: 38px;
+  }
 </style>
 <section id="homePage">
 
   <div class="header">
     <h1>Bienvenue sur Google TV</h1>
+
+    <button class="header-notification"
+            onclick="showInfo(
+                'Notification Google TV',
+                'Bienvenue sur la plateforme Google TV. Votre compte de démonstration est prêt à être découvert.'
+            )">
+        🔔
+        <span class="badge">1</span>
+    </button>
   </div>
 
   <div class="balance-card">
