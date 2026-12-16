@@ -1880,6 +1880,37 @@ padding: 3px;
     color: #fff;
     letter-spacing: 0.4px;
   }
+  /* POSITION CORRECTE DU QR CODE */
+.account-details {
+    position: relative !important;
+}
+
+.account-info {
+    padding-right: 78px !important;
+    box-sizing: border-box !important;
+}
+
+.qr-prototype {
+    position: absolute !important;
+    right: 12px !important;
+    top: 14px !important;
+    width: 64px !important;
+    min-width: 64px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    z-index: 5;
+}
+
+#qrCode,
+#qrCode img,
+#qrCode canvas {
+    width: 64px !important;
+    height: 64px !important;
+    display: block !important;
+  }
 </style>
 <section id="homePage">
 
