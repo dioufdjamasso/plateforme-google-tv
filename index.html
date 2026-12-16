@@ -1392,6 +1392,23 @@ max-width: 100% !important;
     max-width: 100% !important;
     object-fit: contain !important;
 }
+  /* CORRECTION DU DÉFILEMENT DE LA NOTIFICATION */
+.notification-banner {
+    box-sizing: border-box;
+    max-width: 100%;
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.notification-text {
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.notificationPage,
+#notificationPage {
+    overflow-x: hidden;
+}
 </style>
 </head>
 
