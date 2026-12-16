@@ -1836,6 +1836,29 @@ font-weight: 700;
 .video-actions button {
     font-size: 11px !important;
 }
+  .qr-prototype {
+    width: 85px;
+    min-width: 85px;
+    padding: 6px;
+    background: white;
+    border: 2px solid white;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.qr-prototype small {
+    display: block;
+    color: #092b59;
+    font-size: 7px;
+    font-weight: bold;
+    margin-top: 4px;
+}
+
+#qrCode img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
 </style>
 <section id="homePage">
 
@@ -1888,7 +1911,10 @@ font-weight: 700;
         vidéo compté 
     </small>
 </div>
-
+<div class="qr-prototype">
+    <div id="qrCode"></div>
+    <small>FICHE PROTOTYPE</small>
+</div>
   </div>
 
   <div class="account-details">
