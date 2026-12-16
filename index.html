@@ -1859,6 +1859,20 @@ font-weight: 700;
     height: auto;
     display: block;
 }
+  .wallet-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.wallet-heading h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.4px;
+  }
 </style>
 <section id="homePage">
 
@@ -1893,10 +1907,14 @@ font-weight: 700;
     </div>
 
     <!-- PORTEFEUILLE USD - DÉMONSTRATION -->
-<div class="balance-box">
-    <h3 style="font-size:16px; font-weight:800; color:#fff; text-shadow:0 0 6px rgba(255,255,255,0.5); letter-spacing:0.4px;">
-    PORTEFEUILLE USD
-    </h3>
+<div class="wallet-heading">
+    <h3>PORTEFEUILLE USD</h3>
+
+    <div class="qr-prototype">
+        <div id="qrCode"></div>
+        <small>FICHE PROTOTYPE</small>
+    </div>
+</div>
 
     <div class="balance-amount">
         <span id="demoUsdBalance">0.00</span>
