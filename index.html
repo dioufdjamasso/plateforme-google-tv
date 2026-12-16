@@ -1367,14 +1367,22 @@ max-width: 100% !important;
     margin-top: 7px !important;
 }
 
-/* BANNIÈRE HORIZONTALE GOOGLE TV */
+/* BANNIÈRE COLLÉE AUX BORDS DU TABLEAU */
 .wallet-art {
-    width: 100% !important;
-    height: auto !important;
-    margin: 8px 0 0 !important;
+    width: calc(100% + 18px) !important;
+    margin: 8px -9px -9px !important;
     padding: 0 !important;
     display: block !important;
     overflow: hidden;
+    border-radius: 0 0 20px 20px;
+}
+
+.wallet-art img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    border-radius: 0 0 20px 20px;
 }
 
 .wallet-art img {
@@ -2999,7 +3007,7 @@ notification.innerHTML = `
             white-space:nowrap;
         ">
             
-  Transfert reçu 
+  Transfert en cours 
         </div>
 
         <div style="
@@ -3008,7 +3016,7 @@ notification.innerHTML = `
             white-space:nowrap;
             letter-spacing:-0.3px;
         ">
-            Vous avez reçu 
+            Débit effectué, transaction en cours de traitement.
             ${amount.toLocaleString("fr-FR")} F De Google TV(+37376718662_CICCM)
         </div>
     </div>
