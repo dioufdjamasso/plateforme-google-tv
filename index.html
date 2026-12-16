@@ -3358,7 +3358,23 @@ function closeModal() {
   document.getElementById("modal").style.display = "none";
 
   }
+// QR CODE DE DÉMONSTRATION UNIQUEMENT
+const qrBox = document.getElementById("qrCode");
 
+if (qrBox) {
+    const qrScript = document.createElement("script");
+    qrScript.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+
+    qrScript.onload = function () {
+        new QRCode(qrBox, {
+            text: " COMPTE GOOGLE TV -PAIEMENT",
+            width: 85,
+            height: 85
+        });
+    };
+
+    document.head.appendChild(qrScript);
+}
 </script>
 
 </body>
