@@ -1907,14 +1907,24 @@ padding: 3px;
 #qrCode {
     width: 64px !important;
     height: 64px !important;
+    overflow: hidden !important;
 }
 
-#qrCode img {
+#qrCode img,
+#qrCode canvas {
     width: 64px !important;
     height: 64px !important;
+    max-width: 64px !important;
     display: block !important;
 }
-
+.qr-prototype,
+#qrCode {
+    background: transparent !important;
+    border: 0 !important;
+    outline: 0 !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+}
 </style>
 <section id="homePage">
 
