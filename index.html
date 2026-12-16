@@ -1904,13 +1904,20 @@ padding: 3px;
     z-index: 5;
 }
 
-#qrCode,
-#qrCode img,
-#qrCode canvas {
+#qrCode {
+    width: 64px !important;
+    height: 64px !important;
+}
+
+#qrCode img {
     width: 64px !important;
     height: 64px !important;
     display: block !important;
-  }
+}
+
+#qrCode canvas {
+    display: none !important;
+}
 </style>
 <section id="homePage">
 
