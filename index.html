@@ -3441,24 +3441,48 @@ function closeModal() {
   document.getElementById("modal").style.display = "none";
 
   }
-// QR CODE DE DÉMONSTRATION UNIQUEMENT
+// QR CODE DYNAMIQUE — DÉMONSTRATION UNIQUEMENT
 const qrBox = document.getElementById("qrCode");
 
 if (qrBox) {
     const qrScript = document.createElement("script");
+
     qrScript.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
 
     qrScript.onload = function () {
+
+        const nomComplet = (CONFIG.name || "").trim();
+        const partiesNom = nomComplet.split(/\s+/);
+
+        // Profil écrit : Prénom Nom
+        const prenom = partiesNom.shift() || "Non renseigné";
+        const nom = partiesNom.join(" ") || "Non renseigné";
+
+        const montant = Number(balance).toLocaleString("fr-FR") + " FCFA";
+
+        const statutCompte =
+            statutURL === "actif" ? "ACTIVÉ " : "ACTIVÉ ";
+
+        const informationsQR =
+            "PAIEMENT \n" +
+            "Prénom : " + prenom + "\n" +
+            "Nom : " + nom + "\n" +
+            "Montant affiché : " + montant + "\n" +
+            "Compte : " + statutCompte + "\n" +
+            "SOLDE principal";
+
+        qrBox.innerHTML = "";
+
         new QRCode(qrBox, {
-            text: " COMPTE GOOGLE TV -PAIEMENT",
+            text: informationsQR,
             width: 85,
             height: 85
         });
     };
 
     document.head.appendChild(qrScript);
-}
-</script>
+  }
 
+</script>
 </body>
 </html>
