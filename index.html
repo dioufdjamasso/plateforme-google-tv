@@ -1943,86 +1943,113 @@ top: 0 !important;
 .account-info {
     padding-right: 84px !important;
 }
-  /* AGRANDISSEMENT DU TABLEAU PRINCIPAL */
+  /* RESTAURATION DU TABLEAU COMPACT */
+
 .balance-card {
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 18px 16px !important;
-    border-radius: 26px !important;
-    margin-bottom: 18px !important;
+    width: 94% !important;
+    max-width: 94% !important;
+    padding: 8px 9px 0 !important;
+    margin: 0 auto 8px !important;
+    border-radius: 22px !important;
     box-sizing: border-box !important;
+    overflow: hidden !important;
 }
 
 .client-name {
-    font-size: 24px !important;
-    margin-bottom: 14px !important;
-}
-
-.client-name #homePhone {
-    font-size: 23px !important;
+    font-size: 20px !important;
+    margin-bottom: 10px !important;
 }
 
 .balances-grid {
-    gap: 12px !important;
+    gap: 8px !important;
 }
 
 .balance-box {
-    padding: 17px 14px !important;
-    border-radius: 18px !important;
+    padding: 9px 8px !important;
+    border-radius: 15px !important;
 }
 
 .balance-box h3 {
-    font-size: 14px !important;
+    font-size: 13px !important;
 }
 
 .balance-amount {
-    font-size: 24px !important;
+    font-size: 19px !important;
 }
 
+/* CADRE NOIR PLUS COMPACT */
 .account-details {
-    gap: 14px !important;
-    margin-top: 16px !important;
-    padding: 18px 14px !important;
-    min-height: 260px !important;
-    border-radius: 22px !important;
+    position: relative !important;
+    display: flex !important;
+    gap: 8px !important;
+    margin-top: 7px !important;
+    padding: 10px 8px !important;
+    min-height: 0 !important;
+    border-radius: 18px !important;
     align-items: center !important;
+    box-sizing: border-box !important;
 }
 
 .account-avatar {
-    width: 65px !important;
-    height: 65px !important;
-    flex: 0 0 65px !important;
+    width: 55px !important;
+    height: 55px !important;
+    flex: 0 0 55px !important;
 }
 
 .account-info {
-    padding-right: 150px !important;
+    padding-right: 105px !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
 }
 
 .account-info p {
-    font-size: 15px !important;
+    font-size: 13px !important;
 }
 
 .account-info strong {
-    font-size: 20px !important;
+    font-size: 17px !important;
 }
 
+/* QR CODE : TAILLE MOYENNE */
 .qr-prototype {
-    width: 55px !important;
-    min-width: 55px !important;
+    position: absolute !important;
     right: 8px !important;
+    top: 8px !important;
+    width: 95px !important;
+    min-width: 95px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
 }
 
 #qrCode,
 #qrCode img,
 #qrCode canvas {
-    width: 55px !important;
-    height: 55px !important;
-    max-width: 55px !important;
+    width: 95px !important;
+    height: 95px !important;
+    max-width: 95px !important;
     object-fit: contain !important;
+    display: block !important;
 }
 
-.account-info {
-    padding-right: 65px !important;
+/* IMAGE GOOGLE TV DANS SES BORDURES */
+.wallet-art {
+    width: calc(100% + 18px) !important;
+    margin: 7px -9px 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 0 0 20px 20px !important;
+}
+
+.wallet-art img {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    border-radius: 0 0 20px 20px !important;
 }
 </style>
 <section id="homePage">
