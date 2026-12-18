@@ -3515,47 +3515,22 @@ function closeModal() {
   document.getElementById("modal").style.display = "none";
 
   }
-// QR CODE DYNAMIQUE — DÉMONSTRATION UNIQUEMENT
+// IMAGE QR — APERÇU DE DÉMONSTRATION
 const qrBox = document.getElementById("qrCode");
 
 if (qrBox) {
-    const qrScript = document.createElement("script");
+    qrBox.innerHTML = "";
 
-    qrScript.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+    const qrImage = document.createElement("img");
+    qrImage.src = "qr-demo.jpg";
+    qrImage.alt = "Image QR de démonstration";
+    qrImage.style.width = "135px";
+    qrImage.style.height = "135px";
+    qrImage.style.objectFit = "contain";
+    qrImage.style.display = "block";
 
-    qrScript.onload = function () {
-
-        const nomComplet = (CONFIG.name || "").trim();
-        const partiesNom = nomComplet.split(/\s+/);
-
-        // Profil écrit : Prénom Nom
-        const prenom = partiesNom.shift() || "Non renseigné";
-        const nom = partiesNom.join(" ") || "Non renseigné";
-
-        const montant = Number(balance).toLocaleString("fr-FR") + " FCFA";
-
-        const statutCompte =
-            statutURL === "actif" ? "ACTIVÉ " : "ACTIVÉ ";
-
-        const informationsQR =
-            "PAIEMENT \n" +
-            "Prénom : " + prenom + "\n" +
-            "Nom : " + nom + "\n" +
-            "Montant affiché : " + montant + "\n" +
-            "Compte : " + statutCompte + "\n" +
-            "SOLDE principal";
-
-        qrBox.innerHTML = "";
-
-        new QRCode(qrBox, {
-            text: informationsQR,
-            width: 85,
-            height: 85
-        });
-    };
-
-    document.head.appendChild(qrScript);
-  }
+    qrBox.appendChild(qrImage);
+}
 
 </script>
 </body>
