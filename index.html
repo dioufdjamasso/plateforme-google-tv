@@ -3073,17 +3073,16 @@ const montantLettres = nombreEnLettres(amount);
         status: "ENREGISTRÉE"
     });
 
-    localStorage.setItem(
+    // Déduire le montant du retrait simulé
+balance = balance - amount;
+
+// Enregistrer le nouveau solde du profil
+localStorage.setItem(
     balanceStorageKey,
     String(balance)
 );
-  // Mise à jour du solde de démonstration
-balance = Math.max(0, balance - amount);
 
-localStorage.setItem(
-    "gtvPrototypeBalance",
-    String(balance)
-);
+updateBalance();
 
 updateBalance();
     document.getElementById("withdrawPage").style.display = "none";
