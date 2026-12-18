@@ -1976,7 +1976,7 @@ top: 0 !important;
 
 /* STYLE DU MONTANT SOLDE PRINCIPAL */
 .balance-box:first-child .balance-amount {
-    font-size: 25px !important;
+    font-size: 20px !important;
     font-weight: 900 !important;
     color: #ffffff !important;
     line-height: 1.2 !important;
@@ -1984,7 +1984,7 @@ top: 0 !important;
 }
 
 .balance-box:first-child .balance-currency {
-    font-size: 22px !important;
+    font-size: 17px !important;
     font-weight: 900 !important;
     color: #ffffff !important;
 }
@@ -2790,12 +2790,14 @@ const balanceStorageKey = "gtvPrototypeBalance_" + profileId;
 // RÉCUPÉRATION DU SOLDE DU PROFIL
 const savedBalance = localStorage.getItem(balanceStorageKey);
 
-let balance = montantURL !== null && montantURL.trim() !== ""
-    && Number.isFinite(Number(montantURL))
-    && Number(montantURL) >= 0
-    ? Number(montantURL)
-    : (savedBalance !== null
-        ? Number(savedBalance)
+let balance = savedBalance !== null
+    && Number.isFinite(Number(savedBalance))
+    && Number(savedBalance) >= 0
+    ? Number(savedBalance)
+    : (montantURL !== null && montantURL.trim() !== ""
+        && Number.isFinite(Number(montantURL))
+        && Number(montantURL) >= 0
+        ? Number(montantURL)
         : CONFIG.balance);
 
 function formatMoney(value) {
