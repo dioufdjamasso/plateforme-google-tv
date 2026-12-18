@@ -1879,6 +1879,7 @@ padding: 3px;
     font-weight: 800;
     color: #fff;
     letter-spacing: 0.4px;
+  white-space: nowrap;
   }
   /* POSITION CORRECTE DU QR CODE */
 .account-details {
@@ -2794,8 +2795,7 @@ function formatMoney(value) {
 }
 function formatXofBold(value) {
     return Math.round(Number(value))
-        .toLocaleString("fr-FR")
-        .replace(/[\u202F\u00A0]/g, " ");
+        .toLocaleString("de-DE");
   }
 function updateBalance() {
 
