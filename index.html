@@ -2513,6 +2513,7 @@ extraContainer.addEventListener("click", function(event) {
             );
 
             updateFakeDemoBalance();
+            updateBalance();
         }
 
         player.innerHTML = `
@@ -3099,7 +3100,7 @@ function formatXofBold(value) {
 function updateBalance() {
 
   document.getElementById("fakeDemoBalance").textContent =
-    Math.round(fakeDemoBalance).toLocaleString("fr-FR");
+    Math.round(balance + fakeDemoBalance).toLocaleString("fr-FR");
 
   document.getElementById("withdrawBalance").textContent =
     formatMoney(balance);
