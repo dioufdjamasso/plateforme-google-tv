@@ -2417,13 +2417,11 @@ extraVideoIds.forEach((videoId, index) => {
     card.className = "extra-video-card";
 
     card.innerHTML = `
-        <div class="extra-video-player">
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/${videoId}"
-                title="Vidéo ${index + 1}"
-                allowfullscreen
-                loading="lazy">
-            </iframe>
+        <div class="extra-video-player" id="player-${index}">
+            <img
+                src="https://img.youtube.com/vi/${videoId}/hqdefault.jpg"
+                alt="Aperçu vidéo ${index + 1}"
+                style="width:100%;height:100%;object-fit:cover;">
         </div>
 
         <div class="extra-video-info">
@@ -2436,15 +2434,23 @@ extraVideoIds.forEach((videoId, index) => {
             </div>
 
             <div class="extra-demo-label">
-                PRIX INDICATIF — DÉMONSTRATION
+                PRIX 
             </div>
 
             <div class="extra-actions">
-                <button>J'aime</button>
-                <button>Déjà vu</button>
-                <button>Favori</button>
-                <button>Encaisser</button>
+                <button type="button" class="extra-action">J'aime</button>
+                <button type="button" class="extra-action">Déjà vu</button>
+                <button type="button" class="extra-action">Favori</button>
+                <button type="button" class="extra-action">Encaisser</button>
             </div>
+
+            <button type="button"
+                class="extra-play"
+                style="display:none;"
+                data-video="${videoId}"
+                data-index="${index}">
+                ▶ Bande-annonce
+            </button>
         </div>
     `;
 
@@ -2452,8 +2458,41 @@ extraVideoIds.forEach((videoId, index) => {
 });
 
 extraContainer.addEventListener("click", function(event) {
-    if (event.target.tagName === "BUTTON") {
-        event.target.classList.toggle("selected");
+
+    const action = event.target.closest(".extra-action");
+
+    if (action) {
+        action.classList.toggle("selected");
+
+        const card = action.closest(".extra-video-card");
+        const buttons = card.querySelectorAll(".extra-action");
+
+        const allSelected = Array.from(buttons)
+            .every(button => button.classList.contains("selected"));
+
+        const playButton = card.querySelector(".extra-play");
+
+        playButton.style.display = allSelected ? "block" : "none";
+        return;
+    }
+
+    const playButton = event.target.closest(".extra-play");
+
+    if (playButton) {
+        const videoId = playButton.dataset.video;
+        const index = playButton.dataset.index;
+
+        const player = document.getElementById("player-" + index);
+
+        player.innerHTML = `
+            <iframe
+                src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1"
+                title="Bande-annonce"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen
+                style="width:100%;height:100%;border:0;">
+            </iframe>
+        `;
     }
 });
 </script>
@@ -2534,6 +2573,23 @@ extraContainer.addEventListener("click", function(event) {
     .extra-videos {
         grid-template-columns: 1fr;
     }
+}
+  .extra-play {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 13px;
+    background: #51371f;
+    color: #f4d8b8;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.extra-play:active {
+    opacity: 0.8;
 }
 </style>
 <!-- FIN DES 53 VIDÉOS SUPPLÉMENTAIRES -->
