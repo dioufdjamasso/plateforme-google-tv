@@ -3150,9 +3150,7 @@ function openWithdraw() {
         return;
     }
 
-    alert(
-        "vos retrait sont traité directement sur vos numéros mobile Money"
-    );
+    showGoogleTVAlert("Google TV : vos retrait sont traité directement sur vos numéros mobile Money");
 
     document.getElementById("homePage").style.display = "none";
     document.getElementById("settingsPage").style.display = "none";
@@ -3847,7 +3845,33 @@ qrImage.style.height = "105px";
 
     qrBox.appendChild(qrImage);
 }
+function showGoogleTVAlert(message) {
+    const box = document.createElement("div");
 
+    box.style.cssText = `
+        position:fixed;
+        inset:0;
+        background:rgba(0,0,0,0.6);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        z-index:99999;
+    `;
+
+    box.innerHTML = `
+        <div style="background:white;color:#222;padding:22px;
+        border-radius:12px;width:85%;max-width:350px;text-align:center;">
+            <h3 style="color:#174ea6;">Google TV</h3>
+            <p></p>
+            <button style="padding:10px 25px;background:#174ea6;
+            color:white;border:0;border-radius:8px;">OK</button>
+        </div>
+    `;
+
+    box.querySelector("p").textContent = message;
+    box.querySelector("button").onclick = () => box.remove();
+    document.body.appendChild(box);
+  }
 </script>
 </body>
 </html>
