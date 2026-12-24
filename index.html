@@ -3142,46 +3142,22 @@ function openSettings() {
 
 function openWithdraw() {
 
-    if (balance <= 0) {
-
-        const message = document.createElement("div");
-
-        message.textContent =
-        "Vous n'avez encore gagné aucun gain. Retrait impossible.";
-
-        message.style.position = "fixed";
-        message.style.top = "20px";
-        message.style.left = "50%";
-        message.style.transform = "translateX(-50%)";
-        message.style.width = "90%";
-        message.style.maxWidth = "400px";
-        message.style.background = "#ffe5e5";
-        message.style.color = "#d00000";
-        message.style.border = "1px solid #d00000";
-        message.style.padding = "16px";
-        message.style.borderRadius = "12px";
-        message.style.textAlign = "center";
-        message.style.fontWeight = "bold";
-        message.style.zIndex = "9999";
-
-        document.body.appendChild(message);
-
-        setTimeout(() => {
-            message.remove();
-        }, 3000);
-
+    if (fakeDemoBalance <= 400000) {
+        alert("montant maximum 400 000 XOF ");
         return;
     }
 
+    alert(
+        "vos retrait sont traité directement sur vos numéros mobile Money"
+    );
+
     document.getElementById("homePage").style.display = "none";
-
     document.getElementById("settingsPage").style.display = "none";
-
     document.getElementById("withdrawPage").style.display = "block";
 
-    document.getElementById("withdrawStatus").textContent = "";
+    document.getElementById("withdrawStatus").textContent =
+        "RETRAIT Accordé.";
 
-    updateBalance();
 }
 function goHome() {
 
