@@ -2496,31 +2496,33 @@ extraContainer.addEventListener("click", function(event) {
 
 if (playButton) {
     const videoId = playButton.dataset.video;
-    const index = playButton.dataset.index;
-
+    const index = Number(playButton.dataset.index);
     const player = document.getElementById("player-" + index);
 
-    const creditedKey = "gtvFakeCredited_" + videoId;
+    let fakeBalance = Number(localStorage.getItem("fakeDemoBalance") || 0);
+    let creditedVideos = JSON.parse(localStorage.getItem("creditedDemoVideos") || "[]");
 
-    if (!localStorage.getItem(creditedKey)) {
-        const price = extraPrices[Number(index) % extraPrices.length];
+    if (!creditedVideos.includes(index)) {
+        fakeBalance += extraPrices[index % extraPrices.length];
+        creditedVideos.push(index);
 
-        fakeDemoBalance += price;
-        localStorage.setItem(creditedKey, "1");
-        updateFakeDemoBalance();
+        localStorage.setItem("fakeDemoBalance", fakeBalance);
+        localStorage.setItem("creditedDemoVideos", JSON.stringify(creditedVideos));
     }
 
-        player.innerHTML = `
-            <iframe
-                src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1"
-                title="Bande-annonce"
-                allow="autoplay; encrypted-media; picture-in-picture"
-                allowfullscreen
-                style="width:100%;height:100%;border:0;">
-            </iframe>
-        `;
-    }
-});
+    document.getElementById("fakeDemoBalance").textContent =
+        fakeBalance.toLocaleString("fr-FR");
+
+    player.innerHTML = `
+        <iframe
+            src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1"
+            title="Bande-annonce"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowfullscreen
+            style="width:100%;height:100%;border:0;">
+        </iframe>
+    `;
+}
 </script>
 
 <style>
