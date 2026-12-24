@@ -3099,7 +3099,7 @@ function formatXofBold(value) {
 function updateBalance() {
 
   document.getElementById("fakeDemoBalance").textContent =
-    formatXofBold(balance);
+    Math.round(fakeDemoBalance).toLocaleString("fr-FR");
 
   document.getElementById("withdrawBalance").textContent =
     formatMoney(balance);
