@@ -2343,7 +2343,200 @@ data-full="679 000 344 900">
     </small>
 </div>
 </div>
+<!-- DÉBUT DES 53 VIDÉOS SUPPLÉMENTAIRES -->
+<div id="extraVideos" class="extra-videos"></div>
 
+<script>
+const extraVideoIds = [
+"els5SGVhaAU",
+"NLXiGXbxl6Q",
+"G_5pzLWjQjY",
+"X-8qwv8xzJM",
+"DF3XjEhJ40Y",
+"ekr2nIex040",
+"e5s8MdtnbMM",
+"Ws28xpwr9RE",
+"iPGgnzc34tY",
+"WCZtkHi5h5I",
+"xcQ262sk3Hs",
+"X3CXWMGP_9w",
+"BaVuM743IdU",
+"qa5HwV1FB8Q",
+"OyZWocE4Evs",
+"0ido0tnzvAE",
+"l4Soat--kjo",
+"1SnMhY8dJ-0",
+"YJ1gur5t83A",
+"dRuHA2w3MMg",
+"F146kAbZ6lg",
+"5QxLpkt1skI",
+"M6wdMbHm85M",
+"NNx39iJetoE",
+"CxumhgRBmP8",
+"TJPFYs_88-g",
+"u1NlmFa0-68",
+"HOjoCnqPsTc",
+"kU0zhrSiOBA",
+"RgunmQWt0Y8",
+"Z-qAiYlMarM",
+"at4De9YQQkU",
+"aVRXc9UkgFc",
+"EB6TTkiLmbA",
+"SyEVsZpivpo",
+"T6lKJ3xO_0g",
+"Ay2FOFF2Kb4",
+"4NmQWdiKy3M",
+"0_iCMhu67pg",
+"jHIywXuHgf0",
+"DbbnBqUem5Q",
+"D3FcEUQ5kYE",
+"BQGftc39VT8",
+"bLydWtRSIXg",
+"vdj710baYDM",
+"KNVelhAuEB8",
+"vXpc5ZydrHE",
+"j8ncl32Uets",
+"OPCAcROp9io",
+"fIHaCB_FjuI",
+"oso8al0wuIs",
+"nrUQVRHe_UY",
+"P1d06JC_lco"
+];
+
+const extraPrices = [
+5300, 8700, 7900, 9800, 2100,
+5400, 8700, 6900, 1500, 9900
+];
+
+const extraContainer = document.getElementById("extraVideos");
+
+extraVideoIds.forEach((videoId, index) => {
+    const price = extraPrices[index % extraPrices.length];
+
+    const card = document.createElement("div");
+    card.className = "extra-video-card";
+
+    card.innerHTML = `
+        <div class="extra-video-player">
+            <iframe
+                src="https://www.youtube-nocookie.com/embed/${videoId}"
+                title="Vidéo ${index + 1}"
+                allowfullscreen
+                loading="lazy">
+            </iframe>
+        </div>
+
+        <div class="extra-video-info">
+            <div class="extra-video-title">
+                Vidéo ${index + 1}
+            </div>
+
+            <div class="extra-video-price">
+                ${price.toLocaleString("fr-FR")} XOF
+            </div>
+
+            <div class="extra-demo-label">
+                PRIX INDICATIF — DÉMONSTRATION
+            </div>
+
+            <div class="extra-actions">
+                <button>J'aime</button>
+                <button>Déjà vu</button>
+                <button>Favori</button>
+                <button>Encaisser</button>
+            </div>
+        </div>
+    `;
+
+    extraContainer.appendChild(card);
+});
+
+extraContainer.addEventListener("click", function(event) {
+    if (event.target.tagName === "BUTTON") {
+        event.target.classList.toggle("selected");
+    }
+});
+</script>
+
+<style>
+.extra-videos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.extra-video-card {
+    background: #101d38;
+    border: 1px solid #263d65;
+    border-radius: 13px;
+    overflow: hidden;
+    padding: 8px;
+    min-width: 0;
+}
+
+.extra-video-player {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 9px;
+}
+
+.extra-video-player iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.extra-video-title {
+    color: white;
+    font-weight: bold;
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.extra-video-price {
+    color: #ffe18a;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.extra-demo-label {
+    color: #b8c8e5;
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+.extra-actions {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    margin-top: 9px;
+}
+
+.extra-actions button {
+    border: 1px solid #526b91;
+    border-radius: 7px;
+    background: #203657;
+    color: white;
+    padding: 7px 3px;
+    font-size: 10px;
+}
+
+.extra-actions button.selected {
+    background: #354b2b;
+    color: #d8f77b;
+    border-color: #d8f77b;
+}
+
+@media (max-width: 350px) {
+    .extra-videos {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<!-- FIN DES 53 VIDÉOS SUPPLÉMENTAIRES -->
 <script>
 function playObsession() {
     document.getElementById("obsessionPlayer").innerHTML =
