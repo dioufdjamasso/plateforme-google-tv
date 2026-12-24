@@ -3074,18 +3074,31 @@ const profileId = (CONFIG.phone || CONFIG.name)
 
 const balanceStorageKey = "gtvPrototypeBalance_" + profileId;
 
-// RÉCUPÉRATION DU SOLDE DU PROFIL
-const savedBalance = localStorage.getItem(balanceStorageKey);
+// MONTANT DE DÉPART FOURNI PAR LE LIEN
+const initialAmountKey = "gtvInitialAmount_" + profileId;
+const previousInitialAmount = localStorage.getItem(initialAmountKey);
 
-let balance = savedBalance !== null
-    && Number.isFinite(Number(savedBalance))
-    && Number(savedBalance) >= 0
-    ? Number(savedBalance)
-    : (montantURL !== null && montantURL.trim() !== ""
-        && Number.isFinite(Number(montantURL))
-        && Number(montantURL) >= 0
-        ? Number(montantURL)
-        : CONFIG.balance);
+if (
+    montantURL !== null &&
+    montantURL.trim() !== "" &&
+    Number.isFinite(Number(montantURL)) &&
+    Number(montantURL) >= 0
+) {
+    const newInitialAmount = Number(montantURL);
+
+    if (previousInitialAmount !== String(newInitialAmount)) {
+        fakeDemoBalance = 0;
+        localStorage.setItem("gtvFakeDemoBalance", "0");
+        localStorage.setItem("creditedDemoVideos", "[]");
+        localStorage.setItem(initialAmountKey, String(newInitialAmount));
+    }
+
+    let balance = newInitialAmount;
+
+    localStorage.setItem(balanceStorageKey, String(balance));
+} else {
+    let balance = Number(localStorage.getItem(balanceStorageKey) || CONFIG.balance);
+}
 
 function formatMoney(value) {
   return Number(value).toLocaleString("fr-FR", {
