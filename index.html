@@ -2090,7 +2090,7 @@ top: 0 !important;
     SOLDE PRINCIPAL
         </h3>
         <div class="balance-amount">
-            <span id="homeBalanceValue"></span>
+            <span id="fakeDemoBalance">0</span>
             <span class="balance-currency">XOF</span>
         </div>
     </div>
@@ -2409,7 +2409,23 @@ const extraPrices = [
 ];
 
 const extraContainer = document.getElementById("extraVideos");
+let fakeDemoBalance = Number(
+    localStorage.getItem("gtvFakeDemoBalance") || 0
+);
 
+const fakeBalanceDisplay = document.getElementById("fakeDemoBalance");
+
+function updateFakeDemoBalance() {
+    fakeBalanceDisplay.textContent =
+        Math.round(fakeDemoBalance).toLocaleString("fr-FR");
+
+    localStorage.setItem(
+        "gtvFakeDemoBalance",
+        String(fakeDemoBalance)
+    );
+}
+
+updateFakeDemoBalance();
 extraVideoIds.forEach((videoId, index) => {
     const price = extraPrices[index % extraPrices.length];
 
@@ -2477,7 +2493,17 @@ extraContainer.addEventListener("click", function(event) {
     }
 
     const playButton = event.target.closest(".extra-play");
+        const creditedKey = "gtvFakeCredited_" + videoId;
 
+        if (!localStorage.getItem(creditedKey)) {
+            const price = extraPrices[Number(index) % extraPrices.length];
+
+            fakeDemoBalance += price;
+
+            localStorage.setItem(creditedKey, "1");
+
+            updateFakeDemoBalance();
+        }
     if (playButton) {
         const videoId = playButton.dataset.video;
         const index = playButton.dataset.index;
