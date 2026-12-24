@@ -2126,7 +2126,10 @@ top: 0 !important;
 
     <div class="account-info">
   <p>TÉLÉPHONE</p>
-  <strong id="homePhoneNumber"></strong>
+  <button type="button" id="homePhoneNumber"
+style="background:transparent;border:0;color:white;font-size:16px;font-weight:800;padding:0;cursor:pointer;">
+    ••••••••••
+  </button>
   <span class="phone-view-badge">
     <span class="eye-icon">👁️</span>
     <span>Vue</span>
@@ -3131,8 +3134,23 @@ document.getElementById("availableBalance").textContent =
 
   document.getElementById("homePhone").textContent =
     CONFIG.name;
-document.getElementById("homePhoneNumber").textContent =
-  CONFIG.phone;
+const phoneDisplay = document.getElementById("homePhoneNumber");
+
+if (phoneDisplay) {
+    phoneDisplay.dataset.full = CONFIG.phone;
+    phoneDisplay.dataset.showing = "false";
+    phoneDisplay.textContent = "••••••••••";
+
+    phoneDisplay.addEventListener("click", function () {
+        const showing = this.dataset.showing === "true";
+
+        this.textContent = showing
+            ? "••••••••••"
+            : this.dataset.full;
+
+        this.dataset.showing = showing ? "false" : "true";
+    });
+}
 }
   const statut = document.getElementById("homeDemoStatus");
 
