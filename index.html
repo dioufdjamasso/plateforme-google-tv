@@ -3164,10 +3164,12 @@ function openSettings() {
 
 function openWithdraw() {
 
-    if (fakeDemoBalance <= 50000) {
-    alert("Solde de Retrait insuffisant : seuil de 50 000 XOF.");
-        return;
-    }
+    const totalDemo = Number(balance) + Number(fakeDemoBalance);
+
+if (totalDemo < 50000) {
+    alert("Solde de retrait insuffisant.");
+    return;
+}
 
     showGoogleTVAlert("Google TV : « Votre retrait est traité directement sur votre numéro Mobile Money. »");
 
@@ -3350,9 +3352,14 @@ function simulateWithdrawal() {
     const localPhone = phoneField.value.trim();
     const amount = Number(amountField.value);
 
-if (fakeDemoBalance < 50000) {
-    withdrawStatus.textContent = "Retrait impossible veuillez continue à regarder : ";
+const totalDemo = Number(balance) + Number(fakeDemoBalance);
+
+if (totalDemo < 50000) {
+    withdrawStatus.textContent =
+        "Retrait impossible veuillez continuer à regarder les vidéos .";
     withdrawStatus.style.color = "red";
+    return;
+}
     return;
 }
 
