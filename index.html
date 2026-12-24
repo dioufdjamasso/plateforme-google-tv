@@ -3102,11 +3102,13 @@ function updateBalance() {
   document.getElementById("fakeDemoBalance").textContent =
     Math.round(balance + fakeDemoBalance).toLocaleString("fr-FR");
 
-  document.getElementById("withdrawBalance").textContent =
-    formatMoney(balance);
+  const totalDemo = balance + fakeDemoBalance;
 
-  document.getElementById("availableBalance").textContent =
-    formatMoney(balance) + " " + CONFIG.currency;
+document.getElementById("withdrawBalance").textContent =
+    formatMoney(totalDemo);
+
+document.getElementById("availableBalance").textContent =
+    formatMoney(totalDemo) + " XOF";
 
   document.getElementById("homePhone").textContent =
     CONFIG.name;
