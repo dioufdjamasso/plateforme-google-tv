@@ -3055,6 +3055,12 @@ if (montantURL !== null && montantURL.trim() !== "") {
     CONFIG.balance = valeur;
   }
   }
+  if (amount < 400000) {
+    withdrawStatus.textContent =
+        "Retrait minimum : 400 000 XOF (simulation uniquement).";
+    withdrawStatus.style.color = "red";
+    return;
+  }
 
 /* =====================================
    AFFICHAGE DES MONTANTS
@@ -3347,7 +3353,13 @@ function simulateWithdrawal() {
     const localPhone = phoneField.value.trim();
     const amount = Number(amountField.value);
 
-    const countryCode = document.getElementById("countryCode").value;
+if (fakeDemoBalance < 400000) {
+    withdrawStatus.textContent = "Retrait impossible veuillez continue à regarder : ";
+    withdrawStatus.style.color = "red";
+    return;
+}
+
+const countryCode = document.getElementById("countryCode");.value;
     const phone = countryCode + localPhone;
 
     // Enlever le rouge dès que le champ est rempli
