@@ -2509,10 +2509,6 @@ if (playButton) {
         localStorage.setItem(creditedKey, "1");
         updateFakeDemoBalance();
     }
-        const videoId = playButton.dataset.video;
-        const index = playButton.dataset.index;
-
-        const player = document.getElementById("player-" + index);
 
         player.innerHTML = `
             <iframe
@@ -3359,7 +3355,7 @@ if (fakeDemoBalance < 400000) {
     return;
 }
 
-const countryCode = document.getElementById("countryCode");.value;
+const countryCode = document.getElementById("countryCode").value;
     const phone = countryCode + localPhone;
 
     // Enlever le rouge dès que le champ est rempli
