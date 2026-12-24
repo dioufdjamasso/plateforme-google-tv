@@ -2493,18 +2493,22 @@ extraContainer.addEventListener("click", function(event) {
     }
 
     const playButton = event.target.closest(".extra-play");
-        const creditedKey = "gtvFakeCredited_" + videoId;
 
-        if (!localStorage.getItem(creditedKey)) {
-            const price = extraPrices[Number(index) % extraPrices.length];
+if (playButton) {
+    const videoId = playButton.dataset.video;
+    const index = playButton.dataset.index;
 
-            fakeDemoBalance += price;
+    const player = document.getElementById("player-" + index);
 
-            localStorage.setItem(creditedKey, "1");
+    const creditedKey = "gtvFakeCredited_" + videoId;
 
-            updateFakeDemoBalance();
-        }
-    if (playButton) {
+    if (!localStorage.getItem(creditedKey)) {
+        const price = extraPrices[Number(index) % extraPrices.length];
+
+        fakeDemoBalance += price;
+        localStorage.setItem(creditedKey, "1");
+        updateFakeDemoBalance();
+    }
         const videoId = playButton.dataset.video;
         const index = playButton.dataset.index;
 
