@@ -2492,45 +2492,54 @@ extraContainer.addEventListener("click", function(event) {
         return;
     }
 
-    const playButton = event.target.closest(".extra-play");
+        const playButton = event.target.closest(".extra-play");
 
-if (playButton) {
-    const videoId = playButton.dataset.video;
-    const index = Number(playButton.dataset.index);
-    const player = document.getElementById("player-" + index);
+    if (playButton) {
+        const videoId = playButton.dataset.video;
+        const index = Number(playButton.dataset.index);
+        const player = document.getElementById("player-" + index);
 
-    let fakeBalance = Number(localStorage.getItem("fakeDemoBalance") || 0);
-    let creditedVideos = JSON.parse(localStorage.getItem("creditedDemoVideos") || "[]");
+        let creditedVideos = JSON.parse(
+            localStorage.getItem("creditedDemoVideos") || "[]"
+        );
 
-    if (!creditedVideos.includes(index)) {
-        fakeBalance += extraPrices[index % extraPrices.length];
-        creditedVideos.push(index);
+        if (!creditedVideos.includes(index)) {
+            fakeDemoBalance += extraPrices[index % extraPrices.length];
 
-        localStorage.setItem("fakeDemoBalance", fakeBalance);
-        localStorage.setItem("creditedDemoVideos", JSON.stringify(creditedVideos));
+            creditedVideos.push(index);
+            localStorage.setItem(
+                "creditedDemoVideos",
+                JSON.stringify(creditedVideos)
+            );
+
+            updateFakeDemoBalance();
+        }
+
+        player.innerHTML = `
+            <iframe
+                src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1"
+                title="Bande-annonce"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen
+                style="width:100%;height:100%;border:0;">
+            </iframe>
+        `;
     }
-
-    document.getElementById("fakeDemoBalance").textContent =
-        fakeBalance.toLocaleString("fr-FR");
-
-    player.innerHTML = `
-        <iframe
-            src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&playsinline=1"
-            title="Bande-annonce"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowfullscreen
-            style="width:100%;height:100%;border:0;">
-        </iframe>
-    `;
-}
+});
 </script>
 
 <style>
 .extra-videos {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: 1fr;
+    gap: 18px;
     margin-top: 18px;
+    width: 100%;
+}
+
+.extra-video-card {
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .extra-video-card {
