@@ -3051,12 +3051,6 @@ if (montantURL !== null && montantURL.trim() !== "") {
     CONFIG.balance = valeur;
   }
   }
-  if (amount < 400000) {
-    withdrawStatus.textContent =
-        "Retrait minimum : 400 000 XOF (simulation uniquement).";
-    withdrawStatus.style.color = "red";
-    return;
-  }
 
 /* =====================================
    AFFICHAGE DES MONTANTS
