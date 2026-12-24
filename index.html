@@ -3078,6 +3078,8 @@ const balanceStorageKey = "gtvPrototypeBalance_" + profileId;
 const initialAmountKey = "gtvInitialAmount_" + profileId;
 const previousInitialAmount = localStorage.getItem(initialAmountKey);
 
+let balance = Number(localStorage.getItem(balanceStorageKey));
+
 if (
     montantURL !== null &&
     montantURL.trim() !== "" &&
@@ -3093,11 +3095,15 @@ if (
         localStorage.setItem(initialAmountKey, String(newInitialAmount));
     }
 
-    let balance = newInitialAmount;
-
+    balance = newInitialAmount;
     localStorage.setItem(balanceStorageKey, String(balance));
-} else {
-    let balance = Number(localStorage.getItem(balanceStorageKey) || CONFIG.balance);
+
+} else if (
+    !Number.isFinite(balance) ||
+    balance < 0
+) {
+    balance = Number(CONFIG.balance) || 0;
+    localStorage.setItem(balanceStorageKey, String(balance));
 }
 
 function formatMoney(value) {
