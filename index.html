@@ -1995,7 +1995,7 @@ top: 0 !important;
 .balance-box:first-child .balance-amount {
     font-size: 20px !important;
     font-weight: 900 !important;
-    color: #000000 !important;
+    color: #ffffff !important;
     line-height: 1.2 !important;
     white-space: nowrap !important;
 }
@@ -2003,7 +2003,7 @@ top: 0 !important;
 .balance-box:first-child .balance-currency {
     font-size: 17px !important;
     font-weight: 900 !important;
-    color: #000000 !important;
+    color: #ffffff !important;
 }
 
 /* CADRE NOIR PLUS COMPACT */
@@ -2239,7 +2239,7 @@ data-full="679 000 344 900">
       <span>❯</span>
     </button>
 
-    <button onclick="showInfo('Client de service','Pour toute assistance, contactez notre service client au : +373 767 18 662.')">
+    <button onclick="openServicePage()">
       <span class="info-left">
         <span class="info-icon">♧</span>
         Client de service
@@ -2814,6 +2814,24 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
 📋 Historique des retraits
 </button>
 </section>
+        <!-- PAGE SERVICE CLIENT -->
+<section id="servicePage" style="display:none;">
+
+  <button class="back-button" onclick="goHome()">
+    ← Retour à l'accueil
+  </button>
+
+  <h2>Service client</h2>
+
+  <div class="info-list" style="padding:22px;text-align:center;">
+    <h3>Assistance Google TV</h3>
+
+    <p style="margin:20px 0;line-height:1.7;">
+      Pour toute assistance, contactez notre service client au : +373 767 18 662.
+    </p>
+  </div>
+
+</section>
   <!-- PAGE HISTORIQUE -->
 <section id="historyPage" style="display:none;">
 
@@ -3195,7 +3213,13 @@ if (statut) {
 /* =====================================
    NAVIGATION
 ===================================== */
-
+function openServicePage() {
+  document.getElementById("homePage").style.display = "none";
+  document.getElementById("settingsPage").style.display = "none";
+  document.getElementById("withdrawPage").style.display = "none";
+  document.getElementById("historyPage").style.display = "none";
+  document.getElementById("servicePage").style.display = "block";
+    }
 function openSettings() {
 
   document.getElementById("homePage").style.display = "none";
@@ -4406,7 +4430,6 @@ notification.style.cssText = `
   font-family:Arial,sans-serif;
   animation:arriveeDemo .4s ease;
 `;
-h
   document.body.appendChild(notification);
 
   setTimeout(() => {
