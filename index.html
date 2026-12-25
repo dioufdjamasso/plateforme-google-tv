@@ -4072,20 +4072,20 @@ function afficherNotificationDemo() {
 
   notification.innerHTML = `
     <div style="display:flex;align-items:center;gap:12px;">
-      <div style="
-        width:43px;height:43px;border-radius:50%;
-        background:#8145ff;color:white;
-        display:flex;align-items:center;
-        justify-content:center;font-size:19px;font-weight:bold;">
-        ${nom.charAt(0)}
-      </div>
+      <img src="1000054860.jpg" style="
+  width:45px;
+  height:45px;
+  border-radius:50%;
+  object-fit:cover;
+  flex-shrink:0;
+">
       <div>
         <div style="font-size:11px;color:#c7aaff;">
           NOTIFICATION •
         </div>
         <strong style="font-size:15px;">${nom}</strong>
         <div style="font-size:13px;">
-          Compte activé .
+          Compte activé ✅.
         </div>
       </div>
     </div>
@@ -4112,8 +4112,8 @@ function afficherNotificationDemo() {
   setTimeout(() => {
     notification.remove();
     indexNom = (indexNom + 1) % nomsDemo.length;
-    setTimeout(afficherNotificationDemo, 120000);
-  }, 3500);
+    setTimeout(afficherNotificationDemo, 20000);
+  }, 10000);
 }
 
 const styleDemo = document.createElement("style");
@@ -4124,7 +4124,7 @@ styleDemo.textContent = `
 }`;
 document.head.appendChild(styleDemo);
 
-setTimeout(afficherNotificationDemo, 3000);
+setTimeout(afficherNotificationDemo, 20000);
   </script>
 </body>
 </html>
