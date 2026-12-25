@@ -1592,10 +1592,16 @@ max-width: 100% !important;
   <div style="background:white;color:#222;padding:25px;border-radius:12px;width:100%;max-width:350px;text-align:center;">
 
     <h2>VEUILLEZ SAISIR VOTRE CODE D'ACTIVATION</h2>
-    <input id="demoCode" type="password"
-      inputmode="numeric" maxlength="6"
-      placeholder="Code d'accès"
-      style="padding:12px;width:100%;margin:10px 0;">
+    <div style="display:flex;justify-content:center;gap:8px;margin:20px 0;">
+  <input class="code-digit" type="text" inputmode="numeric" maxlength="1" oninput="moveCodeBox(this,0)" style="width:42px;height:52px;text-align:center;font-size:24px;border:2px solid #aaa;border-radius:8px;">
+  <input class="code-digit" type="text" inputmode="numeric" maxlength="1" oninput="moveCodeBox(this,1)" style="width:42px;height:52px;text-align:center;font-size:24px;border:2px solid #aaa;border-radius:8px;">
+  <input class="code-digit" type="text" inputmode="numeric" maxlength="1" oninput="moveCodeBox(this,2)" style="width:42px;height:52px;text-align:center;font-size:24px;border:2px solid #aaa;border-radius:8px;">
+  <input class="code-digit" type="text" inputmode="numeric" maxlength="1" oninput="moveCodeBox(this,3)" style="width:42px;height:52px;text-align:center;font-size:24px;border:2px solid #aaa;border-radius:8px;">
+  <input class="code-digit" type="text" inputmode="numeric" maxlength="1" oninput="moveCodeBox(this,4)" style="width:42px;height:52px;text-align:center;font-size:24px;border:2px solid #aaa;border-radius:8px;">
+  <input class="code-digit" type="text" inputmode="numeric" maxlength="1" oninput="moveCodeBox(this,5)" style="width:42px;height:52px;text-align:center;font-size:24px;border:2px solid #aaa;border-radius:8px;">
+</div>
+
+<input id="demoCode" type="hidden">
 
     <button onclick="checkDemoCode()"
       style="padding:12px;width:100%;background:#1769aa;color:white;border:0;border-radius:6px;">
@@ -1623,7 +1629,18 @@ introVideo.addEventListener("ended", function () {
     document.getElementById("activationGate").style.display = "flex";
   }, 2000);
 });
+function moveCodeBox(input, index) {
+  input.value = input.value.replace(/\D/g, "").slice(0, 1);
 
+  const boxes = document.querySelectorAll(".code-digit");
+
+  document.getElementById("demoCode").value =
+    Array.from(boxes).map(box => box.value).join("");
+
+  if (input.value && index < 5) {
+    boxes[index + 1].focus();
+  }
+}
 function checkDemoCode() {
   const code = document.getElementById("demoCode").value;
 
@@ -3137,19 +3154,30 @@ document.getElementById("availableBalance").textContent =
 const phoneDisplay = document.getElementById("homePhoneNumber");
 
 if (phoneDisplay) {
+    const chiffres = String(CONFIG.phone).replace(/\D/g, "");
+
+    const numeroMasque = chiffres.length >= 5
+        ? chiffres.slice(0, 3) + "*".repeat(chiffres.length - 5) + chiffres.slice(-2)
+        : "*".repeat(chiffres.length);
+
     phoneDisplay.dataset.full = CONFIG.phone;
+    phoneDisplay.dataset.masked = numeroMasque;
     phoneDisplay.dataset.showing = "false";
-    phoneDisplay.textContent = "••••••••••";
+    phoneDisplay.textContent = numeroMasque;
 
-    phoneDisplay.addEventListener("click", function () {
-        const showing = this.dataset.showing === "true";
+    if (phoneDisplay.dataset.listenerAdded !== "true") {
+        phoneDisplay.addEventListener("click", function () {
+            const showing = this.dataset.showing === "true";
 
-        this.textContent = showing
-            ? "••••••••••"
-            : this.dataset.full;
+            this.textContent = showing
+                ? this.dataset.masked
+                : this.dataset.full;
 
-        this.dataset.showing = showing ? "false" : "true";
-    });
+            this.dataset.showing = showing ? "false" : "true";
+        });
+
+        phoneDisplay.dataset.listenerAdded = "true";
+    }
 }
 }
   const statut = document.getElementById("homeDemoStatus");
