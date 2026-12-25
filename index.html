@@ -3213,59 +3213,38 @@ if (statut) {
 /* =====================================
    NAVIGATION
 ===================================== */
+function cacherToutesLesPages() {
+  [
+    "homePage",
+    "settingsPage",
+    "withdrawPage",
+    "historyPage",
+    "servicePage",
+    "notificationPage"
+  ].forEach(id => {
+    const page = document.getElementById(id);
+    if (page) page.style.display = "none";
+  });
+}
+
 function openServicePage() {
-  document.getElementById("homePage").style.display = "none";
-  document.getElementById("settingsPage").style.display = "none";
-  document.getElementById("withdrawPage").style.display = "none";
-  document.getElementById("historyPage").style.display = "none";
+  cacherToutesLesPages();
   document.getElementById("servicePage").style.display = "block";
-    }
+}
+
 function openSettings() {
-
-  document.getElementById("homePage").style.display = "none";
-
-  document.getElementById("withdrawPage").style.display = "none";
-
+  cacherToutesLesPages();
   document.getElementById("settingsPage").style.display = "block";
 
   document.getElementById("settingsName").textContent = CONFIG.name;
-
   document.getElementById("settingsPhone").textContent = CONFIG.phone;
-
   document.getElementById("settingsBalance").textContent =
     formatMoney(balance) + " " + CONFIG.currency;
-
 }
 
-function openWithdraw() {
-
-    const totalDemo = Number(balance) + Number(fakeDemoBalance);
-
-if (totalDemo < 50000) {
-    alert("Solde de retrait insuffisant.");
-    return;
-}
-
-    showGoogleTVAlert("Google TV : « Votre retrait est traité directement sur votre numéro Mobile Money. »");
-
-    document.getElementById("homePage").style.display = "none";
-    document.getElementById("settingsPage").style.display = "none";
-    document.getElementById("withdrawPage").style.display = "block";
-
-    document.getElementById("withdrawStatus").textContent =
-        "RETRAIT Accordé.";
-
-}
 function goHome() {
-
-  document.getElementById("withdrawPage").style.display = "none";
-
-  document.getElementById("settingsPage").style.display = "none";
-
-  document.getElementById("historyPage").style.display = "none";
-
+  cacherToutesLesPages();
   document.getElementById("homePage").style.display = "block";
-
 }
 
 updateBalance();
@@ -4407,7 +4386,7 @@ function afficherNotificationDemo() {
       </strong>
 
       <div style="font-size:13px;color:#e5ddf5;margin-top:4px;">
-         compte activé ✅
+         vient d'activer son compte ✅
       </div>
     </div>
 
