@@ -2210,13 +2210,14 @@ top: 0 !important;
 .balance-box .balance-amount {
     font-size: 18px !important;
 }
-  /* TABLEAU PRINCIPAL */
+  /* TABLEAU PRINCIPAL PLUS PETIT */
 .balance-card {
-    width: calc(100% + 24px) !important;
-    max-width: none !important;
+    width: 94% !important;
+    max-width: 94% !important;
     box-sizing: border-box !important;
     padding: 5px !important;
-    margin: 0 0 8px -12px !important;
+    margin: 0 auto 8px !important;
+    border-radius: 14px !important;
 }
 
 /* RÉDUIRE LA HAUTEUR */
@@ -2528,12 +2529,20 @@ data-full="679 000 344 900">
 <!-- CARTE SPIDER-MAN - DÉMONSTRATION -->
 <div class="movie-card-demo">
 
-    <div id="spiderPlayer"
-     style="width:100%;aspect-ratio:16/9;">
+    <<div id="spiderPlayer" style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;">
+
+    <img
+        src="https://img.youtube.com/vi/8TZMtslA3UY/hqdefault.jpg"
+        alt="Aperçu vidéo Spider-Man"
+        style="width:100%;height:100%;object-fit:cover;">
+
     <button type="button"
-        onclick="startDemoVideo('8TZMtslA3UY','spiderPlayer',1)">
+        onclick="startDemoVideo('8TZMtslA3UY','spiderPlayer',1)"
+        style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);">
         ▶ REGARDER
     </button>
+
+    </div>
     </div>
 
     <div class="movie-info">
@@ -2566,6 +2575,7 @@ data-full="679 000 344 900">
     <small class="movie-demo-label">
         prix 
     </small>
+</div>
 
 <!-- CARTE OBSESSION - DÉMONSTRATION -->
 <div class="movie-card-demo">
