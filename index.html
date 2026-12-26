@@ -4454,13 +4454,17 @@ nomsDemo.push(
 "Serge Dramane"
 );
 
-let indexNom = 0;
+let indexNom = Number(
+  localStorage.getItem("indexNomDemo") ||
+  Math.floor(Math.random() * nomsDemo.length)
+);
 
 function afficherNotificationDemo() {
   const ancienne = document.getElementById("notificationDemo");
   if (ancienne) ancienne.remove();
 
   const nom = nomsDemo[indexNom];
+localStorage.setItem("indexNomDemo", indexNom);
 
   const notification = document.createElement("div");
   notification.id = "notificationDemo";
