@@ -1,0 +1,10 @@
+{
+  "name": "Google TV ",
+  "short_name": "Google TV",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "description": "Application  Google TV"
+}
