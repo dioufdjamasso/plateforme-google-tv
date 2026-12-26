@@ -2110,45 +2110,70 @@ top: 0 !important;
         1px 2px 2px #00101e,
         0 0 5px rgba(180,235,255,0.8) !important;
 }
-  /* MESSAGE BONNE ANNÉE 2027 ANIMÉ */
-.header h1::before {
+  .header h1::before {
     content: "✨ BONNE ANNÉE 2027 ✨";
     display: block;
     text-align: center;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 900;
-    letter-spacing: 1.5px;
-    margin-bottom: 9px;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
 
     background: linear-gradient(
         90deg,
-        #ffd700,
-        #ffffff,
-        #ff8c00,
-        #ffd700
+        #008751 0%, #FCD116 15%, #CE1126 30%,
+        #007A5E 45%, #FCD116 60%, #CE1126 75%,
+        #003399 90%, #FFFFFF 100%
     );
 
-    background-size: 250% auto;
+    background-size: 300% 100%;
     color: transparent;
     -webkit-background-clip: text;
     background-clip: text;
 
-    animation: bonneAnnee 3s ease-in-out infinite;
+    animation: couleursAfrique 8s linear infinite,
+               mouvementAnnee 2s ease-in-out infinite;
 }
 
-@keyframes bonneAnnee {
-    0% {
-        background-position: 0% center;
-        transform: scale(1);
-    }
-    50% {
-        background-position: 100% center;
-        transform: scale(1.08);
-    }
-    100% {
-        background-position: 0% center;
-        transform: scale(1);
-    }
+@keyframes couleursAfrique {
+    to { background-position: 300% center; }
+}
+
+@keyframes mouvementAnnee {
+    50% { transform: scale(1.08); }
+}
+  /* TABLEAU PRINCIPAL PLUS COMPACT */
+.balance-card {
+    padding: 7px !important;
+    margin-bottom: 5px !important;
+}
+
+.client-name {
+    font-size: 18px !important;
+    margin-bottom: 6px !important;
+}
+
+.balance-box {
+    padding: 7px 6px !important;
+}
+
+.balances-grid {
+    gap: 6px !important;
+}
+
+.account-details {
+    padding: 7px !important;
+    margin-top: 5px !important;
+}
+
+.account-avatar {
+    width: 50px !important;
+    height: 50px !important;
+    flex-basis: 50px !important;
+}
+
+.wallet-art {
+    margin-top: 4px !important;
 }
 </style>
 <section id="homePage">
