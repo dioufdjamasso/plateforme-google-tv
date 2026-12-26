@@ -2210,6 +2210,47 @@ top: 0 !important;
 .balance-box .balance-amount {
     font-size: 18px !important;
 }
+  /* TABLEAU PRINCIPAL PLUS PETIT ET REMONTÉ */
+.balance-card {
+    padding: 5px !important;
+    margin-top: -4px !important;
+    margin-bottom: 5px !important;
+}
+
+.client-name {
+    margin-bottom: 3px !important;
+}
+
+.balances-grid {
+    gap: 4px !important;
+}
+
+.balance-box {
+    padding: 5px 4px !important;
+}
+
+.balance-box h3 {
+    font-size: 10px !important;
+}
+
+.balance-box .balance-amount {
+    font-size: 15px !important;
+}
+
+/* NUMÉRO QUI RESTE DANS SON CADRE */
+.account-details .card-number {
+    display: block !important;
+    max-width: 100% !important;
+    font-size: 11px !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap !important;
+    padding: 2px 0 !important;
+}
+
+.account-details {
+    padding: 6px !important;
+    margin-top: 4px !important;
+}
 </style>
 <section id="homePage">
 
@@ -3356,7 +3397,24 @@ function cacherToutesLesPages() {
     if (page) page.style.display = "none";
   });
 }
+function openWithdraw() {
+    cacherToutesLesPages();
 
+    document.getElementById("withdrawPage").style.display = "block";
+
+    const totalDemo = Number(balance) + Number(fakeDemoBalance);
+    const status = document.getElementById("withdrawStatus");
+
+    if (totalDemo < 50000) {
+        status.textContent =
+            "Solde  insuffisant : 50 000 XOF minimum.";
+        status.style.color = "red";
+    } else {
+        status.textContent =
+            "Retrait accepté";
+        status.style.color = "#b7791f";
+    }
+}
 function openServicePage() {
   cacherToutesLesPages();
   document.getElementById("servicePage").style.display = "block";
