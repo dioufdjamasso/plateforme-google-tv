@@ -28,4 +28,31 @@ self.addEventListener("fetch", event => {
       caches.match("./")
     )
   );
+});self.addEventListener("push", event => {
+let data = {
+title: "Google TV — Prototype",
+body: "Une nouvelle annonce de démonstration est disponible."
+};
+
+if (event.data) {
+try {
+data = { ...data, ...event.data.json() };
+} catch (e) {}
+}
+
+event.waitUntil(
+self.registration.showNotification(data.title, {
+body: data.body,
+icon: "./google-tv-icon-192.png",
+badge: "./google-tv-icon-192.png"
+})
+);
+});
+
+self.addEventListener("notificationclick", event => {
+event.notification.close();
+
+event.waitUntil(
+clients.openWindow("./")
+);
 });
