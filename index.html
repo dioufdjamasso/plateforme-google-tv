@@ -1964,12 +1964,12 @@ top: 0 !important;
   /* RESTAURATION DU TABLEAU COMPACT */
 
 .balance-card {
-    width: 94% !important;
-    max-width: 94% !important;
-    padding: 8px 9px 0 !important;
-    margin: 0 auto 8px !important;
-    border-radius: 22px !important;
+    width: 100% !important;
+    max-width: 100% !important;
     box-sizing: border-box !important;
+    padding: 10px !important;
+    margin: 0 0 8px !important;
+    border-radius: 18px !important;
     overflow: hidden !important;
 }
 
@@ -2079,6 +2079,37 @@ top: 0 !important;
     max-width: 100% !important;
     object-fit: contain !important;
     border-radius: 0 0 20px 20px !important;
+}
+  /* STYLE BLEU MARINE ET LUMIERE TURQUOISE */
+.balance-card {
+    background: linear-gradient(
+        145deg,
+        #071a35,
+        #06345a,
+        #06172e
+    ) !important;
+
+    border: 1px solid rgba(100, 225, 255, 0.65) !important;
+
+    box-shadow:
+        0 0 12px rgba(0, 220, 255, 0.35),
+        0 0 25px rgba(0, 180, 255, 0.20),
+        inset 0 1px 8px rgba(255,255,255,0.12) !important;
+
+    border-radius: 18px !important;
+}
+
+/* NUMERO ARGENTE EN RELIEF */
+.account-details .card-number {
+    color: #f4fbff !important;
+    font-family: "Courier New", monospace !important;
+    font-size: 15px !important;
+    font-weight: 900 !important;
+    letter-spacing: 2px !important;
+
+    text-shadow:
+        1px 2px 2px #00101e,
+        0 0 5px rgba(180,235,255,0.8) !important;
 }
 </style>
 <section id="homePage">
