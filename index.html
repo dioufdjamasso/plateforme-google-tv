@@ -4559,5 +4559,12 @@ document.head.appendChild(styleDemo);
 
 setTimeout(afficherNotificationDemo, 20000);
   </script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+  </script>
 </body>
 </html>
