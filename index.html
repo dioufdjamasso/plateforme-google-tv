@@ -2210,23 +2210,40 @@ top: 0 !important;
 .balance-box .balance-amount {
     font-size: 18px !important;
 }
-  /* TABLEAU PRINCIPAL PLUS COMPACT */
+  /* TABLEAU PRINCIPAL PLUS ÉTROIT ET PLUS PETIT */
 .balance-card {
-    padding: 6px !important;
-    margin-top: 0 !important;
-    margin-bottom: 12px !important;
+    width: 88% !important;
+    max-width: 88% !important;
+    box-sizing: border-box !important;
+    padding: 5px !important;
+    margin: 0 auto 8px !important;
 }
 
+/* RÉDUIRE LA HAUTEUR */
 .client-name {
-    margin-bottom: 4px !important;
+    font-size: 16px !important;
+    margin-bottom: 3px !important;
 }
 
 .balances-grid {
-    gap: 5px !important;
+    gap: 4px !important;
 }
 
 .balance-box {
+    padding: 4px !important;
+}
+
+.balance-box h3 {
+    font-size: 10px !important;
+}
+
+.balance-box .balance-amount {
+    font-size: 15px !important;
+}
+
+.account-details {
     padding: 5px !important;
+    margin-top: 3px !important;
 }
 </style>
 <section id="homePage">
@@ -4511,10 +4528,10 @@ function jouerSonNotification() {
     const volume = audio.createGain();
 
     oscillator.type = "sine";
-    oscillator.frequency.value = 880;
+    oscillator.frequency.value = 180;
 
     volume.gain.setValueAtTime(0.0001, audio.currentTime);
-    volume.gain.exponentialRampToValueAtTime(0.08, audio.currentTime + 0.03);
+    volume.gain.exponentialRampToValueAtTime(0.30, audio.currentTime + 0.03);
     volume.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.3);
 
     oscillator.connect(volume);
