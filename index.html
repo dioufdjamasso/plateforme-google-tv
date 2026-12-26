@@ -2210,13 +2210,13 @@ top: 0 !important;
 .balance-box .balance-amount {
     font-size: 18px !important;
 }
-  /* TABLEAU PRINCIPAL PLUS ÉTROIT ET PLUS PETIT */
+  /* TABLEAU PRINCIPAL */
 .balance-card {
-    width: 88% !important;
-    max-width: 88% !important;
+    width: calc(100% + 24px) !important;
+    max-width: none !important;
     box-sizing: border-box !important;
     padding: 5px !important;
-    margin: 0 auto 8px !important;
+    margin: 0 0 8px -12px !important;
 }
 
 /* RÉDUIRE LA HAUTEUR */
@@ -2245,6 +2245,22 @@ top: 0 !important;
     padding: 5px !important;
     margin-top: 3px !important;
 }
+  .balance-card {
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+}
+
+.client-name {
+    margin-bottom: 2px !important;
+}
+
+.balance-box {
+    padding: 3px !important;
+}
+
+.account-details {
+    padding: 3px !important;
+}
 </style>
 <section id="homePage">
 
@@ -2257,9 +2273,6 @@ top: 0 !important;
     <span class="badge">1</span>
     </button>
   </div>
-<button onclick="window.activerNotifications()">
-  🔔 Activer les notifications
-</button>
   <div class="balance-card">
 
   <div class="client-name">
