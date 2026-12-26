@@ -51,7 +51,7 @@ button:active {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: 2px;
 }
 
 .header h1 {
@@ -2080,7 +2080,7 @@ top: 0 !important;
     object-fit: contain !important;
     border-radius: 0 0 20px 20px !important;
 }
-  /* STYLE BLEU MARINE ET LUMIERE TURQUOISE */
+  /* BORDURE BLEU TURQUOISE LUMINEUSE */
 .balance-card {
     background: linear-gradient(
         145deg,
@@ -2089,14 +2089,13 @@ top: 0 !important;
         #06172e
     ) !important;
 
-    border: 1px solid rgba(100, 225, 255, 0.65) !important;
+    border: 2px solid #00eaff !important;
+    border-radius: 18px !important;
 
     box-shadow:
-        0 0 12px rgba(0, 220, 255, 0.35),
-        0 0 25px rgba(0, 180, 255, 0.20),
-        inset 0 1px 8px rgba(255,255,255,0.12) !important;
-
-    border-radius: 18px !important;
+        inset 0 0 8px #00cfff,
+        inset 0 0 18px rgba(0, 220, 255, 0.35),
+        0 0 8px rgba(0, 220, 255, 0.8) !important;
 }
 
 /* NUMERO ARGENTE EN RELIEF */
@@ -2110,6 +2109,46 @@ top: 0 !important;
     text-shadow:
         1px 2px 2px #00101e,
         0 0 5px rgba(180,235,255,0.8) !important;
+}
+  /* MESSAGE BONNE ANNÉE 2027 ANIMÉ */
+.header h1::before {
+    content: "✨ BONNE ANNÉE 2027 ✨";
+    display: block;
+    text-align: center;
+    font-size: 17px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+
+    background: linear-gradient(
+        90deg,
+        #ffd700,
+        #ffffff,
+        #ff8c00,
+        #ffd700
+    );
+
+    background-size: 250% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    animation: bonneAnnee 3s ease-in-out infinite;
+}
+
+@keyframes bonneAnnee {
+    0% {
+        background-position: 0% center;
+        transform: scale(1);
+    }
+    50% {
+        background-position: 100% center;
+        transform: scale(1.08);
+    }
+    100% {
+        background-position: 0% center;
+        transform: scale(1);
+    }
 }
 </style>
 <section id="homePage">
