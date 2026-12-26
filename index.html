@@ -2460,12 +2460,13 @@ data-full="679 000 344 900">
 <!-- CARTE SPIDER-MAN - DÉMONSTRATION -->
 <div class="movie-card-demo">
 
-    <iframe
-        src="https://www.youtube-nocookie.com/embed/8TZMtslA3UY"
-        title="Spider-Man Brand New Day - Bande-annonce"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen>
-    </iframe>
+    <div id="spiderPlayer"
+     style="width:100%;aspect-ratio:16/9;">
+    <button type="button"
+        onclick="startDemoVideo('8TZMtslA3UY','spiderPlayer',1)">
+        ▶ REGARDER
+    </button>
+    </div>
 
     <div class="movie-info">
         <span>3 000 F CFA</span>
@@ -2509,9 +2510,9 @@ data-full="679 000 344 900">
             style="width:100%;height:100%;object-fit:cover;">
 
         <button
-            onclick="playObsession()"
-            style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#092b59;color:white;padding:13px 20px;border:0;border-radius:8px;font-weight:bold;">
-            ▶ REGARDER
+    onclick="startDemoVideo('gMC8kkwbIQQ','obsessionPlayer',2)"
+    style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#092b59;color:white;padding:13px 20px;border:0;border-radius:8px;font-weight:bold;">
+    ▶ REGARDER
         </button>
 
     </div>
@@ -4686,5 +4687,67 @@ onMessage(messaging, payload => {
   console.log("Notification reçue :", payload);
 });
     </script>
+  <script>
+const videosTerminees = new Set(
+    JSON.parse(localStorage.getItem("gtvWatchedToEnd") || "[]")
+);
+
+let youtubeReady = false;
+let videoEnCours = null;
+
+window.onYouTubeIframeAPIReady = function() {
+    youtubeReady = true;
+};
+
+function startDemoVideo(videoId, containerId, number) {
+
+    if (!youtubeReady) {
+        alert("Le lecteur YouTube se prépare. Réessayez.");
+        return;
+    }
+
+    if (videosTerminees.has(number)) {
+        alert("Cette vidéo est déjà terminée.");
+        return;
+    }
+
+    if (videoEnCours) {
+        videoEnCours.destroy();
+    }
+
+    videoEnCours = new YT.Player(containerId, {
+        videoId: videoId,
+        playerVars: {
+            autoplay: 1,
+            playsinline: 1,
+            enablejsapi: 1
+        },
+        events: {
+            onStateChange: function(event) {
+
+                if (event.data === YT.PlayerState.ENDED) {
+
+                    videosTerminees.add(number);
+
+                    localStorage.setItem(
+                        "gtvWatchedToEnd",
+                        JSON.stringify([...videosTerminees])
+                    );
+
+                    document.getElementById("demoProgress").textContent =
+                        videosTerminees.size +
+                        "/2 vidéos terminées";
+
+                    alert("Félicitations ! Vidéo terminée.");
+                }
+            }
+        }
+    });
+}
+
+const youtubeScript = document.createElement("script");
+youtubeScript.src = "https://www.youtube.com/iframe_api";
+document.head.appendChild(youtubeScript);
+  </script>
 </body>
 </html>
