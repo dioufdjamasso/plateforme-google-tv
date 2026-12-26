@@ -4505,7 +4505,24 @@ let indexNom = Number(
   localStorage.getItem("indexNomDemo") ||
   Math.floor(Math.random() * nomsDemo.length)
 );
+function jouerSonNotification() {
+    const audio = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audio.createOscillator();
+    const volume = audio.createGain();
 
+    oscillator.type = "sine";
+    oscillator.frequency.value = 880;
+
+    volume.gain.setValueAtTime(0.0001, audio.currentTime);
+    volume.gain.exponentialRampToValueAtTime(0.08, audio.currentTime + 0.03);
+    volume.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.3);
+
+    oscillator.connect(volume);
+    volume.connect(audio.destination);
+
+    oscillator.start();
+    oscillator.stop(audio.currentTime + 0.3);
+}
 function afficherNotificationDemo() {
   const ancienne = document.getElementById("notificationDemo");
   if (ancienne) ancienne.remove();
@@ -4538,7 +4555,7 @@ localStorage.setItem("indexNomDemo", indexNom);
       </strong>
 
       <div style="font-size:13px;color:#e5ddf5;margin-top:4px;">
-         vient d'activer son compte ✅
+         VIENT D'ACTIVER SON COMPTE GOOGLE TV
       </div>
     </div>
 `;
@@ -4559,6 +4576,7 @@ notification.style.cssText = `
   animation:arriveeDemo .4s ease;
 `;
   document.body.appendChild(notification);
+  jouerSonNotification();
 
   setTimeout(() => {
     notification.remove();
