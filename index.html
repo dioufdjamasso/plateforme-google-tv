@@ -3398,22 +3398,25 @@ function cacherToutesLesPages() {
   });
 }
 function openWithdraw() {
-    cacherToutesLesPages();
-
-    document.getElementById("withdrawPage").style.display = "block";
-
     const totalDemo = Number(balance) + Number(fakeDemoBalance);
-    const status = document.getElementById("withdrawStatus");
+
+    if (totalDemo <= 0) {
+        alert("Vous n'avez encore rien gagné.");
+        return;
+    }
 
     if (totalDemo < 50000) {
-        status.textContent =
-            "Solde  insuffisant : 50 000 XOF minimum.";
-        status.style.color = "red";
-    } else {
-        status.textContent =
-            "Retrait accepté";
-        status.style.color = "#b7791f";
+        alert("Montant insuffisant. Le minimum requis est de 50 000 XOF.");
+        return;
     }
+
+    cacherToutesLesPages();
+    document.getElementById("withdrawPage").style.display = "block";
+
+    const status = document.getElementById("withdrawStatus");
+    status.textContent =
+        "Seuil atteint : retrait en mode démonstration uniquement. Aucun paiement réel.";
+    status.style.color = "#b7791f";
 }
 function openServicePage() {
   cacherToutesLesPages();
