@@ -1574,6 +1574,15 @@ max-width: 100% !important;
   >
     <source src="google-tv-intro.mp4" type="video/mp4">
   </video>
+  <button type="button"
+onclick="
+document.getElementById('introScreen').style.display='none';
+document.getElementById('googleLogoScreen').style.display='none';
+document.getElementById('activationGate').style.display='flex';
+"
+style="position:fixed;bottom:25px;right:20px;z-index:100010;padding:12px 18px;border-radius:10px;background:#1769aa;color:white;border:0;">
+Passer l'introduction
+  </button>
 </div>
 
 <!-- LOGO GOOGLE TV -->
@@ -2452,7 +2461,7 @@ data-full="679 000 344 900">
       Retrait
     </button>
 
-    <button onclick="openSettings()">
+    <button onclick="openServicePage()">
       <span class="menu-icon">ⓘ</span>
       Aide
     </button>
@@ -2529,7 +2538,7 @@ data-full="679 000 344 900">
 <!-- CARTE SPIDER-MAN - DÉMONSTRATION -->
 <div class="movie-card-demo">
 
-    <<div id="spiderPlayer" style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;">
+    <div id="spiderPlayer" style="position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:12px;">
 
     <img
         src="https://img.youtube.com/vi/8TZMtslA3UY/hqdefault.jpg"
@@ -4115,17 +4124,6 @@ function backToSettings() {
     document.getElementById("withdrawPage").style.display = "none";
     document.getElementById("settingsPage").style.display = "block";
                }
-  function backToSettings() {
-
-  document.getElementById("historyPage").style.display = "none";
-
-  document.getElementById("homePage").style.display = "none";
-
-  document.getElementById("withdrawPage").style.display = "none";
-
-  document.getElementById("settingsPage").style.display = "block";
-
-  }
 /* =====================================
    FENÊTRES D'INFORMATION
 ===================================== */
@@ -4826,6 +4824,8 @@ function startDemoVideo(videoId, containerId, number) {
 const youtubeScript = document.createElement("script");
 youtubeScript.src = "https://www.youtube.com/iframe_api";
 document.head.appendChild(youtubeScript);
+    </script>
+<style>
     /* FINITION PREMIUM GENERALE GOOGLE TV */
 
 * {
@@ -4948,6 +4948,6 @@ img {
         animation: none !important;
     }
 }
-  </script>
+  </style>
 </body>
 </html>
