@@ -2719,8 +2719,13 @@ function updatePrototypeUsdBalance() {
 }
 const extraContainer = document.getElementById("extraVideos");
 let fakeDemoBalance = Number(
-    localStorage.getItem("gtvFakeDemoBalance") || 0
+    localStorage.getItem("gtvFakeDemoBalance")
 );
+
+if (!Number.isFinite(fakeDemoBalance) || fakeDemoBalance < 0) {
+    fakeDemoBalance = 0;
+    localStorage.setItem("gtvFakeDemoBalance", "0");
+}
 
 const fakeBalanceDisplay = document.getElementById("fakeDemoBalance");
 
@@ -2801,7 +2806,6 @@ function loadYouTubeAPI() {
     });
 }
 async function initializeSpiderManPlayer() {
-    async function initializeSpiderManPlayer() {
     await loadYouTubeAPI();
 
     let videoStarted = false;
