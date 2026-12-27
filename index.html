@@ -2801,25 +2801,37 @@ function loadYouTubeAPI() {
     });
 }
 async function initializeSpiderManPlayer() {
+    async function initializeSpiderManPlayer() {
     await loadYouTubeAPI();
+
+    let videoStarted = false;
 
     new YT.Player("spidermanPlayer", {
         width: "100%",
         height: "100%",
         videoId: "8TZMtslA3UY",
         playerVars: {
+            autoplay: 0,
             playsinline: 1
         },
         events: {
             onStateChange: function(event) {
-                if (event.data === YT.PlayerState.ENDED) {
+
+                if (event.data === YT.PlayerState.PLAYING) {
+                    videoStarted = true;
+                }
+
+                if (
+                    event.data === YT.PlayerState.ENDED &&
+                    videoStarted
+                ) {
+                    videoStarted = false;
                     creditMainDemoVideo(1, 3000);
                 }
             }
         }
     });
-}
-
+    }
 function creditMainDemoVideo(videoId, montantXof) {
     const key = "creditedMainDemoVideos";
     let credited = JSON.parse(localStorage.getItem(key) || "[]");
