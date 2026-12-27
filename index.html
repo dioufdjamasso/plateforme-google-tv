@@ -4418,33 +4418,53 @@ function showGoogleTVAlert(message) {
     height: auto !important;
     object-fit: contain !important;
 }
-    /* RÉDUIRE LA BANNIÈRE BLANCHE GOOGLE TV */
+    /* BANNIÈRE GOOGLE TV COLLÉE AU CADRE TÉLÉPHONE */
 .balance-card .wallet-art {
-    width: calc(100% + 24px) !important;
-    height: 90px !important;
-    margin: 8px -12px -12px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
     padding: 0 !important;
     overflow: hidden !important;
     display: block !important;
-    border-radius: 0 0 22px 22px !important;
+    border-radius: 0 0 20px 20px !important;
     line-height: 0 !important;
+    box-sizing: border-box !important;
 }
 
 .balance-card .wallet-art img {
-    width: 100% !important;
-    height: 90px !important;
-    object-fit: contain !important;
     display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
     margin: 0 !important;
+    object-fit: contain !important;
 }
 
-/* ESPACE ENTRE LE TABLEAU ET LE MENU */
-.balance-card {
-    margin-bottom: 10px !important;
+/* QR CODE ENTIER ET NON COUPÉ */
+.qr-prototype {
+    position: absolute !important;
+    right: 8px !important;
+    top: 8px !important;
+    width: 95px !important;
+    min-width: 95px !important;
+    flex: 0 0 95px !important;
+    padding: 0 !important;
+    overflow: visible !important;
 }
 
-.menu {
-    margin-top: 22px !important;
+#qrCode {
+    width: 95px !important;
+    height: 95px !important;
+    overflow: visible !important;
+}
+
+#qrCode img,
+#qrCode canvas {
+    width: 95px !important;
+    height: 95px !important;
+    max-width: 95px !important;
+    display: block !important;
 }
   </style>
   <script>
