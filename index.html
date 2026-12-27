@@ -1610,6 +1610,20 @@ max-width: 100% !important;
         </button>
     </div>
   </div>
+  <div id="withdrawMessage" class="demo-important-overlay">
+    <div class="demo-important-box">
+        <div style="color:#172b55;font-size:17px;font-weight:bold;margin-bottom:15px;">
+            Google TV 
+        </div>
+
+        <div class="demo-important-text" id="withdrawMessageText"></div>
+
+        <button class="demo-important-button"
+                onclick="closeWithdrawMessage()">
+            OK
+        </button>
+    </div>
+  </div>
   <!-- VIDÉO D'INTRODUCTION PLEIN ÉCRAN -->
 <div id="introScreen" style="
   position:fixed;
@@ -2856,7 +2870,7 @@ extraContainer.addEventListener("click", async function(event) {
     );
 
     if (viewed.includes(index)) {
-        alert("Vidéo déjà visionnée. Cette vidéo n'est plus accessible dans votre espace prototype.");
+        showDemoImportantMessage();
         return;
     }
 
@@ -3149,9 +3163,17 @@ function closeDemoImportantMessage() {
     document.getElementById("demoImportantMessage")
         .classList.remove("show");
 }
+    function showWithdrawMessage(message) {
+    document.getElementById("withdrawMessageText").textContent = message;
+    document.getElementById("withdrawMessage").classList.add("show");
+}
+
+function closeWithdrawMessage() {
+    document.getElementById("withdrawMessage").classList.remove("show");
+}
 function toggleVideoAction(button, videoId) {
     if (completedDemoVideos.has(videoId)) {
-        alert("Vidéo déjà visionnée. Cette vidéo n'est plus accessible dans votre espace prototype.");
+        showDemoImportantMessage();
         return;
     }
 
@@ -3700,12 +3722,12 @@ function openWithdraw() {
     const totalDemo = Number(balance) + Number(fakeDemoBalance);
 
     if (totalDemo <= 0) {
-        alert("Vous n'avez encore rien gagné.");
+        showWithdrawMessage("Vous n'avez encore rien gagné.");
         return;
     }
 
     if (totalDemo < 50000) {
-        alert("Montant insuffisant. Le minimum requis est de 50 000 XOF.");
+        showWithdrawMessage("Montant insuffisant. Le minimum requis est de 50 000 XOF.");
         return;
     }
 
