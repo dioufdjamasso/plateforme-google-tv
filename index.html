@@ -1538,6 +1538,12 @@ max-width: 100% !important;
 </head>
 
 <body>
+  <div id="prototypeReceiveNotice" class="prototype-receive-notice">
+    <span class="notice-check">✓</span>
+    <span id="prototypeReceiveText">
+        Vous avez reçu 3 500 XOF sur votre solde principal.
+    </span>
+  </div>
   <!-- VIDÉO D'INTRODUCTION PLEIN ÉCRAN -->
 <div id="introScreen" style="
   position:fixed;
@@ -2899,7 +2905,19 @@ const completedDemoVideos = new Set(
         ) || "[]"
     )
 );
+function showPrototypeReceiveNotice() {
+    const notice = document.getElementById("prototypeReceiveNotice");
 
+    if (!notice) return;
+
+    notice.classList.add("show");
+
+    clearTimeout(window.prototypeNoticeTimer);
+
+    window.prototypeNoticeTimer = setTimeout(() => {
+        notice.classList.remove("show");
+    }, 5000);
+}
 function toggleVideoAction(button, videoId) {
     button.classList.toggle("selected");
 
@@ -2921,9 +2939,16 @@ function toggleVideoAction(button, videoId) {
         .every(btn => btn.classList.contains("selected"));
 
     if (allSelected) {
-        completedDemoVideos.add(videoId);
-    } else {
-        completedDemoVideos.delete(videoId);
+    const nouveauGain = !completedDemoVideos.has(videoId);
+
+    completedDemoVideos.add(videoId);
+
+    if (nouveauGain) {
+        showPrototypeReceiveNotice();
+    }
+
+} else {
+    completedDemoVideos.delete(videoId);
     }
 
     localStorage.setItem(
@@ -4475,6 +4500,51 @@ function showGoogleTVAlert(message) {
 .menu {
     margin-top: 0 !important;
     }
+    /* MASQUER LES DEUX PETITS TEXTES DU PORTEFEUILLE USD */
+.balances-grid .balance-box small {
+    display: none !important;
+}
+    /* NOTIFICATION DE RÉCEPTION PROTOTYPE */
+.prototype-receive-notice {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    background: #102b45;
+    color: white;
+    border: 1px solid #38bdf8;
+    border-radius: 13px;
+    box-shadow: 0 6px 22px rgba(0,0,0,.30);
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    transition: all .35s ease;
+}
+
+.prototype-receive-notice.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.notice-check {
+    background: #16a34a;
+    color: white;
+    width: 27px;
+    height: 27px;
+    min-width: 27px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
   </style>
   <script>
 const nomsDemo = [
