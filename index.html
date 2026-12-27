@@ -2750,7 +2750,22 @@ function creditMainDemoVideo(videoId, montantXof) {
     credited.push(videoId);
 
     localStorage.setItem(key, JSON.stringify(credited));
+completedDemoVideos.add(videoId);
 
+localStorage.setItem(
+    "gtvDemoCompletedVideos_" + videoDemoProfileId,
+    JSON.stringify([...completedDemoVideos])
+);
+
+const card = document.querySelector(
+    '.video-actions[data-demo-id="' + videoId + '"]'
+);
+
+if (card) {
+    card.querySelectorAll("button").forEach(button => {
+        button.disabled = true;
+    });
+      }
     const montantUsd = montantXof / TAUX_USD;
 
     prototypeUsdBalance += montantUsd;
@@ -2766,10 +2781,22 @@ extraContainer.addEventListener("click", async function(event) {
     const action = event.target.closest(".extra-action");
 
     if (action) {
-        action.classList.toggle("selected");
+    const card = action.closest(".extra-video-card");
+    const playButton = card.querySelector(".extra-play");
+    const index = Number(playButton.dataset.index);
 
-        const card = action.closest(".extra-video-card");
-        const buttons = card.querySelectorAll(".extra-action");
+    const viewed = JSON.parse(
+        localStorage.getItem("creditedDemoVideos") || "[]"
+    );
+
+    if (viewed.includes(index)) {
+        alert("Vidéo déjà visionnée. Cette vidéo n'est plus accessible dans votre espace prototype.");
+        return;
+    }
+
+    action.classList.toggle("selected");
+
+    const buttons = card.querySelectorAll(".extra-action");
 
         const allSelected = Array.from(buttons).every(
             button => button.classList.contains("selected")
@@ -2835,6 +2862,20 @@ function creditExtraVideo(index) {
 
     credited.push(index);
     localStorage.setItem("creditedDemoVideos", JSON.stringify(credited));
+  const card = extraContainer.children[index];
+
+if (card) {
+    card.querySelectorAll(".extra-action").forEach(button => {
+        button.disabled = true;
+    });
+
+    const playButton = card.querySelector(".extra-play");
+
+    if (playButton) {
+        playButton.disabled = true;
+        playButton.textContent = "✓ Vidéo déjà visionnée";
+    }
+}
 
     fakeDemoBalance += extraPrices[index % extraPrices.length];
 
@@ -3034,6 +3075,11 @@ function showPrototypeReceiveNotice(montant, devise = "XOF") {
     }, 5000);
 }
 function toggleVideoAction(button, videoId) {
+    if (completedDemoVideos.has(videoId)) {
+        alert("Vidéo déjà visionnée. Cette vidéo n'est plus accessible dans votre espace prototype.");
+        return;
+    }
+
     button.classList.toggle("selected");
 
     const container = button.parentElement;
