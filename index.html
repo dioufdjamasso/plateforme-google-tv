@@ -2457,12 +2457,9 @@ data-full="679 000 344 900">
 <!-- CARTE SPIDER-MAN - DÉMONSTRATION -->
 <div class="movie-card-demo">
 
-    <iframe
-        src="https://www.youtube-nocookie.com/embed/8TZMtslA3UY"
-        title="Spider-Man Brand New Day - Bande-annonce"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        allowfullscreen>
-    </iframe>
+    <div id="spidermanPlayer"
+     style="width:100%;aspect-ratio:16/9;">
+    </div>
 
     <div class="movie-info">
         <span>3 000 F CFA</span>
@@ -2693,7 +2690,42 @@ function loadYouTubeAPI() {
         }
     });
 }
+async function initializeSpiderManPlayer() {
+    await loadYouTubeAPI();
 
+    new YT.Player("spidermanPlayer", {
+        width: "100%",
+        height: "100%",
+        videoId: "8TZMtslA3UY",
+        playerVars: {
+            playsinline: 1
+        },
+        events: {
+            onStateChange: function(event) {
+                if (event.data === YT.PlayerState.ENDED) {
+                    creditMainDemoVideo(1, 3000);
+                }
+            }
+        }
+    });
+}
+
+function creditMainDemoVideo(videoId, montant) {
+    const key = "creditedMainDemoVideos";
+    let credited = JSON.parse(localStorage.getItem(key) || "[]");
+
+    if (credited.includes(videoId)) return;
+
+    credited.push(videoId);
+    localStorage.setItem(key, JSON.stringify(credited));
+
+    fakeDemoBalance += montant;
+    updateFakeDemoBalance();
+    updateBalance();
+    showPrototypeReceiveNotice(montant);
+}
+
+initializeSpiderManPlayer();
 extraContainer.addEventListener("click", async function(event) {
 
     const action = event.target.closest(".extra-action");
@@ -2882,9 +2914,32 @@ function creditExtraVideo(index) {
 </style>
 <!-- FIN DES 53 VIDÉOS SUPPLÉMENTAIRES -->
 <script>
-function playObsession() {
-    document.getElementById("obsessionPlayer").innerHTML =
-    '<iframe src="https://www.youtube.com/embed/gMC8kkwbIQQ?autoplay=1" style="width:100%;height:100%;border:0;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+async function playObsession() {
+    await loadYouTubeAPI();
+
+    const container = document.getElementById("obsessionPlayer");
+
+    if (!container) return;
+
+    container.innerHTML =
+        '<div id="obsessionYoutubePlayer" style="width:100%;height:100%;"></div>';
+
+    new YT.Player("obsessionYoutubePlayer", {
+        videoId: "gMC8kkwbIQQ",
+        width: "100%",
+        height: "100%",
+        playerVars: {
+            autoplay: 1,
+            playsinline: 1
+        },
+        events: {
+            onStateChange: function(event) {
+                if (event.data === YT.PlayerState.ENDED) {
+                    creditMainDemoVideo(2, 9900);
+                }
+            }
+        }
+    });
 }
 </script>
   <script>
