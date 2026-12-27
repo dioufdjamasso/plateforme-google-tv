@@ -1601,7 +1601,7 @@ max-width: 100% !important;
 
         <div class="demo-important-text">
             Vous avez déjà visionné cette vidéo.
-            Elle n'est plus accessible dans votre espace prototype.
+            Elle n'est plus accessible dans votre espace 
         </div>
 
         <button class="demo-important-button"
@@ -3136,7 +3136,7 @@ function showPrototypeReceiveNotice(montant, devise = "XOF") {
 
     texte.textContent =
         "Vous avez reçu " + montantFormate + " " + devise +
-        " sur votre solde prototype.";
+        " sur votre solde principal.";
 
     if (activationBanner) {
         activationBanner.style.visibility = "hidden";
@@ -3699,7 +3699,7 @@ phoneDisplay.textContent = numeroMasque;
 
 if (statut) {
     statut.textContent = "STATUT : " +
-        (statutURL === "actif" ? "ACTIF (DÉMO)" : "DÉMO");
+        (statutURL === "actif" 
   }
 
 /* =====================================
@@ -3736,7 +3736,7 @@ function openWithdraw() {
 
     const status = document.getElementById("withdrawStatus");
     status.textContent =
-        "Seuil atteint : retrait en mode démonstration uniquement. Aucun paiement réel.";
+        "Retrait accepté";
     status.style.color = "#b7791f";
 }
 function openServicePage() {
@@ -3974,7 +3974,7 @@ if (!verifierMontant()) {
 
     // Vérifier le solde
     if (amount > balance) {
-        alert("Solde insuffisant.");
+        showWithdrawMessage("Solde insuffisant.");
         amountField.focus();
         return;
     }
