@@ -1647,6 +1647,23 @@ function moveCodeBox(input, index) {
     boxes[index + 1].focus();
   }
 }
+  document.querySelectorAll(".code-digit").forEach((box, index, boxes) => {
+    box.addEventListener("keydown", function(event) {
+        if (event.key === "Backspace") {
+            event.preventDefault();
+
+            if (box.value !== "") {
+                box.value = "";
+            } else if (index > 0) {
+                boxes[index - 1].value = "";
+                boxes[index - 1].focus();
+            }
+
+            document.getElementById("demoCode").value =
+                Array.from(boxes).map(b => b.value).join("");
+        }
+    });
+});
 function checkDemoCode() {
   const code = document.getElementById("demoCode").value;
 
