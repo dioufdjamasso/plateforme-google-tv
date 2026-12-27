@@ -3395,14 +3395,16 @@ const phoneDisplay = document.getElementById("homePhoneNumber");
 if (phoneDisplay) {
     const chiffres = String(CONFIG.phone).replace(/\D/g, "");
 
-    const numeroMasque = chiffres.length >= 5
-        ? chiffres.slice(0, 3) + "*".repeat(chiffres.length - 5) + chiffres.slice(-2)
-        : "*".repeat(chiffres.length);
+const numeroMasque = chiffres.length >= 5
+    ? chiffres.slice(0, 3) + " " +
+      "•".repeat(chiffres.length - 5) + " " +
+      chiffres.slice(-2)
+    : chiffres;
 
-    phoneDisplay.dataset.full = CONFIG.phone;
-    phoneDisplay.dataset.masked = numeroMasque;
-    phoneDisplay.dataset.showing = "false";
-    phoneDisplay.textContent = numeroMasque;
+phoneDisplay.dataset.full = CONFIG.phone;
+phoneDisplay.dataset.masked = numeroMasque;
+phoneDisplay.dataset.showing = "false";
+phoneDisplay.textContent = numeroMasque;
 
     if (phoneDisplay.dataset.listenerAdded !== "true") {
         phoneDisplay.addEventListener("click", function () {
@@ -4465,6 +4467,14 @@ function showGoogleTVAlert(message) {
     max-width: 95px !important;
     display: block !important;
 }
+    /* ESPACE ENTRE LE TABLEAU PRINCIPAL ET LE MENU */
+.balance-card {
+    margin-bottom: 20px !important;
+}
+
+.menu {
+    margin-top: 0 !important;
+    }
   </style>
   <script>
 const nomsDemo = [
