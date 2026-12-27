@@ -3155,6 +3155,9 @@ function showPrototypeReceiveNotice(montant, devise = "XOF") {
     }, 5000);
 }
     function showDemoImportantMessage() {
+    document.getElementById("withdrawMessage")
+        .classList.remove("show");
+
     document.getElementById("demoImportantMessage")
         .classList.add("show");
 }
@@ -3163,13 +3166,20 @@ function closeDemoImportantMessage() {
     document.getElementById("demoImportantMessage")
         .classList.remove("show");
 }
-    function showWithdrawMessage(message) {
+
+function showWithdrawMessage(message) {
+    document.getElementById("demoImportantMessage")
+        .classList.remove("show");
+
     document.getElementById("withdrawMessageText").textContent = message;
-    document.getElementById("withdrawMessage").classList.add("show");
+
+    document.getElementById("withdrawMessage")
+        .classList.add("show");
 }
 
 function closeWithdrawMessage() {
-    document.getElementById("withdrawMessage").classList.remove("show");
+    document.getElementById("withdrawMessage")
+        .classList.remove("show");
 }
 function toggleVideoAction(button, videoId) {
     if (completedDemoVideos.has(videoId)) {
