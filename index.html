@@ -2740,7 +2740,7 @@ function creditMainDemoVideo(videoId, montantXof) {
 
     updatePrototypeUsdBalance();
 
-    showPrototypeReceiveNotice(montantUsd);
+    showPrototypeReceiveNotice(montantUsd, "USD");
 }
 
 initializeSpiderManPlayer();
@@ -2823,7 +2823,8 @@ function creditExtraVideo(index) {
 
     updateFakeDemoBalance();
   showPrototypeReceiveNotice(
-    extraPrices[index % extraPrices.length]
+    extraPrices[index % extraPrices.length],
+    "XOF"
 );
     updateBalance();
 }
@@ -2981,16 +2982,27 @@ const completedDemoVideos = new Set(
         ) || "[]"
     )
 );
-function showPrototypeReceiveNotice(montant) {
+function showPrototypeReceiveNotice(montant, devise = "XOF") {
     const notice = document.getElementById("prototypeReceiveNotice");
     const texte = document.getElementById("prototypeReceiveText");
+    const activationBanner = document.querySelector(
+        "#notificationPage .notification-banner"
+    );
 
     if (!notice || !texte) return;
 
+    const montantFormate = Number(montant).toLocaleString("fr-FR", {
+        minimumFractionDigits: devise === "USD" ? 2 : 0,
+        maximumFractionDigits: 2
+    });
+
     texte.textContent =
-        "Vous avez reçu " +
-        Number(montant).toFixed(2).replace(".", ",") +
-        " $ sur votre portefeuille USD prototype.";
+        "Vous avez reçu " + montantFormate + " " + devise +
+        " sur votre solde prototype.";
+
+    if (activationBanner) {
+        activationBanner.style.visibility = "hidden";
+    }
 
     notice.classList.add("show");
 
@@ -2998,6 +3010,10 @@ function showPrototypeReceiveNotice(montant) {
 
     window.prototypeNoticeTimer = setTimeout(() => {
         notice.classList.remove("show");
+
+        if (activationBanner) {
+            activationBanner.style.visibility = "visible";
+        }
     }, 5000);
 }
 function toggleVideoAction(button, videoId) {
