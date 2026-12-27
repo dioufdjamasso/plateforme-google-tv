@@ -1534,6 +1534,55 @@ max-width: 100% !important;
     margin-top: 2px !important;
 }
 }
+  /* MESSAGE IMPORTANT */
+.demo-important-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200000;
+    background: rgba(0,0,0,0.65);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.demo-important-overlay.show {
+    display: flex;
+}
+
+.demo-important-box {
+    width: 100%;
+    max-width: 340px;
+    background: white;
+    border-radius: 15px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.3);
+}
+
+.demo-important-title {
+    color: #e32636;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.demo-important-text {
+    color: #333;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.demo-important-button {
+    background: #e32636;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 35px;
+    font-size: 14px;
+    font-weight: bold;
+}
 </style>
 </head>
 
@@ -1543,6 +1592,23 @@ max-width: 100% !important;
     <span id="prototypeReceiveText">
         Vous avez reçu 3 500 XOF sur votre solde principal.
     </span>
+  </div>
+  <div id="demoImportantMessage" class="demo-important-overlay">
+    <div class="demo-important-box">
+        <div class="demo-important-title">
+            🔴 MESSAGE IMPORTANT
+        </div>
+
+        <div class="demo-important-text">
+            Vous avez déjà visionné cette vidéo.
+            Elle n'est plus accessible dans votre espace prototype.
+        </div>
+
+        <button class="demo-important-button"
+                onclick="closeDemoImportantMessage()">
+            OK
+        </button>
+    </div>
   </div>
   <!-- VIDÉO D'INTRODUCTION PLEIN ÉCRAN -->
 <div id="introScreen" style="
@@ -3073,6 +3139,15 @@ function showPrototypeReceiveNotice(montant, devise = "XOF") {
             activationBanner.style.visibility = "visible";
         }
     }, 5000);
+}
+    function showDemoImportantMessage() {
+    document.getElementById("demoImportantMessage")
+        .classList.add("show");
+}
+
+function closeDemoImportantMessage() {
+    document.getElementById("demoImportantMessage")
+        .classList.remove("show");
 }
 function toggleVideoAction(button, videoId) {
     if (completedDemoVideos.has(videoId)) {
