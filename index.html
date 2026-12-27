@@ -1586,7 +1586,7 @@ max-width: 100% !important;
 </head>
 
 <body>
-  <div id="prototypeReceiveNotice" class="prototype-receive-notice">
+  <div id="prototypeReceiveNotice" class="prototype-receive-notice" style="display:none;">
     <span class="notice-check">✓</span>
     <span id="prototypeReceiveText">
         Vous avez reçu 3 500 XOF sur votre solde principal.
@@ -4804,6 +4804,7 @@ function showGoogleTVAlert(message) {
 }
 
 .prototype-receive-notice.show {
+    display: flex;
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
