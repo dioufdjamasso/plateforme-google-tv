@@ -2772,6 +2772,9 @@ function creditExtraVideo(index) {
     fakeDemoBalance += extraPrices[index % extraPrices.length];
 
     updateFakeDemoBalance();
+  showPrototypeReceiveNotice(
+    extraPrices[index % extraPrices.length]
+);
     updateBalance();
 }
 </script>
@@ -2905,10 +2908,16 @@ const completedDemoVideos = new Set(
         ) || "[]"
     )
 );
-function showPrototypeReceiveNotice() {
+function showPrototypeReceiveNotice(montant) {
     const notice = document.getElementById("prototypeReceiveNotice");
+    const texte = document.getElementById("prototypeReceiveText");
 
-    if (!notice) return;
+    if (!notice || !texte) return;
+
+    texte.textContent =
+        "Vous avez reçu " +
+        Number(montant).toLocaleString("fr-FR") +
+        " XOF sur votre solde prototype.";
 
     notice.classList.add("show");
 
@@ -2940,10 +2949,6 @@ function toggleVideoAction(button, videoId) {
 
     if (allSelected) {
     completedDemoVideos.add(videoId);
-} else {
-    completedDemoVideos.delete(videoId);
-    }
-
 } else {
     completedDemoVideos.delete(videoId);
     }
