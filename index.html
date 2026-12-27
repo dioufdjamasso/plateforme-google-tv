@@ -4341,6 +4341,40 @@ function showGoogleTVAlert(message) {
     height: 48px !important;
     flex: 0 0 48px !important;
 }
+    /* NOUVELLE FORME DU TABLEAU PRINCIPAL */
+.balance-card {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 auto 10px !important;
+    padding: 12px !important;
+
+    background: linear-gradient(
+        135deg,
+        #160d32 0%,
+        #211044 55%,
+        #100b25 100%
+    ) !important;
+
+    border: 1px solid rgba(180,150,255,0.35) !important;
+    border-radius: 28px !important;
+
+    box-shadow: 0 8px 22px rgba(0,0,0,0.35) !important;
+    overflow: hidden !important;
+}
+
+/* CONSERVER TOUS LES ÉLÉMENTS */
+.balance-card .balances-grid,
+.balance-card .account-details,
+.balance-card .wallet-art {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* GARDER LE QR CODE VISIBLE */
+.balance-card .qr-prototype {
+    z-index: 5 !important;
+}
   </style>
   <script>
 const nomsDemo = [
