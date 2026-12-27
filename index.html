@@ -3692,15 +3692,15 @@ phoneDisplay.textContent = numeroMasque;
         });
 
         phoneDisplay.dataset.listenerAdded = "true";
+        }
+
+    const statut = document.getElementById("homeDemoStatus");
+
+    if (statut) {
+        statut.textContent = "STATUT : " +
+            (statutURL === "actif" ? "ACTIF" : "DÉMO");
     }
 }
-}
-  const statut = document.getElementById("homeDemoStatus");
-
-if (statut) {
-    statut.textContent = "STATUT : " +
-        (statutURL === "actif" 
-  }
 
 /* =====================================
    NAVIGATION
