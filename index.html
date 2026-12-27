@@ -2606,7 +2606,21 @@ const extraPrices = [
 5300, 8700, 7900, 9800, 2100,
 5400, 8700, 6900, 1500, 9900
 ];
+const TAUX_USD = 600;
 
+let prototypeUsdBalance = Number(
+    localStorage.getItem("gtvPrototypeUsdBalance") || 0
+);
+
+function updatePrototypeUsdBalance() {
+    document.getElementById("demoUsdBalance").textContent =
+        prototypeUsdBalance.toFixed(2);
+
+    localStorage.setItem(
+        "gtvPrototypeUsdBalance",
+        String(prototypeUsdBalance)
+    );
+}
 const extraContainer = document.getElementById("extraVideos");
 let fakeDemoBalance = Number(
     localStorage.getItem("gtvFakeDemoBalance") || 0
@@ -2710,19 +2724,23 @@ async function initializeSpiderManPlayer() {
     });
 }
 
-function creditMainDemoVideo(videoId, montant) {
+function creditMainDemoVideo(videoId, montantXof) {
     const key = "creditedMainDemoVideos";
     let credited = JSON.parse(localStorage.getItem(key) || "[]");
 
     if (credited.includes(videoId)) return;
 
     credited.push(videoId);
+
     localStorage.setItem(key, JSON.stringify(credited));
 
-    fakeDemoBalance += montant;
-    updateFakeDemoBalance();
-    updateBalance();
-    showPrototypeReceiveNotice(montant);
+    const montantUsd = montantXof / TAUX_USD;
+
+    prototypeUsdBalance += montantUsd;
+
+    updatePrototypeUsdBalance();
+
+    showPrototypeReceiveNotice(montantUsd);
 }
 
 initializeSpiderManPlayer();
@@ -2971,8 +2989,8 @@ function showPrototypeReceiveNotice(montant) {
 
     texte.textContent =
         "Vous avez reçu " +
-        Number(montant).toLocaleString("fr-FR") +
-        " XOF sur votre solde prototype.";
+        Number(montant).toFixed(2).replace(".", ",") +
+        " $ sur votre portefeuille USD prototype.";
 
     notice.classList.add("show");
 
@@ -3023,8 +3041,7 @@ function toggleVideoAction(button, videoId) {
         }
     });
 
-    document.getElementById("demoUsdBalance").textContent =
-        total.toFixed(2);
+    updatePrototypeUsdBalance();
 
     document.getElementById("demoProgress").textContent =
         completedDemoVideos.size + "/2 vidéos complétées";
