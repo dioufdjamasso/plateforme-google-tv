@@ -4418,25 +4418,24 @@ function showGoogleTVAlert(message) {
     height: auto !important;
     object-fit: contain !important;
 }
-    /* BANNIÈRE GOOGLE TV COLLÉE AU CADRE TÉLÉPHONE */
+    /* BANNIÈRE GOOGLE TV COLLÉE AUX BORDURES */
 .balance-card .wallet-art {
-    width: 100% !important;
-    max-width: 100% !important;
-    height: auto !important;
-    margin: 0 !important;
+    width: calc(100% + 20px) !important;
+    max-width: none !important;
+    margin: 0 -10px -10px !important;
     padding: 0 !important;
-    overflow: hidden !important;
     display: block !important;
-    border-radius: 0 0 20px 20px !important;
+    overflow: hidden !important;
     line-height: 0 !important;
+    border-radius: 0 0 22px 22px !important;
     box-sizing: border-box !important;
 }
 
 .balance-card .wallet-art img {
     display: block !important;
     width: 100% !important;
-    max-width: 100% !important;
     height: auto !important;
+    max-width: none !important;
     margin: 0 !important;
     object-fit: contain !important;
 }
