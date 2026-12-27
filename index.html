@@ -2939,12 +2939,9 @@ function toggleVideoAction(button, videoId) {
         .every(btn => btn.classList.contains("selected"));
 
     if (allSelected) {
-    const nouveauGain = !completedDemoVideos.has(videoId);
-
     completedDemoVideos.add(videoId);
-
-    if (nouveauGain) {
-        showPrototypeReceiveNotice();
+} else {
+    completedDemoVideos.delete(videoId);
     }
 
 } else {
