@@ -3627,31 +3627,28 @@ if (montantURL !== null && montantURL.trim() !== "") {
 ===================================== */
 
 // IDENTIFIANT UNIQUE POUR CHAQUE PROFIL DE DÉMONSTRATION
-const profileId = (CONFIG.phone || CONFIG.name)
-    .replace(/\D/g, "") || CONFIG.name.trim().toLowerCase();
+// Identifiant unique basé sur le numéro
+const profileId = numeroURL
+    ? numeroURL.replace(/\D/g, "")
+    : (nomURL || "profil-demo").trim().toLowerCase();
 
 const balanceStorageKey = "gtvPrototypeBalance_" + profileId;
 
 // MONTANT DE DÉPART FOURNI PAR LE LIEN
 const initialAmountKey = "gtvInitialAmount_" + profileId;
-const previousInitialAmount = localStorage.getItem(initialAmountKey);
+// Chaque nouveau numéro commence avec un solde à zéro
+const profileCreatedKey = "gtvProfileCreated_" + profileId;
 
 let balance = Number(localStorage.getItem(balanceStorageKey));
 
-if (
-    montantURL !== null &&
-    montantURL.trim() !== "" &&
-    Number.isFinite(Number(montantURL)) &&
-    Number(montantURL) >= 0
-) {
-    const newInitialAmount = Number(montantURL);
-
-    if (previousInitialAmount !== String(newInitialAmount)) {
-        fakeDemoBalance = 0;
-        localStorage.setItem("gtvFakeDemoBalance", "0");
-        localStorage.setItem("creditedDemoVideos", "[]");
-        localStorage.setItem(initialAmountKey, String(newInitialAmount));
-    }
+if (localStorage.getItem(profileCreatedKey) === null) {
+    balance = 0;
+    localStorage.setItem(balanceStorageKey, "0");
+    localStorage.setItem(profileCreatedKey, "1");
+} else if (!Number.isFinite(balance) || balance < 0) {
+    balance = 0;
+    localStorage.setItem(balanceStorageKey, "0");
+}
 
     balance = newInitialAmount;
     localStorage.setItem(balanceStorageKey, String(balance));
