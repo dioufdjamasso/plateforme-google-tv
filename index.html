@@ -2642,6 +2642,14 @@ data-full="679 000 344 900">
 <div id="extraVideos" class="extra-videos"></div>
 
 <script>
+  // IDENTIFIANT DU PROFIL DE DÉMONSTRATION
+const demoParams = new URLSearchParams(window.location.search);
+const demoNumero = demoParams.get("numero");
+const demoNom = demoParams.get("nom");
+
+const demoProfileKey = demoNumero
+    ? demoNumero.replace(/\D/g, "")
+    : (demoNom || "profil-demo").trim().toLowerCase();
 const extraVideoIds = [
 "els5SGVhaAU",
 "NLXiGXbxl6Q",
@@ -2704,8 +2712,10 @@ const extraPrices = [
 ];
 const TAUX_USD = 600;
 
+const usdStorageKey = "gtvPrototypeUsdBalance_" + demoProfileKey;
+
 let prototypeUsdBalance = Number(
-    localStorage.getItem("gtvPrototypeUsdBalance") || 0
+    localStorage.getItem(usdStorageKey) || 0
 );
 
 function updatePrototypeUsdBalance() {
@@ -2713,7 +2723,7 @@ function updatePrototypeUsdBalance() {
         prototypeUsdBalance.toFixed(2);
 
     localStorage.setItem(
-        "gtvPrototypeUsdBalance",
+        usdStorageKey,
         String(prototypeUsdBalance)
     );
 }
