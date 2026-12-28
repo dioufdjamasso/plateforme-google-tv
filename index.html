@@ -4185,18 +4185,6 @@ updateBalance();
   
 <div style="text-align:center;margin:10px auto 18px;">
 
-    <div style="
-        background:#fff3cd;
-        color:#856404;
-        padding:8px;
-        border-radius:8px;
-        font-size:12px;
-        font-weight:bold;
-        margin-bottom:10px;
-    ">
-        TRANSFERT RÉUSSI 
-    </div>
-
     <img
         src="1000055186.jpg"
         alt="Illustration de démonstration"
@@ -4903,6 +4891,63 @@ function showGoogleTVAlert(message) {
 .transfert-demo .demo-notice {
     font-size: 11px;
     color: #856404;
+}
+    /* TYPOGRAPHIE UNIFORME DE LA SECTION RETRAIT ET NOTIFICATION */
+
+#withdrawPage,
+#notificationPage,
+#modal {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #073b50;
+}
+
+#withdrawPage .field-label,
+#withdrawPage .notice,
+#withdrawPage .availability,
+#withdrawPage .percent-buttons button,
+#withdrawPage .withdraw-button,
+#notificationPage .notification-text,
+#modal .modal-content {
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+#withdrawPage .field-label {
+    font-size: 19px;
+    color: #073b50;
+}
+
+#withdrawPage .notice,
+#withdrawPage .availability {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+#withdrawPage input,
+#withdrawPage button,
+#modal button {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 700;
+}
+
+#notificationPage .notification-text strong,
+#modal .modal-content h2 {
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    color: #073b50;
+    letter-spacing: 0.3px;
+}
+
+#notificationPage .notification-text p,
+#modal .modal-content p {
+    font-size: 16px !important;
+    line-height: 1.6;
+    font-weight: 600;
+}
+
+#modal .close-modal {
+    font-size: 16px;
+    font-weight: 800;
 }
   </style>
   <script>
