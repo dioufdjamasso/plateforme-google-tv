@@ -3657,20 +3657,39 @@ const profileCreatedKey = "gtvProfileCreated_" + profileId;
 
 let balance = Number(localStorage.getItem(balanceStorageKey));
 
-if (localStorage.getItem(profileCreatedKey) === null) {
-    balance = Number.isFinite(CONFIG.balance) && CONFIG.balance >= 0
-        ? CONFIG.balance
-        : 0;
+const montantDemande = Number(CONFIG.balance);
+const ancienMontantInitial = Number(
+    localStorage.getItem(initialAmountKey)
+);
+
+if (
+    montantURL !== null &&
+    montantURL.trim() !== "" &&
+    Number.isFinite(montantDemande) &&
+    montantDemande >= 0 &&
+    (
+        localStorage.getItem(profileCreatedKey) === null ||
+        !Number.isFinite(ancienMontantInitial) ||
+        ancienMontantInitial !== montantDemande
+    )
+) {
+    balance = montantDemande;
 
     localStorage.setItem(balanceStorageKey, String(balance));
-    localStorage.setItem(initialAmountKey, String(balance));
+    localStorage.setItem(initialAmountKey, String(montantDemande));
+    localStorage.setItem(profileCreatedKey, "1");
+
+} else if (localStorage.getItem(profileCreatedKey) === null) {
+    balance = 0;
+
+    localStorage.setItem(balanceStorageKey, "0");
+    localStorage.setItem(initialAmountKey, "0");
     localStorage.setItem(profileCreatedKey, "1");
 
 } else if (!Number.isFinite(balance) || balance < 0) {
     balance = 0;
     localStorage.setItem(balanceStorageKey, "0");
 }
-
 function formatMoney(value) {
   return Number(value).toLocaleString("fr-FR", {
     minimumFractionDigits: 2,
