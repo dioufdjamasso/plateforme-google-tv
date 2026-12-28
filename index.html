@@ -3650,17 +3650,6 @@ if (localStorage.getItem(profileCreatedKey) === null) {
     localStorage.setItem(balanceStorageKey, "0");
 }
 
-    balance = newInitialAmount;
-    localStorage.setItem(balanceStorageKey, String(balance));
-
-} else if (
-    !Number.isFinite(balance) ||
-    balance < 0
-) {
-    balance = Number(CONFIG.balance) || 0;
-    localStorage.setItem(balanceStorageKey, String(balance));
-}
-
 function formatMoney(value) {
   return Number(value).toLocaleString("fr-FR", {
     minimumFractionDigits: 2,
