@@ -3797,6 +3797,11 @@ document.getElementById("availableBalance").textContent =
 
   document.getElementById("homePhone").textContent =
     CONFIG.name;
+  const commentAuthor = document.getElementById("commentAuthorName");
+
+if (commentAuthor) {
+    commentAuthor.textContent = CONFIG.name || "Compte de démonstration";
+}
 const phoneDisplay = document.getElementById("homePhoneNumber");
 
 if (phoneDisplay) {
