@@ -3588,12 +3588,15 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
   <!-- PAGE COMMENTAIRES -->
 <section id="commentsPage" style="
   display:none;
-  min-height:100vh;
+  height:100vh;
+  height:100dvh;
+  overflow:hidden;
+  flex-direction:column;
   padding:12px 14px;
   background:#f8f9fd;
   color:#092b59;
   box-sizing:border-box;
-">  <div style="
+"> <div style="
     display:flex;
     align-items:center;
     justify-content:space-between;
@@ -3665,7 +3668,14 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
   Les commentaires seront soumis à approbation avant publication.
 </p>
 
-  </div>  <div id="commentsList">
+  <div id="commentsList" style="
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  overflow-x:hidden;
+  padding-bottom:12px;
+  -webkit-overflow-scrolling:touch;
+">
     Chargement des commentaires…
   </div></section>
 <!-- MODALE -->
@@ -3903,7 +3913,7 @@ function goHome() {
 function openCommentsPage() {
   cacherToutesLesPages();
 
-  document.getElementById("commentsPage").style.display = "block";
+  document.getElementById("commentsPage").style.display = "flex";
 document.getElementById("commentAuthorName").textContent =
   CONFIG.name || "Visiteur";
   if (window.loadFirebaseComments) {
