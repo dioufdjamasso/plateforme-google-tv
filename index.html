@@ -2536,12 +2536,12 @@ data-full="679 000 344 900">
       <span>❯</span>
     </button>
 
-    <button onclick="showInfo('Lier une carte bancaire','Statut : ACTIF.')">
-      <span class="info-left">
-        <span class="info-icon">▣</span>
-        Lier une carte bancaire
-      </span>
-      <span>❯</span>
+    <button onclick="openCommentsPage()">
+  <span class="info-left">
+    <span class="info-icon">💬</span>
+    Commentaires
+  </span>
+  <span>❯</span>
     </button>
 
   </div>
@@ -3585,6 +3585,37 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
     </div>
 
 </div>
+  <!-- PAGE COMMENTAIRES -->
+<section id="commentsPage" style="
+  display:none;
+  min-height:100vh;
+  padding:20px 16px;
+  background:#f8f9fd;
+  color:#092b59;
+">
+
+  <button onclick="goHome()" style="
+    padding:10px 16px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    background:white;
+    color:#092b59;
+    font-size:14px;
+  ">
+    ← Retour à l'accueil
+  </button>
+
+  <h2 style="margin:25px 0 8px;">Commentaires</h2>
+
+  <p style="font-size:13px;color:#64748b;margin-bottom:18px;">
+    Exemples de commentaires de démonstration et commentaires publiés.
+  </p>
+
+  <div id="commentsList">
+    Chargement des commentaires…
+  </div>
+
+</section>
 <!-- MODALE -->
 
 <div class="modal" id="modal">
@@ -3759,13 +3790,14 @@ phoneDisplay.textContent = numeroMasque;
 ===================================== */
 function cacherToutesLesPages() {
   [
-    "homePage",
-    "settingsPage",
-    "withdrawPage",
-    "historyPage",
-    "servicePage",
-    "notificationPage"
-  ].forEach(id => {
+  "homePage",
+  "settingsPage",
+  "withdrawPage",
+  "historyPage",
+  "servicePage",
+  "notificationPage",
+  "commentsPage"
+].forEach(id => {
     const page = document.getElementById(id);
     if (page) page.style.display = "none";
   });
@@ -3809,6 +3841,16 @@ function openSettings() {
 function goHome() {
   cacherToutesLesPages();
   document.getElementById("homePage").style.display = "block";
+}
+
+function openCommentsPage() {
+  cacherToutesLesPages();
+
+  document.getElementById("commentsPage").style.display = "block";
+
+  if (window.loadFirebaseComments) {
+    window.loadFirebaseComments();
+  }
 }
 
 updateBalance();
