@@ -5366,5 +5366,74 @@ if ("serviceWorker" in navigator) {
   });
 }
   </script>
+  <script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+  import {
+    getFirestore,
+    collection,
+    getDocs
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyBL3MKJakzucpCq-kFrX42LSEB2gR-MbYA",
+    authDomain: "tv-c15e2.firebaseapp.com",
+    projectId: "tv-c15e2",
+    storageBucket: "tv-c15e2.firebasestorage.app",
+    messagingSenderId: "1022423901982",
+    appId: "1:1022423901982:web:30ca3fb9a5ed0829338b0f",
+    measurementId: "G-PFYEG5TDJT"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  window.loadFirebaseComments = async function () {
+    const list = document.getElementById("commentsList");
+    if (!list) return;
+
+    list.textContent = "Chargement des commentaires…";
+
+    try {
+      const snapshot = await getDocs(collection(db, "commentaires"));
+      list.replaceChildren();
+
+      if (snapshot.empty) {
+        list.textContent = "Aucun commentaire pour le moment.";
+        return;
+      }
+
+      snapshot.forEach((doc) => {
+        const data = doc.data();
+
+        const card = document.createElement("div");
+        card.style.cssText =
+          "background:white;padding:15px;margin-bottom:12px;border-radius:12px;border:1px solid #e5e7eb;";
+
+        const name = document.createElement("strong");
+        name.textContent = data.nom || "Visiteur";
+
+        const message = document.createElement("p");
+        message.textContent = data.texte || "";
+        message.style.cssText = "margin-top:8px;color:#475569;";
+
+        card.appendChild(name);
+
+        if (data.type === "exemple") {
+          const badge = document.createElement("small");
+          badge.textContent = " — Exemple de démonstration";
+          card.appendChild(badge);
+        }
+
+        card.appendChild(message);
+        list.appendChild(card);
+      });
+
+    } catch (error) {
+      console.error("Erreur Firebase :", error);
+      list.textContent = "Impossible de charger les commentaires.";
+    }
+  };
+  </script>
 </body>
 </html>
