@@ -5425,73 +5425,131 @@ if ("serviceWorker" in navigator) {
 }
   </script>
   <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
-  import {
-    getFirestore,
-    collection,
-    getDocs
-  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {
+  getAuth,
+  signInAnonymously
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyBL3MKJakzucpCq-kFrX42LSEB2gR-MbYA",
-    authDomain: "tv-c15e2.firebaseapp.com",
-    projectId: "tv-c15e2",
-    storageBucket: "tv-c15e2.firebasestorage.app",
-    messagingSenderId: "1022423901982",
-    appId: "1:1022423901982:web:30ca3fb9a5ed0829338b0f",
-    measurementId: "G-PFYEG5TDJT"
-  };
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  addDoc,
+  query,
+  where,
+  orderBy,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
+const firebaseConfig = {
+  apiKey: "AIzaSyBL3MKJakzucpCq-kFrX42LSEB2gR-MbYA",
+  authDomain: "tv-c15e2.firebaseapp.com",
+  projectId: "tv-c15e2",
+  storageBucket: "tv-c15e2.firebasestorage.app",
+  messagingSenderId: "1022423901982",
+  appId: "1:1022423901982:web:30ca3fb9a5ed0829338b0f",
+  measurementId: "G-PFYEG5TDJT"
+};
 
-  window.loadFirebaseComments = async function () {
-    const list = document.getElementById("commentsList");
-    if (!list) return;
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
 
-    list.textContent = "Chargement des commentaires…";
+const authReady = signInAnonymously(auth);
 
-    try {
-      const snapshot = await getDocs(collection(db, "commentaires"));
-      list.replaceChildren();
+window.loadFirebaseComments = async function () {
+  const list = document.getElementById("commentsList");
+  if (!list) return;
 
-      if (snapshot.empty) {
-        list.textContent = "Aucun commentaire pour le moment.";
-        return;
-      }
+  list.textContent = "Chargement des commentaires…";
 
-      snapshot.forEach((doc) => {
-        const data = doc.data();
+  try {
+    const q = query(
+      collection(db, "commentaires"),
+      where("statut", "==", "approuve"),
+      orderBy("createdAt", "desc")
+    );
 
-        const card = document.createElement("div");
-        card.style.cssText =
-          "background:white;padding:15px;margin-bottom:12px;border-radius:12px;border:1px solid #e5e7eb;";
+    const snapshot = await getDocs(q);
+    list.replaceChildren();
 
-        const name = document.createElement("strong");
-        name.textContent = data.nom || "Visiteur";
-
-        const message = document.createElement("p");
-        message.textContent = data.texte || "";
-        message.style.cssText = "margin-top:8px;color:#475569;";
-
-        card.appendChild(name);
-
-        if (data.type === "exemple") {
-          const badge = document.createElement("small");
-          badge.textContent = " — Exemple de démonstration";
-          card.appendChild(badge);
-        }
-
-        card.appendChild(message);
-        list.appendChild(card);
-      });
-
-    } catch (error) {
-      console.error("Erreur Firebase :", error);
-      list.textContent = "Impossible de charger les commentaires.";
+    if (snapshot.empty) {
+      list.textContent = "Aucun commentaire publié pour le moment.";
+      return;
     }
-  };
+
+    snapshot.forEach((doc) => {
+      const data = doc.data();
+
+      const card = document.createElement("div");
+      card.style.cssText =
+        "background:white;padding:15px;margin-bottom:12px;border-radius:12px;border:1px solid #e5e7eb;";
+
+      const name = document.createElement("strong");
+      name.textContent = data.nom || "Visiteur";
+
+      const message = document.createElement("p");
+      message.textContent = data.texte || "";
+      message.style.cssText = "margin-top:8px;color:#475569;";
+
+      card.appendChild(name);
+      card.appendChild(message);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    console.error("Erreur Firebase :", error);
+    list.textContent = "Impossible de charger les commentaires.";
+  }
+};
+
+const sendButton = document.getElementById("sendCommentBtn");
+
+sendButton.addEventListener("click", async () => {
+  const textarea = document.getElementById("commentText");
+  const nameElement = document.getElementById("commentAuthorName");
+
+  const texte = textarea.value.trim();
+  const nom = nameElement.textContent.trim() || "Visiteur";
+
+  if (!texte) {
+    alert("Écris ton commentaire avant de l'envoyer.");
+    return;
+  }
+
+  if (texte.length > 500) {
+    alert("Ton commentaire ne doit pas dépasser 500 caractères.");
+    return;
+  }
+
+  sendButton.disabled = true;
+  sendButton.textContent = "Envoi en cours…";
+
+  try {
+    const credential = await authReady;
+
+    await addDoc(collection(db, "commentaires"), {
+      nom: nom,
+      texte: texte,
+      statut: "en_attente",
+      uid: credential.user.uid,
+      createdAt: serverTimestamp()
+    });
+
+    textarea.value = "";
+    alert("Ton commentaire a été envoyé. Il sera publié après approbation.");
+
+  } catch (error) {
+    console.error("Erreur d'envoi :", error);
+    alert("L'envoi a échoué. Vérifie les règles Firebase.");
+
+  } finally {
+    sendButton.disabled = false;
+    sendButton.textContent = "Envoyer mon commentaire";
+  }
+});
   </script>
 </body>
 </html>
