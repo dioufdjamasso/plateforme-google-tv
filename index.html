@@ -5513,7 +5513,9 @@ window.loadFirebaseComments = async function () {
 
   } catch (error) {
     console.error("Erreur Firebase :", error);
-    list.textContent = "Impossible de charger les commentaires.";
+
+list.textContent =
+  "Erreur Firebase : " + (error.code || error.message);
   }
 };
 
