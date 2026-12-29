@@ -3903,7 +3903,8 @@ function openCommentsPage() {
   cacherToutesLesPages();
 
   document.getElementById("commentsPage").style.display = "block";
-
+document.getElementById("commentAuthorName").textContent =
+  CONFIG.name || "Visiteur";
   if (window.loadFirebaseComments) {
     window.loadFirebaseComments();
   }
