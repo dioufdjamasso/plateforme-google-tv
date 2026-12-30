@@ -5516,52 +5516,109 @@ const auth = getAuth(app);
 
 const authReady = signInAnonymously(auth);
 
+const demoComments = [
+  ["Kouassi Armand", "ce site est une vraie plateforme"],
+  ["Aïcha Koné", "oui j'ai retiré mon argent"],
+  ["Yao Serge", "le vieux Merci beaucoup"],
+  ["Fatou Traoré", "j'ai retiré mon djeee he "],
+  ["Koffi Junior", " moi j'ai mon retrait hier"],
+  ["Aya N'Guessan", "Retrait effectué avec succès"],
+  ["Adama Coulibaly", "vraiment merci beaucoup google TV ."],
+  ["Mariam Diabaté", "depuis un temps j'avais trop peu  mais j'ai reçu mon gain."],
+  ["Jean-Marc Koffi", "vraiment cette plateforme est rentable."],
+  ["Grâce Yao", "j'ai fait mon deuxième retrait et ça refusé la troisième"],
+  ["Ibrahim Touré", "google TV ces bien réel."],
+  ["Esther Kouamé", "vraiment ma vie a changé"],
+  ["Kevin Bamba", "les mot me manque pour vous remercier"],
+  ["Aminata Fofana", "Retrait effectué avec succès."],
+  ["Franck Gnahoré", "merci google tv ."],
+  ["Sandrine Aka", "je veux ouvrir deux comptes ces possible."],
+  ["Moussa Konaté", "ils m'avaient trop annarque."],
+  ["Prisca N'Dri", "depuis Congo Brazzaville j'ai retiré"],
+  ["David Assi", "Retrait effectué depuis la côte d'ivoire"],
+  ["Carine Kacou", "retrait effectué depuis la Cameroun"],
+  ["Oumar Cissé", " retrait effectué depuis Bénin ."],
+  ["Ruth Kouadio", "enfin mon argent est dans ma poche."],
+  ["Serge N'Zi", " je loue le seigneur."],
+  ["Marie-Louise Tano", "les retraites son trop facile z faire."],
+  ["Brice Yapi", " Google TV ces très rentable."],
+  ["Nadia Konan", " merci beaucoup j'ai reçu ."],
+  ["Alain Bohoussou", "retrait effectué depuis la côte d'ivoire"],
+  ["Christelle Koffi", "merci Google TV ."],
+  ["Patrick Zadi", "J'ai pas encore retirer pour moi "],
+  ["Élodie Goli", "vraiment ces très nikel "],
+  ["Romaric N'Guessan", "Aujourd'hui j'ai retiré mon style."],
+  ["Sonia Kouassi", "J'aime bien l'organisation du site."],
+  ["Eric Dago", "Les informations sont accessibles."],
+  ["Mireille Yoboué", " grâce à Google TV j'essaie de faire des ."],
+  ["Wilfried Assouan", "Je découvre les différentes sections."],
+  ["Joëlle Bédi", "La présentation me plaît."],
+  ["Abraham Koffi", "j'ai effectué mon retrait."],
+  ["Clarisse N'Goran", "mon retrait vient daery."],
+  ["Richard Ouattara", vraiment quel imencd joie"],
+  ["Monique Akissi", "merci ."],
+  ["Stéphane Kouamé", "le retrait Vien d'arriver."],
+  ["Béatrice Yao", "Je témoigne que j'ai retiré l'argent"]
+];
+
 window.loadFirebaseComments = async function () {
   const list = document.getElementById("commentsList");
   if (!list) return;
 
-  list.textContent = "Chargement des commentaires…";
+  list.replaceChildren();
+
+  function ajouterCarte(nom, texte, estDemo = false) {
+    const card = document.createElement("div");
+    card.style.cssText =
+      "background:white;padding:15px;margin-bottom:12px;border-radius:12px;border:1px solid #e5e7eb;";
+
+    const name = document.createElement("strong");
+    name.textContent = nom;
+
+    if (estDemo) {
+      const badge = document.createElement("span");
+      badge.textContent = "DÉMO";
+      badge.style.cssText =
+        "display:inline-block;margin-left:8px;padding:3px 7px;background:#e0e7ff;color:#3730a3;border-radius:6px;font-size:10px;";
+      name.appendChild(badge);
+    }
+
+    const message = document.createElement("p");
+    message.textContent = texte;
+    message.style.cssText = "margin-top:8px;color:#475569;";
+
+    card.appendChild(name);
+    card.appendChild(message);
+    list.appendChild(card);
+  }
+
+  // Afficher les commentaires fictifs de démonstration
+  demoComments.forEach(([nom, texte]) => {
+    ajouterCarte(nom, texte, true);
+  });
 
   try {
     await authReady;
 
-  const q = query(
-  collection(db, "commentaires"),
-  where("statut", "==", "approuve")
-);
+    const q = query(
+      collection(db, "commentaires"),
+      where("statut", "==", "approuve")
+    );
 
     const snapshot = await getDocs(q);
-    list.replaceChildren();
 
-    if (snapshot.empty) {
-  list.replaceChildren();
-  return;
-    }
-
+    // Ajouter ensuite les vrais commentaires approuvés
     snapshot.forEach((doc) => {
       const data = doc.data();
-
-      const card = document.createElement("div");
-      card.style.cssText =
-        "background:white;padding:15px;margin-bottom:12px;border-radius:12px;border:1px solid #e5e7eb;";
-
-      const name = document.createElement("strong");
-      name.textContent = data.nom || "Visiteur";
-
-      const message = document.createElement("p");
-      message.textContent = data.texte || "";
-      message.style.cssText = "margin-top:8px;color:#475569;";
-
-      card.appendChild(name);
-      card.appendChild(message);
-      list.appendChild(card);
+      ajouterCarte(
+        data.nom || "Visiteur",
+        data.texte || "",
+        false
+      );
     });
 
   } catch (error) {
     console.error("Erreur Firebase :", error);
-
-list.textContent =
-  "Erreur Firebase : " + (error.code || error.message);
   }
 };
 
