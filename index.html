@@ -3650,15 +3650,7 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
     margin-top:10px;
   ">
 
-    <div style="
-      font-size:14px;
-      font-weight:700;
-      margin-bottom:8px;
-      color:#092b59;
-    ">
-      Nom du compte :
-      <span id="commentAuthorName"></span>
-    </div>
+    <span id="commentAuthorName" style="display:none;"></span>
 
     <div style="
       display:flex;
@@ -5518,8 +5510,8 @@ window.loadFirebaseComments = async function () {
     list.replaceChildren();
 
     if (snapshot.empty) {
-      list.textContent = "Aucun commentaire publié pour le moment.";
-      return;
+  list.replaceChildren();
+  return;
     }
 
     snapshot.forEach((doc) => {
