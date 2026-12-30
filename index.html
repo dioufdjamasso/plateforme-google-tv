@@ -3598,7 +3598,8 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
   box-sizing:border-box;
 "> <div style="
     display:flex;
-    align-items:center;
+flex-shrink:0;
+align-items:center;
     justify-content:space-between;
     gap:10px;
     margin-bottom:18px;
@@ -3619,6 +3620,7 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
 </h2>
 
   </div>  <div style="
+    flex-shrink:0;
     background:white;
     padding:15px;
     border-radius:12px;
@@ -3667,6 +3669,7 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
 <p style="font-size:12px;color:#64748b;margin:10px 0 0;">
   Les commentaires seront soumis à approbation avant publication.
 </p>
+  </div>
 
   <div id="commentsList" style="
   flex:1;
@@ -5574,7 +5577,7 @@ try {
 }
 
     textarea.value = "";
-    alert("Ton commentaire a été envoyé. Il sera publié après approbation.");
+    showWithdrawMessage("Votre commentaire a été envoyé. Il sera publié après approbation.");
 
   } catch (error) {
     console.error("Erreur d'envoi :", error);
