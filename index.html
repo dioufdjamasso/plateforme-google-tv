@@ -1702,8 +1702,20 @@ max-width: 100% !important;
 
 <script>
 const introVideo = document.getElementById("introVideo");
+let publiciteLancee = false;
 
 introVideo.addEventListener("ended", function () {
+
+  if (!publiciteLancee) {
+    publiciteLancee = true;
+    introVideo.src = "google-tv-publicite.mp4";
+    introVideo.load();
+    introVideo.play().catch(function(error) {
+      console.log(error);
+    });
+    return;
+  }
+
   document.getElementById("introScreen").style.display = "none";
 
   const logo = document.getElementById("googleLogoScreen");
@@ -1713,7 +1725,9 @@ introVideo.addEventListener("ended", function () {
     logo.style.display = "none";
     document.getElementById("activationGate").style.display = "flex";
   }, 2000);
+
 });
+</script>
 function moveCodeBox(input, index) {
   input.value = input.value.replace(/\D/g, "").slice(0, 1);
 
