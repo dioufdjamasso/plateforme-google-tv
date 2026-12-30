@@ -5533,7 +5533,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 import {
   getAuth,
   signInAnonymously,
-  signInWithEmailAndPassword
+    signInWithEmailAndPassword,
+  signOut
+  signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
@@ -5585,7 +5587,7 @@ adminLoginBtn.addEventListener("click", async () => {
     );
 
     if (result.user.uid !== "L9tTbl4mH5Y9izBuzYlLTxfxBNO2") {
-      await adminAuth.signOut();
+      await signOut(adminAuth);
       message.textContent = "Accès refusé.";
       return;
     }
