@@ -3919,9 +3919,17 @@ function goHome() {
 function openCommentsPage() {
   cacherToutesLesPages();
 
-  document.getElementById("commentsPage").style.display = "flex";
-document.getElementById("commentAuthorName").textContent =
-  CONFIG.name || "Visiteur";
+  window.scrollTo(0, 0);
+
+  const page = document.getElementById("commentsPage");
+  page.style.display = "flex";
+
+  const liste = document.getElementById("commentsList");
+  liste.scrollTop = 0;
+
+  document.getElementById("commentAuthorName").textContent =
+    CONFIG.name || "Visiteur";
+
   if (window.loadFirebaseComments) {
     window.loadFirebaseComments();
   }
@@ -5081,13 +5089,20 @@ function showGoogleTVAlert(message) {
 }
 
 /* SEULE LA LISTE DES COMMENTAIRES DÉFILE */
-#commentsPage #commentsList {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
+#commentsPage {
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  box-sizing: border-box;
+  z-index: 99999;
 }
   </style>
   <script>
