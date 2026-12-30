@@ -3600,54 +3600,153 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
 </div>
   <!-- PAGE COMMENTAIRES -->
   <!-- ESPACE ADMINISTRATEUR -->
+<style>
+#adminCommentsPage {
+  font-family: Arial, sans-serif;
+  background: #f1f5fb !important;
+  padding: 18px !important;
+  color: #17345c !important;
+}
+
+#adminCommentsPage .admin-header {
+  background: linear-gradient(135deg,#092b59,#1765a5);
+  color: white;
+  padding: 23px 18px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 15px #092b5925;
+}
+
+#adminCommentsPage .admin-panel {
+  background: white;
+  padding: 17px;
+  border-radius: 16px;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 15px #16365b12;
+  border: 1px solid #e4ebf4;
+}
+
+#adminCommentsPage .admin-panel h3 {
+  margin-top: 0;
+  color: #123e70;
+  font-size: 18px;
+}
+
+#adminCommentsPage input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d5dfeb;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+#adminCommentsPage button {
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#adminLoginBtn {
+  background: #1765a5;
+  color: white;
+  width: 100%;
+}
+
+#adminCloseBtn {
+  background: #e7edf5;
+  color: #17345c;
+  width: 100%;
+  margin-top: 20px;
+}
+
+#adminDevicesList > div,
+#adminCommentsList > div {
+  background: #f8faff;
+  border: 1px solid #dce6f2;
+  border-radius: 13px;
+  padding: 15px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+#adminDevicesList p,
+#adminCommentsList p {
+  line-height: 1.5;
+}
+
+#adminDevicesList button {
+  background: #c62828;
+  color: white;
+}
+
+#adminCommentsList button:first-of-type {
+  background: #16834b;
+  color: white;
+  margin-right: 6px;
+}
+
+#adminCommentsList button:last-of-type {
+  background: #c62828;
+  color: white;
+}
+</style>
+
 <section id="adminCommentsPage" style="
   display:none;
   position:fixed;
   inset:0;
   z-index:100000;
-  background:#f4f6fb;
-  padding:20px;
-  box-sizing:border-box;
   overflow-y:auto;
-  color:#092b59;
+  box-sizing:border-box;
 ">
 
-  <h2>Administration des commentaires</h2>
+  <div class="admin-header">
+    <h2>🛡️ Administration Google TV</h2>
+    <p>Gestion des appareils et des commentaires</p>
+  </div>
 
-  <p>Connexion administrateur</p>
+  <div class="admin-panel">
+    <h3>🔐 Connexion administrateur</h3>
 
-  <input
-    id="adminEmail"
-    type="email"
-    placeholder="Adresse Gmail"
-    autocomplete="username"
-    style="width:100%;padding:12px;margin-bottom:10px;box-sizing:border-box;"
-  >
+    <input
+      id="adminEmail"
+      type="email"
+      placeholder="Adresse Gmail"
+      autocomplete="username"
+    >
 
-  <input
-    id="adminPassword"
-    type="password"
-    placeholder="Mot de passe"
-    autocomplete="current-password"
-    style="width:100%;padding:12px;margin-bottom:10px;box-sizing:border-box;"
-  >
+    <input
+      id="adminPassword"
+      type="password"
+      placeholder="Mot de passe"
+      autocomplete="current-password"
+    >
 
-  <button id="adminLoginBtn" type="button">
-    Se connecter
-  </button>
+    <button id="adminLoginBtn" type="button">
+      SE CONNECTER
+    </button>
 
-  <div id="adminMessage" style="margin-top:15px;"></div>
+    <div id="adminMessage" style="margin-top:15px;"></div>
+  </div>
 
-<h3 style="margin-top:25px;">📱 Appareils connectés</h3>
-<div id="adminDevicesList">
-  Chargement des appareils…
-</div>
+  <div class="admin-panel">
+    <h3>📱 Appareils connectés</h3>
+    <div id="adminDevicesList">
+      Chargement des appareils…
+    </div>
+  </div>
 
-<h3 style="margin-top:25px;">Commentaires en attente</h3>
-<div id="adminCommentsList"></div>
+  <div class="admin-panel">
+    <h3>💬 Commentaires en attente</h3>
+    <div id="adminCommentsList"></div>
+  </div>
 
   <button id="adminCloseBtn" type="button">
-    Fermer
+    ← FERMER L'ADMINISTRATION
   </button>
 
 </section>
