@@ -5575,14 +5575,6 @@ window.loadFirebaseComments = async function () {
     const name = document.createElement("strong");
     name.textContent = nom;
 
-    if (estDemo) {
-      const badge = document.createElement("span");
-      badge.textContent = 
-      badge.style.cssText =
-        "display:inline-block;margin-left:8px;padding:3px 7px;background:#e0e7ff;color:#3730a3;border-radius:6px;font-size:10px;";
-      name.appendChild(badge);
-    }
-
     const message = document.createElement("p");
     message.textContent = texte;
     message.style.cssText = "margin-top:8px;color:#475569;";
