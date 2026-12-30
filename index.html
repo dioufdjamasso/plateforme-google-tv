@@ -5594,6 +5594,34 @@ const authReady = signInAnonymously(auth);
 let appareilRef = null;
 let ecouteAppareil = null;
 
+async function obtenirNomAppareil() {
+  try {
+    const infos = navigator.userAgentData;
+
+    if (infos) {
+      const details = await infos.getHighEntropyValues(["model", "platform"]);
+
+      if (details.model) {
+        return details.platform + " - " + details.model;
+      }
+
+      if (details.platform) {
+        return details.platform + (infos.mobile ? " - Téléphone" : " - Ordinateur");
+      }
+    }
+  } catch (e) {}
+
+  const ua = navigator.userAgent;
+
+  if (/Android/i.test(ua)) return "Téléphone Android";
+  if (/iPhone/i.test(ua)) return "iPhone";
+  if (/iPad/i.test(ua)) return "iPad";
+  if (/Windows/i.test(ua)) return "Ordinateur Windows";
+  if (/Macintosh/i.test(ua)) return "Ordinateur Mac";
+
+  return "Appareil non identifié";
+}
+
 authReady.then(async (credential) => {
   const utilisateur = credential.user;
 
@@ -5601,7 +5629,7 @@ authReady.then(async (credential) => {
 
   await setDoc(appareilRef, {
     uid: utilisateur.uid,
-    appareil: navigator.userAgent,
+    appareil: await obtenirNomAppareil(),
     connecte: true,
     derniereActivite: serverTimestamp()
   }, { merge: true });
@@ -5612,6 +5640,7 @@ authReady.then(async (credential) => {
 
       alert("Votre session a été déconnectée par l'administrateur.");
       await signOut(auth);
+
       document.body.innerHTML =
         "<h2 style='text-align:center;margin-top:50px'>Session déconnectée.</h2>";
     }
