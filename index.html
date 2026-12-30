@@ -3657,6 +3657,9 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
     </h2>
 
   </div>
+  <button id="openAdminBtn" type="button">
+  Administration
+  </button>
 
   <!-- LISTE DES COMMENTAIRES : SEULE ZONE DÉFILANTE -->
   <div id="commentsList" style="
@@ -5650,6 +5653,10 @@ async function chargerCommentairesAdmin() {
 
 adminCloseBtn.addEventListener("click", () => {
   document.getElementById("adminCommentsPage").style.display = "none";
+});
+    document.getElementById("openAdminBtn").addEventListener("click", () => {
+  cacherToutesLesPages();
+  document.getElementById("adminCommentsPage").style.display = "block";
 });
 const demoComments = [
   ["Kouassi Armand", "ce site est une vraie plateforme"],
