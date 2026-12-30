@@ -5485,7 +5485,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 
 import {
   getAuth,
-  signInAnonymously
+  signInAnonymously,
+  signInWithEmailAndPassword
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
@@ -5496,9 +5497,11 @@ import {
   query,
   where,
   orderBy,
-  serverTimestamp
+  serverTimestamp,
+  doc,
+  updateDoc,
+  deleteDoc
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-
 const firebaseConfig = {
   apiKey: "AIzaSyBL3MKJakzucpCq-kFrX42LSEB2gR-MbYA",
   authDomain: "tv-c15e2.firebaseapp.com",
