@@ -5564,7 +5564,92 @@ const db = getFirestore(app);
 const auth = getAuth(app);
 
 const authReady = signInAnonymously(auth);
+// CONNEXION ADMINISTRATEUR
+const adminApp = initializeApp(firebaseConfig, "adminApp");
+const adminAuth = getAuth(adminApp);
+const adminDb = getFirestore(adminApp);
 
+const adminLoginBtn = document.getElementById("adminLoginBtn");
+const adminCloseBtn = document.getElementById("adminCloseBtn");
+
+adminLoginBtn.addEventListener("click", async () => {
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  const message = document.getElementById("adminMessage");
+
+  message.textContent = "Connexion en cours...";
+
+  try {
+    const result = await signInWithEmailAndPassword(
+      adminAuth, email, password
+    );
+
+    if (result.user.uid !== "L9tTbl4mH5Y9izBuzYlLTxfxBNO2") {
+      await adminAuth.signOut();
+      message.textContent = "Accès refusé.";
+      return;
+    }
+
+    message.textContent = "Connexion réussie.";
+    await chargerCommentairesAdmin();
+
+  } catch (error) {
+    message.textContent = "Identifiants incorrects ou connexion impossible.";
+    console.error(error);
+  }
+});
+
+async function chargerCommentairesAdmin() {
+  const liste = document.getElementById("adminCommentsList");
+  liste.replaceChildren();
+
+  const q = query(
+    collection(adminDb, "commentaires"),
+    where("statut", "==", "en_attente")
+  );
+
+  const snapshot = await getDocs(q);
+
+  snapshot.forEach((element) => {
+    const data = element.data();
+    const carte = document.createElement("div");
+
+    const nom = document.createElement("p");
+    nom.textContent = data.nom || "Visiteur";
+
+    const texte = document.createElement("p");
+    texte.textContent = data.texte || "";
+
+    const approuver = document.createElement("button");
+    approuver.textContent = "Approuver";
+    approuver.onclick = async () => {
+      await updateDoc(doc(adminDb, "commentaires", element.id), {
+        statut: "approuve"
+      });
+      await chargerCommentairesAdmin();
+    };
+
+    const supprimer = document.createElement("button");
+    supprimer.textContent = "Supprimer";
+    supprimer.onclick = async () => {
+      if (confirm("Supprimer ce commentaire ?")) {
+        await deleteDoc(doc(adminDb, "commentaires", element.id));
+        await chargerCommentairesAdmin();
+      }
+    };
+
+    carte.append(nom, texte, approuver, supprimer);
+    liste.appendChild(carte);
+  });
+
+  if (snapshot.empty) {
+    liste.textContent = "Aucun commentaire en attente.";
+  }
+}
+
+adminCloseBtn.addEventListener("click", () => {
+  document.getElementById("adminCommentsPage").style.display = "none";
+});
 const demoComments = [
   ["Kouassi Armand", "ce site est une vraie plateforme"],
   ["Aïcha Koné", "oui j'ai retiré mon argent"],
