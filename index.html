@@ -5436,6 +5436,7 @@ if ("serviceWorker" in navigator) {
   </script>
   <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import emailjs from "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/+esm";
 
 import {
   getAuth,
@@ -5544,12 +5545,33 @@ sendButton.addEventListener("click", async () => {
     const credential = await authReady;
 
     await addDoc(collection(db, "commentaires"), {
-      nom: nom,
-      texte: texte,
-      statut: "en_attente",
-      uid: credential.user.uid,
-      createdAt: serverTimestamp()
-    });
+  nom: nom,
+  texte: texte,
+  statut: "en_attente",
+  uid: credential.user.uid,
+  createdAt: serverTimestamp()
+});
+
+// Notification par e-mail
+try {
+  await emailjs.send(
+    "service_ug54qjw",
+    "template_cphisxa",
+    {
+      name: nom,
+      message: texte
+    },
+    {
+      publicKey: "Upslw62iaYWX2gPKx"
+    }
+  );
+
+  console.log("Notification Gmail envoyée.");
+
+} catch (emailError) {
+  console.error("Erreur notification Gmail :", emailError);
+  alert("Commentaire enregistré, mais notification e-mail non envoyée.");
+}
 
     textarea.value = "";
     alert("Ton commentaire a été envoyé. Il sera publié après approbation.");
