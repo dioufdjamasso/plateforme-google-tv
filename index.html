@@ -5478,7 +5478,7 @@ window.loadFirebaseComments = async function () {
   try {
     await authReady;
 
-    const q = query(
+  const q = query(
   collection(db, "commentaires"),
   where("statut", "==", "approuve")
 );
