@@ -3638,7 +3638,13 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
 
   <div id="adminMessage" style="margin-top:15px;"></div>
 
-  <div id="adminCommentsList"></div>
+<h3 style="margin-top:25px;">📱 Appareils connectés</h3>
+<div id="adminDevicesList">
+  Chargement des appareils…
+</div>
+
+<h3 style="margin-top:25px;">Commentaires en attente</h3>
+<div id="adminCommentsList"></div>
 
   <button id="adminCloseBtn" type="button">
     Fermer
@@ -5564,8 +5570,10 @@ import {
   orderBy,
   serverTimestamp,
   doc,
-  updateDoc,
-  deleteDoc
+    updateDoc,
+  deleteDoc,
+  setDoc,
+  onSnapshot
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 const firebaseConfig = {
   apiKey: "AIzaSyBL3MKJakzucpCq-kFrX42LSEB2gR-MbYA",
@@ -5582,6 +5590,33 @@ const db = getFirestore(app);
 const auth = getAuth(app);
 
 const authReady = signInAnonymously(auth);
+    // SUIVI DES APPAREILS
+let appareilRef = null;
+let ecouteAppareil = null;
+
+authReady.then(async (credential) => {
+  const utilisateur = credential.user;
+
+  appareilRef = doc(db, "sessions", utilisateur.uid);
+
+  await setDoc(appareilRef, {
+    uid: utilisateur.uid,
+    appareil: navigator.userAgent,
+    connecte: true,
+    derniereActivite: serverTimestamp()
+  }, { merge: true });
+
+  ecouteAppareil = onSnapshot(appareilRef, async (snapshot) => {
+    if (snapshot.exists() && snapshot.data().deconnecte === true) {
+      if (ecouteAppareil) ecouteAppareil();
+
+      alert("Votre session a été déconnectée par l'administrateur.");
+      await signOut(auth);
+      document.body.innerHTML =
+        "<h2 style='text-align:center;margin-top:50px'>Session déconnectée.</h2>";
+    }
+  });
+});
 // CONNEXION ADMINISTRATEUR
 const adminApp = initializeApp(firebaseConfig, "adminApp");
 const adminAuth = getAuth(adminApp);
@@ -5610,13 +5645,61 @@ adminLoginBtn.addEventListener("click", async () => {
 
     message.textContent = "Connexion réussie.";
     await chargerCommentairesAdmin();
+await chargerAppareilsAdmin();
 
   } catch (error) {
     message.textContent = "Identifiants incorrects ou connexion impossible.";
     console.error(error);
   }
 });
+// AFFICHER LES APPAREILS
+async function chargerAppareilsAdmin() {
+  const liste = document.getElementById("adminDevicesList");
+  liste.replaceChildren();
 
+  const snapshot = await getDocs(collection(adminDb, "sessions"));
+
+  if (snapshot.empty) {
+    liste.textContent = "Aucun appareil enregistré.";
+    return;
+  }
+
+  snapshot.forEach((element) => {
+    const data = element.data();
+
+    const carte = document.createElement("div");
+    carte.style.cssText =
+      "background:white;padding:12px;margin:10px 0;border-radius:10px;border:1px solid #ddd;";
+
+    const nom = document.createElement("p");
+    nom.textContent = "Appareil : " + (data.appareil || "Non identifié");
+
+    const statut = document.createElement("p");
+    statut.textContent = data.deconnecte
+      ? "Déconnecté"
+      : "Session enregistrée";
+
+    const bouton = document.createElement("button");
+    bouton.textContent = "DÉCONNECTER";
+    bouton.style.cssText =
+      "background:#c62828;color:white;padding:10px;border:0;border-radius:7px;";
+
+    bouton.disabled = data.deconnecte === true;
+
+    bouton.onclick = async () => {
+      if (!confirm("Déconnecter cet appareil ?")) return;
+
+      await updateDoc(doc(adminDb, "sessions", element.id), {
+        deconnecte: true
+      });
+
+      await chargerAppareilsAdmin();
+    };
+
+    carte.append(nom, statut, bouton);
+    liste.appendChild(carte);
+  });
+    }
 async function chargerCommentairesAdmin() {
   const liste = document.getElementById("adminCommentsList");
   liste.replaceChildren();
