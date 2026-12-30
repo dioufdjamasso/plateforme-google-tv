@@ -5479,10 +5479,9 @@ window.loadFirebaseComments = async function () {
     await authReady;
 
     const q = query(
-      collection(db, "commentaires"),
-      where("statut", "==", "approuve"),
-      orderBy("createdAt", "desc")
-    );
+  collection(db, "commentaires"),
+  where("statut", "==", "approuve")
+);
 
     const snapshot = await getDocs(q);
     list.replaceChildren();
