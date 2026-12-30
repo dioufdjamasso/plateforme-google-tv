@@ -5701,7 +5701,20 @@ async function chargerAppareilsAdmin() {
       "background:white;padding:12px;margin:10px 0;border-radius:10px;border:1px solid #ddd;";
 
     const nom = document.createElement("p");
-    nom.textContent = "Appareil : " + (data.appareil || "Non identifié");
+    nom.textContent = "📱 Appareil : " + (data.appareil || "Non identifié");
+
+    const heure = document.createElement("p");
+
+    let dateAffichee = "Date non disponible";
+
+    if (data.derniereActivite && data.derniereActivite.toDate) {
+      dateAffichee = data.derniereActivite.toDate().toLocaleString(
+        "fr-FR",
+        { timeZone: "Africa/Porto-Novo" }
+      );
+    }
+
+    heure.textContent = "🕒 Connexion / dernière activité : " + dateAffichee;
 
     const statut = document.createElement("p");
     statut.textContent = data.deconnecte
@@ -5725,10 +5738,10 @@ async function chargerAppareilsAdmin() {
       await chargerAppareilsAdmin();
     };
 
-    carte.append(nom, statut, bouton);
+    carte.append(nom, heure, statut, bouton);
     liste.appendChild(carte);
   });
-    }
+}
 async function chargerCommentairesAdmin() {
   const liste = document.getElementById("adminCommentsList");
   liste.replaceChildren();
