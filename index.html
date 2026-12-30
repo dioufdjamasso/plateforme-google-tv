@@ -3586,6 +3586,7 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
 
 </div>
   <!-- PAGE COMMENTAIRES -->
+<!-- PAGE COMMENTAIRES -->
 <section id="commentsPage" style="
   display:none;
   height:100vh;
@@ -3596,91 +3597,117 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
   background:#f8f9fd;
   color:#092b59;
   box-sizing:border-box;
-"> <div style="
+">
+
+  <!-- EN-TÊTE FIXE -->
+  <div style="
+    flex-shrink:0;
     display:flex;
-flex-shrink:0;
-align-items:center;
+    align-items:center;
     justify-content:space-between;
     gap:10px;
     margin-bottom:18px;
-  "><button onclick="goHome()" style="
-  padding:10px 12px;
-  border:1px solid #ddd;
-  border-radius:9px;
-  background:white;
-  color:#092b59;
-  font-size:13px;
-  white-space:nowrap;
-">
-  ← Retour à l'accueil
-</button>
+  ">
 
-<h2 style="margin:0;font-size:19px;color:#092b59;">
-  Commentaires
-</h2>
+    <button onclick="goHome()" style="
+      padding:10px 12px;
+      border:1px solid #ddd;
+      border-radius:9px;
+      background:white;
+      color:#092b59;
+      font-size:13px;
+      white-space:nowrap;
+    ">
+      ← Retour à l'accueil
+    </button>
 
-  </div>  <div style="
-    flex-shrink:0;
-    background:white;
-    padding:15px;
-    border-radius:12px;
-    box-shadow:0 2px 9px rgba(0,0,0,0.06);
-    margin-bottom:16px;
-  "><p style="font-size:13px;color:#64748b;margin:0 0 12px;">
-  Votre commentaire
-</p>
+    <h2 style="margin:0;font-size:19px;color:#092b59;">
+      Commentaires
+    </h2>
 
-<div style="
-  font-size:14px;
-  font-weight:700;
-  margin-bottom:8px;
-  color:#092b59;
-">
-  Nom du compte :
-  <span id="commentAuthorName"></span>
-</div>
-
-<textarea id="commentText" placeholder="Écrivez votre commentaire ici..." style="
-  width:100%;
-  min-height:100px;
-  padding:12px;
-  box-sizing:border-box;
-  border:1px solid #d9e0ea;
-  border-radius:9px;
-  font-size:14px;
-  resize:vertical;
-"></textarea>
-
-<button type="button" id="sendCommentBtn" style="
-  width:100%;
-  margin-top:10px;
-  padding:12px;
-  border:0;
-  border-radius:9px;
-  background:#092b59;
-  color:white;
-  font-size:14px;
-  font-weight:700;
-  cursor:pointer;
-">
-  Envoyer mon commentaire
-</button>
-
-<p style="font-size:12px;color:#64748b;margin:10px 0 0;">
-  Les commentaires seront soumis à approbation avant publication.
-</p>
   </div>
 
+  <!-- LISTE DES COMMENTAIRES : SEULE ZONE DÉFILANTE -->
   <div id="commentsList" style="
-  flex:1;
-  min-height:0;
-  overflow-y:auto;
-  overflow-x:hidden;
-  padding-bottom:12px;
-  -webkit-overflow-scrolling:touch;
-">
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+    overflow-x:hidden;
+    padding:5px 2px 12px;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+  ">
     Chargement des commentaires…
-  </div></section>
+  </div>
+
+  <!-- ZONE D'ÉCRITURE FIXE EN BAS -->
+  <div style="
+    flex-shrink:0;
+    background:white;
+    padding:12px;
+    border-radius:12px;
+    box-shadow:0 2px 9px rgba(0,0,0,0.08);
+    margin-top:10px;
+  ">
+
+    <div style="
+      font-size:14px;
+      font-weight:700;
+      margin-bottom:8px;
+      color:#092b59;
+    ">
+      Nom du compte :
+      <span id="commentAuthorName"></span>
+    </div>
+
+    <div style="
+      display:flex;
+      align-items:center;
+      gap:8px;
+    ">
+
+      <textarea id="commentText"
+        placeholder="Écrivez votre commentaire..."
+        style="
+          flex:1;
+          min-width:0;
+          height:48px;
+          padding:12px;
+          box-sizing:border-box;
+          border:1px solid #d9e0ea;
+          border-radius:22px;
+          font-size:14px;
+          resize:none;
+        "></textarea>
+
+      <button type="button" id="sendCommentBtn" style="
+        width:48px;
+        height:48px;
+        flex-shrink:0;
+        border:0;
+        border-radius:50%;
+        background:#092b59;
+        color:white;
+        font-size:24px;
+        font-weight:bold;
+        cursor:pointer;
+      ">
+        ➤
+      </button>
+
+    </div>
+
+    <p style="
+      font-size:11px;
+      color:#64748b;
+      margin:8px 0 0;
+    ">
+      Les commentaires sont soumis à approbation avant publication.
+    </p>
+
+  </div>
+
+</section>
 <!-- MODALE -->
 
 <div class="modal" id="modal">
