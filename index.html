@@ -5706,27 +5706,50 @@ window.loadFirebaseComments = async function () {
 
   list.replaceChildren();
 
-  function ajouterCarte(nom, texte, estDemo = false) {
-    const card = document.createElement("div");
-    card.style.cssText =
-      "background:white;padding:15px;margin-bottom:12px;border-radius:12px;border:1px solid #e5e7eb;";
+  function ajouterCarte(nom, texte, estDemo = false, date = null) {
+  const card = document.createElement("div");
+  card.style.cssText = "background:white;padding:15px;margin-bottom:12px;border-radius:12px;border:1px solid #e5e7eb;";
 
-    const name = document.createElement("strong");
-    name.textContent = nom;
+  const name = document.createElement("strong");
+  name.textContent = nom;
 
-    const message = document.createElement("p");
-    message.textContent = texte;
-    message.style.cssText = "margin-top:8px;color:#475569;";
+  const dateElement = document.createElement("div");
+  dateElement.style.cssText = "font-size:12px;color:#777;margin-top:4px;";
+  dateElement.textContent = estDemo
+    ? "Exemple fictif — " + date
+    : (date || "Date non disponible");
 
-    card.appendChild(name);
-    card.appendChild(message);
-    list.appendChild(card);
+  const message = document.createElement("p");
+  message.textContent = texte;
+  message.style.cssText = "margin-top:8px;color:#475569;";
+
+  card.appendChild(name);
+  card.appendChild(dateElement);
+  card.appendChild(message);
+  list.appendChild(card);
   }
 
   // Afficher les commentaires fictifs de démonstration
-  demoComments.forEach(([nom, texte]) => {
-    ajouterCarte(nom, texte, true);
-  });
+  const datesDemo = [
+"07-09-2026","12-09-2026","17-09-2026",
+"21-09-2026","28-09-2026","01-10-2026",
+"04-10-2026","09-10-2026","11-10-2026",
+"13-10-2026","15-10-2026","16-10-2026",
+"17-10-2026","18-10-2026","19-10-2026",
+"22-10-2026","25-10-2026","26-10-2026",
+"28-10-2026","30-10-2026","01-11-2026",
+"02-11-2026","04-11-2026","10-11-2026",
+"11-11-2026","13-11-2026","14-11-2026",
+"15-11-2026","15-11-2026","25-11-2026",
+"26-11-2026","27-11-2026","28-11-2026",
+"29-11-2026","30-11-2026","04-12-2026",
+"07-12-2026","11-12-2026","16-12-2026",
+"21-12-2026","24-12-2026","29-12-2026"
+];
+
+demoComments.forEach(([nom, texte], index) => {
+  ajouterCarte(nom, texte, true, datesDemo[index]);
+});
 
   try {
     await authReady;
@@ -5740,13 +5763,19 @@ window.loadFirebaseComments = async function () {
 
     // Ajouter ensuite les vrais commentaires approuvés
     snapshot.forEach((doc) => {
-      const data = doc.data();
-      ajouterCarte(
-        data.nom || "Visiteur",
-        data.texte || "",
-        false
-      );
-    });
+  const data = doc.data();
+
+  const dateReelle = data.createdAt?.toDate
+    ? data.createdAt.toDate().toLocaleDateString("fr-FR")
+    : "Date non disponible";
+
+  ajouterCarte(
+    data.nom || "Visiteur",
+    data.texte || "",
+    false,
+    dateReelle
+  );
+});
 
   } catch (error) {
     console.error("Erreur Firebase :", error);
