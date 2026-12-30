@@ -5608,5 +5608,77 @@ try {
   }
 });
   </script>
+  <script>
+(function () {
+
+  const pages = [
+    "homePage",
+    "settingsPage",
+    "withdrawPage",
+    "historyPage",
+    "servicePage",
+    "notificationPage",
+    "commentsPage"
+  ];
+
+  let currentPage = "homePage";
+  let changingByBack = false;
+
+  function getVisiblePage() {
+    return pages.find(id => {
+      const element = document.getElementById(id);
+      return element && getComputedStyle(element).display !== "none";
+    }) || "homePage";
+  }
+
+  function showPage(id) {
+    pages.forEach(pageId => {
+      const element = document.getElementById(pageId);
+      if (element) {
+        element.style.display = pageId === id
+          ? (pageId === "commentsPage" ? "flex" : "block")
+          : "none";
+      }
+    });
+  }
+
+  history.replaceState({ page: "homePage" }, "");
+
+  const observer = new MutationObserver(() => {
+    if (changingByBack) return;
+
+    const newPage = getVisiblePage();
+
+    if (newPage !== currentPage) {
+      currentPage = newPage;
+      history.pushState({ page: currentPage }, "");
+    }
+  });
+
+  pages.forEach(id => {
+    const element = document.getElementById(id);
+    if (element) {
+      observer.observe(element, {
+        attributes: true,
+        attributeFilter: ["style", "class"]
+      });
+    }
+  });
+
+  window.addEventListener("popstate", function () {
+    changingByBack = true;
+
+    const previousPage = history.state?.page || "homePage";
+
+    showPage(previousPage);
+    currentPage = previousPage;
+
+    setTimeout(() => {
+      changingByBack = false;
+    }, 100);
+  });
+
+})();
+  </script>
 </body>
 </html>
