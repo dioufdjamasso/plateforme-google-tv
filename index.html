@@ -5081,6 +5081,30 @@ function showGoogleTVAlert(message) {
     font-size: 16px;
     font-weight: 800;
 }
+    /* PAGE COMMENTAIRES : STRUCTURE FIXE */
+#commentsPage {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* LE HAUT ET LE BAS RESTENT FIXES */
+#commentsPage > :not(#commentsList) {
+  flex-shrink: 0;
+}
+
+/* SEULE LA LISTE DES COMMENTAIRES DÉFILE */
+#commentsPage #commentsList {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
   </style>
   <script>
 const nomsDemo = [
