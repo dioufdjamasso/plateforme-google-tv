@@ -5651,6 +5651,10 @@ async function chargerCommentairesAdmin() {
 adminCloseBtn.addEventListener("click", () => {
   document.getElementById("adminCommentsPage").style.display = "none";
 });
+    // Ouvrir l'administration depuis le lien Gmail
+if (new URLSearchParams(window.location.search).get("admin") === "1") {
+  document.getElementById("adminCommentsPage").style.display = "block";
+}
 const demoComments = [
   ["Kouassi Armand", "ce site est une vraie plateforme"],
   ["Aïcha Koné", "oui j'ai retiré mon argent"],
