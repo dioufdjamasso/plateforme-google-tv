@@ -6655,56 +6655,12 @@ sendButton.textContent = "➤";
   </script>
   <script>
 (function () {
-  const pages = [
-    "homePage",
-    "settingsPage",
-    "withdrawPage",
-    "historyPage",
-    "servicePage",
-    "notificationPage",
-    "commentsPage"
-  ];
-
-  const storageKey = "googleTV_lastPage";
-  const timeKey = "googleTV_lastPageTime";
-
-  function getCurrentPage() {
-    return pages.find(id => {
-      const page = document.getElementById(id);
-      return page && getComputedStyle(page).display !== "none";
-    }) || "homePage";
-  }
-
-  function savePage() {
-    localStorage.setItem(storageKey, getCurrentPage());
-    localStorage.setItem(timeKey, Date.now().toString());
-  }
-
-  window.addEventListener("pagehide", savePage);
-
-  const savedPage = localStorage.getItem(storageKey);
-  const savedTime = Number(localStorage.getItem(timeKey));
-
-  if (
-    savedPage &&
-    pages.includes(savedPage) &&
-    savedTime &&
-    Date.now() - savedTime <= 80000
-  ) {
-    pages.forEach(id => {
-      const page = document.getElementById(id);
-      if (page) {
-        page.style.display =
-          id === savedPage
-            ? (id === "commentsPage" ? "flex" : "block")
-            : "none";
-      }
-    });
-  } else {
-    localStorage.removeItem(storageKey);
-    localStorage.removeItem(timeKey);
-  }
+  // Désactiver la restauration automatique
+  // de la dernière page visitée.
+  localStorage.removeItem("googleTV_lastPage");
+  localStorage.removeItem("googleTV_lastPageTime");
 })();
+  </script>
     </script>
 </body>
 </html>
