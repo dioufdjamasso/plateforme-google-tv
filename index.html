@@ -5900,9 +5900,10 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
-  getFirestore,
+    getFirestore,
   collection,
   getDocs,
+  getDoc,
   addDoc,
   query,
   where,
@@ -5929,36 +5930,42 @@ const db = getFirestore(app);
 const auth = getAuth(app);
 
 const authReady = signInAnonymously(auth);
-    // SUIVI DES APPAREILS
+
+// SUIVI ET CONTROLE DES APPAREILS
 let appareilRef = null;
 let ecouteAppareil = null;
+let appareilBloque = false;
 
-async function obtenirNomAppareil() {
-  try {
-    const infos = navigator.userAgentData;
+async function bloquerSession() {
+  if (appareilBloque) return;
 
-    if (infos) {
-      const details = await infos.getHighEntropyValues(["model", "platform"]);
+  appareilBloque = true;
 
-      if (details.model) {
-        return details.platform + " - " + details.model;
-      }
+  if (ecouteAppareil) {
+    ecouteAppareil();
+    ecouteAppareil = null;
+  }
 
-      if (details.platform) {
-        return details.platform + (infos.mobile ? " - Téléphone" : " - Ordinateur");
-      }
-    }
-  } catch (e) {}
+  await signOut(auth);
 
-  const ua = navigator.userAgent;
-
-  if (/Android/i.test(ua)) return "Téléphone Android";
-  if (/iPhone/i.test(ua)) return "iPhone";
-  if (/iPad/i.test(ua)) return "iPad";
-  if (/Windows/i.test(ua)) return "Ordinateur Windows";
-  if (/Macintosh/i.test(ua)) return "Ordinateur Mac";
-
-  return "Appareil non identifié";
+  document.body.innerHTML = `
+    <div style="
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#101b35;
+      color:white;
+      text-align:center;
+      font-family:Arial;
+      padding:25px;
+    ">
+      <div>
+        <h2>🔒 SESSION DÉCONNECTÉE</h2>
+        <p>Votre accès a été désactivé par l'administrateur.</p>
+      </div>
+    </div>
+  `;
 }
 
 authReady.then(async (credential) => {
@@ -5966,6 +5973,18 @@ authReady.then(async (credential) => {
 
   appareilRef = doc(db, "sessions", utilisateur.uid);
 
+  // Vérifier d'abord si la session est déjà bloquée
+  const sessionExistante = await getDoc(appareilRef);
+
+  if (
+    sessionExistante.exists() &&
+    sessionExistante.data().deconnecte === true
+  ) {
+    await bloquerSession();
+    return;
+  }
+
+  // Enregistrer l'appareil autorisé
   await setDoc(appareilRef, {
     uid: utilisateur.uid,
     appareil: await obtenirNomAppareil(),
@@ -5973,17 +5992,24 @@ authReady.then(async (credential) => {
     derniereActivite: serverTimestamp()
   }, { merge: true });
 
-  ecouteAppareil = onSnapshot(appareilRef, async (snapshot) => {
-    if (snapshot.exists() && snapshot.data().deconnecte === true) {
-      if (ecouteAppareil) ecouteAppareil();
-
-      alert("Votre session a été déconnectée par l'administrateur.");
-      await signOut(auth);
-
-      document.body.innerHTML =
-        "<h2 style='text-align:center;margin-top:50px'>Session déconnectée.</h2>";
+  // Écouter les changements en temps réel
+  ecouteAppareil = onSnapshot(
+    appareilRef,
+    async (snapshot) => {
+      if (
+        snapshot.exists() &&
+        snapshot.data().deconnecte === true
+      ) {
+        await bloquerSession();
+      }
+    },
+    (error) => {
+      console.error("Erreur de surveillance :", error);
     }
-  });
+  );
+
+}).catch((error) => {
+  console.error("Erreur de connexion :", error);
 });
 // CONNEXION ADMINISTRATEUR
 const adminApp = initializeApp(firebaseConfig, "adminApp");
