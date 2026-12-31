@@ -812,78 +812,118 @@ h1, h2, h3 {
 button, label {
     font-weight: 700;
   }
-  #historyPage {
-  display:none;
-  background:#080b12;
-  color:white;
-  min-height:100vh;
-  padding:20px 12px;
+  /* HISTORIQUE DES RETRAITS - DESIGN */
+
+#historyPage {
+  display: none;
+  background: #080f1d !important;
+  color: white;
+  min-height: 100vh;
+  padding: 22px 15px 40px;
+  box-sizing: border-box;
 }
 
-.history-title {
-  font-size:23px;
-  color:white;
-  margin:20px 0;
+#historyPage .history-title {
+  font-size: 24px;
+  font-weight: 800;
+  margin: 25px 0 8px;
+  color: #fff !important;
 }
 
-.history-item {
-  display:flex;
-  align-items:center;
-  gap:9px;
-  background:#151b25;
-  border:1px solid #384252;
-  border-radius:14px;
-  padding:13px 8px;
-  margin-bottom:10px;
+.history-subtitle {
+  color: #aab8cc;
+  font-size: 13px;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.history-demo-note {
+  background: rgba(255, 184, 0, .09);
+  border: 1px solid rgba(255, 184, 0, .35);
+  color: #ffd477;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+#historyPage .history-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(145deg, #17253b, #101a2b) !important;
+  border: 1px solid #2b405e !important;
+  border-radius: 17px !important;
+  padding: 16px 12px;
+  margin-bottom: 13px;
+  box-shadow: 0 5px 18px rgba(0,0,0,.18);
 }
 
 .history-logo {
-  width:39px;
-  height:39px;
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:white;
-  font-size:10px;
-  font-weight:bold;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 13px;
+  font-weight: 900;
 }
 
-.wave {background:#1688ff;}
-.mtn {background:#ffcc00;color:black;}
-.orange {background:#ff7900;}
-.moov {background:#0878d1;}
-.tmoney {background:#c51d42;}
+.wave { background: #1688ff; }
+.mtn { background: #ffcc00; color: #111; }
+.orange { background: #ff7900; }
+.moov { background: #0878d1; }
+.tmoney { background: #c51d42; }
 
 .history-name {
-  flex:1;
-  min-width:0;
+  flex: 1;
+  min-width: 0;
 }
 
 .history-name strong {
-  display:block;
-  font-size:12px;
-  color:white;
+  display: block;
+  font-size: 15px;
+  color: #fff;
+  font-weight: 800;
 }
 
 .history-name small {
-  display:block;
-  color:#aab3c1;
-  margin-top:5px;
-}
-
-.history-amount {
-  text-align:right;
-  font-size:12px;
-  font-weight:bold;
-  white-space:nowrap;
+  display: block;
+  color: #aab8cc;
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.5;
 }
 
 .history-status {
-  display:block;
-  color:#00e676;
-  margin-top:5px;
-  font-size:11px;
-  }
+  display: inline-block;
+  color: #ffd477;
+  background: rgba(255,184,0,.12);
+  border: 1px solid rgba(255,184,0,.3);
+  padding: 6px 9px;
+  border-radius: 20px;
+  margin-top: 9px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.history-empty {
+  text-align: center;
+  padding: 35px 15px;
+  border: 1px dashed #344762;
+  border-radius: 16px;
+  color: #aab8cc;
+  line-height: 1.7;
+  background: #111c2d;
+}
+
+.history-empty-icon {
+  font-size: 35px;
+  margin-bottom: 10px;
+}
   .bank-cards-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
