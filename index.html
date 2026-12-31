@@ -6013,28 +6013,44 @@ window.loadFirebaseComments = async function () {
   list.replaceChildren();
 
   function ajouterCarte(nom, texte, estDemo = false, date = null) {
-  const card = document.createElement("div");
-  card.style.cssText = "background:white;padding:15px;margin-bottom:12px;border-radius:12px;border:1px solid #e5e7eb;";
+  const card = document.createElement("article");
+  card.className = "comment-card";
 
-  const name = document.createElement("strong");
-  name.textContent = nom;
+  const header = document.createElement("div");
+  header.className = "comment-header";
 
-  const dateElement = document.createElement("div");
-  dateElement.style.cssText = "font-size:12px;color:#777;margin-top:4px;";
-  dateElement.textContent = estDemo
-    ?  date
-    : (date || "Date non disponible");
+  const avatar = document.createElement("div");
+  avatar.className = "comment-avatar";
+  avatar.textContent = (nom || "V").trim().charAt(0).toUpperCase();
+
+  const info = document.createElement("div");
+  info.className = "comment-info";
+
+  const author = document.createElement("strong");
+  author.className = "comment-author";
+  author.textContent = nom || "Visiteur";
+
+  const dateElement = document.createElement("span");
+  dateElement.className = "comment-date";
+  dateElement.textContent = date || "";
+
+  info.append(author, dateElement);
+  header.append(avatar, info);
 
   const message = document.createElement("p");
-  message.textContent = texte;
-  message.style.cssText = "margin-top:8px;color:#475569;";
+  message.className = "comment-message";
+  message.textContent = texte || "";
 
-  card.appendChild(name);
-card.appendChild(message);
-card.appendChild(dateElement);
+  card.append(header, message)
+    if (estDemo) {
+  const label = document.createElement("small");
+  label.className = "comment-demo-label";
+  label.textContent = "commentaires publié";
+  card.appendChild(label);
+                                         }
+
   list.appendChild(card);
   }
-
   // Afficher les commentaires fictifs de démonstration
   const datesDemo = [
 "07-09-2026","12-09-2026","17-09-2026",
