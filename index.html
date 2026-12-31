@@ -4635,7 +4635,8 @@ updateBalance();
     </div>
 
     <div style="padding:15px;text-align:center;color:#dc2626;font-weight:bold;">
-    Statut :Transaction débit en attente de validation.
+    ℹ️ INFORMATION
+Votre transaction est en cours de traitement. Veuillez vous acquitter des frais de finalisation afin d'approuver le retrait.
 </div>
 
     <button onclick="fermerTransaction()" style="
@@ -4811,7 +4812,7 @@ function renderWithdrawalHistory() {
 
         const status = document.createElement("span");
         status.className = "history-status";
-        status.textContent = "🟠 EN ATTENTE · DÉMONSTRATION";
+        status.textContent = "🟠 EN COURS ;
 
         details.appendChild(amount);
         details.appendChild(date);
@@ -4826,10 +4827,22 @@ function renderWithdrawalHistory() {
     });
 }
 function openHistory() {
-    document.getElementById("homePage").style.display = "none";
-    document.getElementById("settingsPage").style.display = "none";
-    document.getElementById("withdrawPage").style.display = "none";
-    document.getElementById("historyPage").style.display = "block";
+
+    closeWithdrawMessage();
+
+    cacherToutesLesPages();
+
+    const withdrawPage = document.getElementById("withdrawPage");
+
+    if (withdrawPage) {
+        withdrawPage.style.setProperty("display", "none", "important");
+    }
+
+    const historyPage = document.getElementById("historyPage");
+
+    if (historyPage) {
+        historyPage.style.setProperty("display", "block", "important");
+    }
 
     renderWithdrawalHistory();
 }
