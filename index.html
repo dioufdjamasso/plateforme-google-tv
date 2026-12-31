@@ -4831,13 +4831,23 @@ function openHistory() {
 
     closeWithdrawMessage();
 
-    cacherToutesLesPages();
+    const pages = [
+        "homePage",
+        "settingsPage",
+        "withdrawPage",
+        "historyPage",
+        "servicePage",
+        "notificationPage",
+        "commentsPage"
+    ];
 
-    const withdrawPage = document.getElementById("withdrawPage");
+    pages.forEach(id => {
+        const page = document.getElementById(id);
 
-    if (withdrawPage) {
-        withdrawPage.style.setProperty("display", "none", "important");
-    }
+        if (page) {
+            page.style.setProperty("display", "none", "important");
+        }
+    });
 
     const historyPage = document.getElementById("historyPage");
 
