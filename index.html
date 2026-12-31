@@ -4472,6 +4472,11 @@ const montantLettres = nombreEnLettres(amount);
         date: dateText + " " + timeText,
         status: "ENREGISTRÉE"
     });
+  // Enregistrer les demandes dans l'historique de démonstration
+localStorage.setItem(
+    "withdrawalRequests",
+    JSON.stringify(requests)
+);
 
     // Déduire le montant du retrait simulé
 balance = balance - amount;
