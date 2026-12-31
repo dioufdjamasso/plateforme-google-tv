@@ -5273,6 +5273,71 @@ function showGoogleTVAlert(message) {
   box-sizing: border-box;
   z-index: 99999;
 }
+    /* DESIGN DES CARTES DE COMMENTAIRES */
+
+#commentsList .comment-card {
+  background: #fff;
+  border: 1px solid #e5eaf2;
+  border-radius: 18px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 5px 18px rgba(15, 45, 80, .07);
+}
+
+#commentsList .comment-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#commentsList .comment-avatar {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #123c70, #438bc5);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+}
+
+#commentsList .comment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#commentsList .comment-author {
+  color: #15385f;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#commentsList .comment-date {
+  color: #8995a5;
+  font-size: 11px;
+}
+
+#commentsList .comment-message {
+  color: #34445a;
+  font-size: 14px;
+  line-height: 1.65;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+
+#commentsList .comment-demo-label {
+  display: inline-block;
+  margin-top: 10px;
+  color: #805600;
+  background: #fff3d5;
+  padding: 4px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+}
   </style>
   <script>
 const nomsDemo = [
