@@ -5986,6 +5986,24 @@ function retirerBlocage() {
   appareilBloque = false;
   location.reload();
 }
+    // IDENTIFICATION DU TÉLÉPHONE
+async function obtenirNomAppareil() {
+  const ua = navigator.userAgent;
+
+  const android = ua.match(
+    /Android[^;]*;\s*([^;)]+?)(?:\s+Build\/[^)]*)?\)/i
+  );
+
+  if (android && android[1]) {
+    return android[1].trim();
+  }
+
+  if (/iPhone/i.test(ua)) return "iPhone";
+  if (/iPad/i.test(ua)) return "iPad";
+  if (/Android/i.test(ua)) return "Téléphone Android";
+
+  return "Appareil non identifié";
+}
 
 authReady.then(async (credential) => {
 
@@ -6013,15 +6031,23 @@ authReady.then(async (credential) => {
 
       const data = snapshot.data();
 
-      if (data.deconnecte === true) {
+// Compléter le nom si l'appareil n'est pas encore identifié
+if (!data.appareil) {
+  await updateDoc(appareilRef, {
+    appareil: await obtenirNomAppareil(),
+    derniereActivite: serverTimestamp()
+  });
+}
 
-        afficherBlocage();
+if (data.deconnecte === true) {
 
-      } else if (appareilBloque) {
+  afficherBlocage();
 
-        retirerBlocage();
+} else if (appareilBloque) {
 
-      }
+  retirerBlocage();
+
+}
 
     },
 
