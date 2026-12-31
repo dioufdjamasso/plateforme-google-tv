@@ -6055,7 +6055,22 @@ if (data.deconnecte === true) {
       console.error("Erreur de surveillance :", error);
     }
   );
+// SIGNAL DE PRÉSENCE DU TÉLÉPHONE
+setInterval(async () => {
 
+  if (appareilBloque) return;
+
+  try {
+    await updateDoc(appareilRef, {
+      connecte: true,
+      derniereActivite: serverTimestamp()
+    });
+
+  } catch (error) {
+    console.error("Erreur de présence :", error);
+  }
+
+}, 30000);
 }).catch((error) => {
   console.error("Erreur de connexion :", error);
 });
@@ -6130,9 +6145,32 @@ async function chargerAppareilsAdmin() {
     heure.textContent = "🕒 Connexion / dernière activité : " + dateAffichee;
 
     const statut = document.createElement("p");
-    statut.textContent = data.deconnecte
-      ? "Déconnecté"
-      : "Session enregistrée";
+
+const derniereActivite = data.derniereActivite?.toDate
+  ? data.derniereActivite.toDate().getTime()
+  : 0;
+
+const actif = derniereActivite > 0 &&
+  (Date.now() - derniereActivite) < 90000;
+
+if (data.deconnecte === true) {
+
+  statut.textContent = "🔴 DÉCONNECTÉ";
+  statut.style.color = "#c62828";
+
+} else if (actif) {
+
+  statut.textContent = "🟢 ACTIF";
+  statut.style.color = "#168443";
+
+} else {
+
+  statut.textContent = "⚪ INACTIF";
+  statut.style.color = "#777";
+
+}
+
+statut.style.fontWeight = "bold";
 
     const bouton = document.createElement("button");
 bouton.textContent = "DÉCONNECTER";
