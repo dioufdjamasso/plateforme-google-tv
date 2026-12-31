@@ -3525,23 +3525,33 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
 
   <label class="field-label">Montant de Retrait :</label>
 
-  <div class="amount-area">
+<div class="amount-field-shell">
+  <input
+    type="number"
+    id="withdrawAmount"
+    min="0"
+    placeholder="Saisir le montant"
+  >
+  <span class="amount-currency">FCFA</span>
+</div>
 
-    <input
-      type="number"
-      id="withdrawAmount"
-      min="0"
-      placeholder="Montant"
-    >
+<div class="percent-buttons">
+  <button type="button" onclick="setPercent(0)">Min</button>
+  <button type="button" onclick="setPercent(25)">25%</button>
+  <button type="button" onclick="setPercent(50)">50%</button>
+  <button type="button" onclick="setPercent(100)">Max</button>
+</div>
 
-    <div class="percent-buttons">
-      <button onclick="setPercent(0)">Min</button>
-      <button onclick="setPercent(25)">25%</button>
-      <button onclick="setPercent(50)">50%</button>
-      <button onclick="setPercent(100)">Max</button>
-    </div>
+<label class="field-label motif-label">Motif des fonds :</label>
 
-  </div>
+<select id="withdrawReason" class="withdraw-reason">
+  <option value="">Sélectionner un motif</option>
+  <option value="Soutien familial">Soutien familial</option>
+  <option value="Dépenses personnelles">Dépenses personnelles</option>
+  <option value="Santé">Santé</option>
+  <option value="Éducation">Éducation</option>
+  <option value="Autre">Autre</option>
+</select>
 
   <div class="availability">
     <span>
@@ -5337,6 +5347,83 @@ function showGoogleTVAlert(message) {
   padding: 4px 9px;
   border-radius: 20px;
   font-size: 10px;
+}
+    /* CADRE DU MONTANT DE RETRAIT */
+
+#withdrawPage .amount-field-shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 85px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  background: #fff;
+  border: 1.5px solid #555;
+  border-radius: 20px;
+  gap: 12px;
+}
+
+#withdrawPage .amount-field-shell input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: none !important;
+  outline: none;
+  background: transparent !important;
+  color: #222 !important;
+  font-size: 27px;
+  font-weight: 600;
+  padding: 15px 0;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+#withdrawPage .amount-field-shell input::placeholder {
+  color: #999;
+}
+
+#withdrawPage .amount-currency {
+  color: #222;
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* MOTIF DES FONDS */
+
+#withdrawPage .motif-label {
+  display: block;
+  margin-top: 25px;
+  margin-bottom: 12px;
+}
+
+#withdrawPage .withdraw-reason {
+  display: block;
+  width: 100%;
+  min-height: 80px;
+  padding: 15px;
+  border: 1.5px solid #555;
+  border-radius: 18px;
+  background: #fff;
+  color: #222;
+  font-size: 17px;
+  box-sizing: border-box;
+  outline: none;
+}
+
+/* BOUTONS DE MONTANT */
+
+#withdrawPage .percent-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#withdrawPage .percent-buttons button {
+  flex: 1;
+  min-height: 42px;
+  border-radius: 10px;
 }
   </style>
   <script>
