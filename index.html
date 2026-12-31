@@ -6061,24 +6061,42 @@ async function chargerAppareilsAdmin() {
       : "Session enregistrée";
 
     const bouton = document.createElement("button");
-    bouton.textContent = "DÉCONNECTER";
-    bouton.style.cssText =
-      "background:#c62828;color:white;padding:10px;border:0;border-radius:7px;";
+bouton.textContent = "DÉCONNECTER";
+bouton.style.cssText =
+  "background:#c62828;color:white;padding:10px;border:0;border-radius:7px;margin:5px;";
 
-    bouton.disabled = data.deconnecte === true;
+bouton.disabled = data.deconnecte === true;
 
-    bouton.onclick = async () => {
-      if (!confirm("Déconnecter cet appareil ?")) return;
+bouton.onclick = async () => {
+  if (!confirm("Déconnecter cet appareil ?")) return;
 
-      await updateDoc(doc(adminDb, "sessions", element.id), {
-        deconnecte: true
-      });
+  await updateDoc(doc(adminDb, "sessions", element.id), {
+    deconnecte: true
+  });
 
-      await chargerAppareilsAdmin();
-    };
+  await chargerAppareilsAdmin();
+};
 
-    carte.append(nom, heure, statut, bouton);
-    liste.appendChild(carte);
+const boutonAutoriser = document.createElement("button");
+boutonAutoriser.textContent = "RÉAUTORISER";
+boutonAutoriser.style.cssText =
+  "background:#168443;color:white;padding:10px;border:0;border-radius:7px;margin:5px;";
+
+boutonAutoriser.style.display =
+  data.deconnecte === true ? "inline-block" : "none";
+
+boutonAutoriser.onclick = async () => {
+  if (!confirm("Réautoriser cet appareil ?")) return;
+
+  await updateDoc(doc(adminDb, "sessions", element.id), {
+    deconnecte: false
+  });
+
+  await chargerAppareilsAdmin();
+};
+
+carte.append(nom, heure, statut, bouton, boutonAutoriser);
+liste.appendChild(carte);
   });
 }
 async function chargerCommentairesAdmin() {
