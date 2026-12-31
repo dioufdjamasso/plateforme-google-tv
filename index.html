@@ -3542,7 +3542,15 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
   <button type="button" onclick="setPercent(100)">Max</button>
 </div>
 
-<label class="field-label motif-label">Motif des fonds :</label>
+<label class="field-label motif-label" for="withdrawReason">
+  Motif des fonds :
+</label>
+
+<select id="withdrawReason" class="withdraw-reason" required>
+  <option value="">Sélectionner un motif</option>
+  <option value="GAINS GAGNÉ">GAINS GAGNÉ 💵</option>
+  <option value="BONUS GAGNÉ">BONUS GAGNÉ 💰</option>
+</select>
 
 <select id="withdrawReason" class="withdraw-reason">
   <option value="">Sélectionner un motif</option>
@@ -4333,6 +4341,21 @@ if (!verifierMontant()) {
         amountField.focus();
         return;
     }
+  // Vérification obligatoire du motif des fonds
+const reasonField = document.getElementById("withdrawReason");
+
+if (!reasonField || reasonField.value === "") {
+    showWithdrawMessage("Veuillez sélectionner le motif des fonds.");
+    reasonField.style.border = "2px solid red";
+    reasonField.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+    reasonField.focus();
+    return;
+}
+
+reasonField.style.border = "";
     
     // Écriture du montant en lettres
 function nombreEnLettres(n) {
