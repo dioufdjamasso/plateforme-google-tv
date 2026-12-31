@@ -5936,73 +5936,89 @@ let appareilRef = null;
 let ecouteAppareil = null;
 let appareilBloque = false;
 
-async function bloquerSession() {
-  if (appareilBloque) return;
-
+function afficherBlocage() {
   appareilBloque = true;
 
-  if (ecouteAppareil) {
-    ecouteAppareil();
-    ecouteAppareil = null;
-  }
+  let ecran = document.getElementById("ecranBlocageAppareil");
 
-  await signOut(auth);
+  if (ecran) return;
 
-  document.body.innerHTML = `
-    <div style="
-      min-height:100vh;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      background:#101b35;
-      color:white;
-      text-align:center;
-      font-family:Arial;
-      padding:25px;
-    ">
-      <div>
-        <h2>🔒 SESSION DÉCONNECTÉE</h2>
-        <p>Votre accès a été désactivé par l'administrateur.</p>
-      </div>
+  ecran = document.createElement("div");
+  ecran.id = "ecranBlocageAppareil";
+
+  ecran.style.cssText = `
+    position:fixed;
+    inset:0;
+    z-index:999999;
+    background:#101b35;
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-family:Arial;
+    padding:25px;
+  `;
+
+  ecran.innerHTML = `
+    <div>
+      <h2>🔒 SESSION DÉCONNECTÉE</h2>
+      <p>Votre accès a été désactivé par l'administrateur.</p>
     </div>
   `;
+
+  document.body.appendChild(ecran);
+}
+
+function retirerBlocage() {
+  const ecran = document.getElementById("ecranBlocageAppareil");
+
+  if (ecran) {
+    ecran.remove();
+  }
+
+  appareilBloque = false;
+  location.reload();
 }
 
 authReady.then(async (credential) => {
+
   const utilisateur = credential.user;
 
   appareilRef = doc(db, "sessions", utilisateur.uid);
 
-  // Vérifier d'abord si la session est déjà bloquée
-  const sessionExistante = await getDoc(appareilRef);
-
-  if (
-    sessionExistante.exists() &&
-    sessionExistante.data().deconnecte === true
-  ) {
-    await bloquerSession();
-    return;
-  }
-
-  // Enregistrer l'appareil autorisé
-  await setDoc(appareilRef, {
-    uid: utilisateur.uid,
-    appareil: await obtenirNomAppareil(),
-    connecte: true,
-    derniereActivite: serverTimestamp()
-  }, { merge: true });
-
-  // Écouter les changements en temps réel
   ecouteAppareil = onSnapshot(
     appareilRef,
+
     async (snapshot) => {
-      if (
-        snapshot.exists() &&
-        snapshot.data().deconnecte === true
-      ) {
-        await bloquerSession();
+
+      if (!snapshot.exists()) {
+
+        await setDoc(appareilRef, {
+          uid: utilisateur.uid,
+          appareil: await obtenirNomAppareil(),
+          connecte: true,
+          deconnecte: false,
+          derniereActivite: serverTimestamp()
+        });
+
+        return;
       }
+
+      const data = snapshot.data();
+
+      if (data.deconnecte === true) {
+
+        afficherBlocage();
+
+      } else if (appareilBloque) {
+
+        retirerBlocage();
+
+      }
+
     },
+
     (error) => {
       console.error("Erreur de surveillance :", error);
     }
