@@ -3427,9 +3427,17 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
     ← Retour aux paramètres
   </button>
 
-  <h2 class="history-title">Historique des retraits</h2>
+  <h2 class="history-title">📋 Historique des retraits</h2>
 
-  <div id="historyList"></div>
+<p class="history-subtitle">
+  Retrouvez ici vos demandes enregistrées.
+</p>
+
+<div class="history-demo-note">
+  ℹ️ Historique des retraits
+</div>
+
+<div id="historyList"></div>
 
 </section>
 <section id="withdrawPage">
@@ -4735,40 +4743,88 @@ function fermerTransaction() {
 }
 
 function renderWithdrawalHistory() {
+
     const list = document.getElementById("historyList");
+
     const requests = JSON.parse(
         localStorage.getItem("withdrawalRequests") || "[]"
     );
 
     list.innerHTML = "";
 
+    if (!requests.length) {
+        list.innerHTML = `
+            <div class="history-empty">
+                <div class="history-empty-icon">📋</div>
+                <strong>Aucune demande enregistrée</strong>
+                <br>
+                Vos demandes apparaîtront ici.
+            </div>
+        `;
+        return;
+    }
+
     requests.forEach(request => {
+
         const item = document.createElement("div");
         item.className = "history-item";
 
-        item.innerHTML = `
-            <div class="history-name">
-                <strong style="color:white;font-size:16px;">
-                    ${Number(request.amount).toLocaleString("fr-FR")} XOF
-                </strong>
+        const operator = document.createElement("div");
+        operator.className = "history-logo";
 
-                <small>${request.date}</small>
+        const method = String(request.operator || "Mobile Money");
 
-                <span style="
-                    display:block;
-                    color:#f59e0b;
-                    font-weight:bold;
-                    margin-top:6px;
-                ">
-                    TRANSACTION EN ATTENTE De validation 
-                </span>
-            </div>
-        `;
+        if (method.toLowerCase().includes("mtn")) {
+            operator.classList.add("mtn");
+            operator.textContent = "MTN";
+        } else if (method.toLowerCase().includes("orange")) {
+            operator.classList.add("orange");
+            operator.textContent = "OM";
+        } else if (method.toLowerCase().includes("moov")) {
+            operator.classList.add("moov");
+            operator.textContent = "MOOV";
+        } else {
+            operator.classList.add("wave");
+            operator.textContent = "M";
+        }
+
+        const details = document.createElement("div");
+        details.className = "history-name";
+
+        const amount = document.createElement("strong");
+        amount.textContent =
+            Number(request.amount || 0).toLocaleString("fr-FR") + " XOF";
+
+        const date = document.createElement("small");
+        date.textContent =
+            "Date : " + (request.date || "Non renseignée");
+
+        const payment = document.createElement("small");
+        payment.textContent = "Mode : " + method;
+
+        const phone = document.createElement("small");
+        const phoneText = String(request.phone || "");
+
+        phone.textContent = phoneText
+            ? "Téléphone : " + phoneText.replace(/\d(?=\d{3})/g, "•")
+            : "Téléphone : Non renseigné";
+
+        const status = document.createElement("span");
+        status.className = "history-status";
+        status.textContent = "🟠 EN ATTENTE · DÉMONSTRATION";
+
+        details.appendChild(amount);
+        details.appendChild(date);
+        details.appendChild(payment);
+        details.appendChild(phone);
+        details.appendChild(status);
+
+        item.appendChild(operator);
+        item.appendChild(details);
 
         list.appendChild(item);
     });
 }
-
 function openHistory() {
     document.getElementById("homePage").style.display = "none";
     document.getElementById("settingsPage").style.display = "none";
