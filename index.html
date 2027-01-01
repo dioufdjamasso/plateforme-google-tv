@@ -1717,10 +1717,9 @@ max-width: 100% !important;
   width:100% !important;
   height:100vh !important;
   min-height:100dvh !important;
-  padding:0 !important;
-  margin:0 !important;
-  overflow:hidden !important;
+  padding:16px !important;
   box-sizing:border-box !important;
+  overflow:hidden !important;
   isolation:isolate !important;
   background:
     radial-gradient(circle at -8% 2%,white 0 13%,#d5e4ff 14%,#7eabff 15%,transparent 16%),
@@ -1734,15 +1733,14 @@ max-width: 100% !important;
   position:relative !important;
   z-index:2 !important;
   width:100% !important;
-  max-width:none !important;
-  min-height:100vh !important;
-  min-height:100dvh !important;
-  margin:0 !important;
-  padding:35px 25px !important;
+  max-width:360px !important;
+  min-height:auto !important;
+  margin:auto !important;
+  padding:28px 22px !important;
   box-sizing:border-box !important;
-  border-radius:0 !important;
-  background:transparent !important;
-  box-shadow:none !important;
+  border-radius:24px !important;
+  background:rgba(255,255,255,.96) !important;
+  box-shadow:0 12px 35px rgba(30,70,140,.16) !important;
   display:flex !important;
   flex-direction:column !important;
   justify-content:center !important;
@@ -1753,89 +1751,94 @@ max-width: 100% !important;
   display:flex;
   align-items:center;
   justify-content:center;
-  width:145px;
-  height:145px;
-  flex-shrink:0;
-  margin:0 auto 35px;
-  border-radius:40px;
-  font-size:85px;
+  width:88px;
+  height:88px;
+  margin:0 auto 20px;
+  border-radius:25px;
+  font-size:52px;
   color:#1764ee;
   background:linear-gradient(145deg,#f8fbff,#dce8ff);
-  box-shadow:10px 10px 25px #bdcce5,-10px -10px 25px white;
+  box-shadow:5px 5px 15px #bdcce5,-5px -5px 15px white;
 }
 
 #activationGate h2 {
   font-size:0 !important;
-  color:#101b40 !important;
   text-align:center !important;
-  margin:15px 0 35px !important;
+  margin:8px 0 20px !important;
 }
 
 #activationGate h2::before {
   content:"Welcome Back";
   display:block;
-  font-size:34px;
+  font-size:26px;
   font-weight:900;
-  margin-bottom:18px;
+  margin-bottom:10px;
+  color:#101b40;
 }
 
 #activationGate h2::after {
   content:"Sign in to continue";
   display:block;
-  font-size:15px;
+  font-size:12px;
   font-weight:600;
-  letter-spacing:5px;
+  letter-spacing:2px;
   color:#66738e;
 }
 
 #activationGate input {
   width:100% !important;
-  height:70px !important;
+  height:54px !important;
   box-sizing:border-box !important;
-  border:2px solid rgba(255,255,255,.9) !important;
-  border-radius:25px !important;
-  background:rgba(235,242,255,.7) !important;
+  border:1px solid #d5e1f3 !important;
+  border-radius:14px !important;
+  background:#f5f8ff !important;
   color:#142653 !important;
   text-align:center !important;
-  font-size:20px !important;
-  letter-spacing:5px !important;
-  box-shadow:inset 5px 5px 12px #c9d5eb,
-             inset -5px -5px 12px white !important;
+  font-size:18px !important;
+  letter-spacing:4px !important;
+  box-shadow:inset 2px 2px 5px #dce5f3 !important;
 }
 
 #activationGate input::placeholder {
   color:#66738e !important;
-  font-size:16px !important;
-  letter-spacing:2px !important;
+  font-size:13px !important;
+  letter-spacing:1px !important;
 }
 
 #activationGate button {
   width:100% !important;
-  min-height:72px !important;
-  margin-top:30px !important;
-  border:2px solid #9bcaff !important;
-  border-radius:35px !important;
+  min-height:54px !important;
+  margin-top:17px !important;
+  padding:10px !important;
+  border:0 !important;
+  border-radius:16px !important;
   background:linear-gradient(110deg,#269aff,#0750e8,#3428d9) !important;
   color:white !important;
-  font-size:22px !important;
+  font-size:18px !important;
   font-weight:800 !important;
-  box-shadow:0 12px 25px rgba(30,85,220,.35) !important;
+  box-shadow:0 7px 16px rgba(30,85,220,.25) !important;
 }
 
 #activationGate small {
-  margin-top:12px !important;
+  margin-top:10px !important;
   text-align:center !important;
   color:#17264a !important;
 }
 
-@media(max-height:700px) {
+@media(max-height:650px) {
   #activationGate > div {
-    padding:20px !important;
+    padding:18px !important;
   }
+
   #activationGate > div::before {
-    width:100px;
-    height:100px;
-    margin-bottom:20px;
+    width:65px;
+    height:65px;
+    font-size:40px;
+    margin-bottom:12px;
+  }
+
+  #activationGate h2 {
+    margin-bottom:12px !important;
   }
 }
   </style>
