@@ -1711,107 +1711,131 @@ max-width: 100% !important;
   </p>
 </div>
   <style>
-/* DESIGN DE L'ECRAN 606020 */
 #activationGate {
+  position:fixed !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100vh !important;
+  min-height:100dvh !important;
+  padding:0 !important;
+  margin:0 !important;
+  overflow:hidden !important;
+  box-sizing:border-box !important;
+  isolation:isolate !important;
   background:
-    radial-gradient(circle at 5% 5%, #ffffff 0 12%, transparent 13%),
-    radial-gradient(circle at 100% 85%, #c4dcff 0 15%, transparent 16%),
-    linear-gradient(145deg, #edf3ff, #dce7ff) !important;
-  padding: 25px !important;
-  box-sizing: border-box !important;
+    radial-gradient(circle at -8% 2%,white 0 13%,#d5e4ff 14%,#7eabff 15%,transparent 16%),
+    radial-gradient(circle at 108% 23%,#d8e7ff 0 7%,white 7.5%,#aacaff 8%,transparent 9%),
+    radial-gradient(circle at -5% 105%,#d9e8ff 0 10%,white 10.5%,#8bb7ff 11%,transparent 12%),
+    radial-gradient(circle at 105% 105%,#d9e8ff 0 13%,white 13.5%,#8bb7ff 14%,transparent 15%),
+    linear-gradient(145deg,#edf3ff,#dce7ff) !important;
 }
 
-/* CARTE CENTRALE */
 #activationGate > div {
-  width: 100% !important;
-  max-width: 390px !important;
-  box-sizing: border-box !important;
-  padding: 35px 25px !important;
-  border-radius: 38px !important;
-  background: linear-gradient(145deg,#f5f8ff,#e2ebff) !important;
-  color: #101b40 !important;
-  box-shadow:
-    12px 12px 30px #b9c9e5,
-    -12px -12px 30px #ffffff !important;
+  position:relative !important;
+  z-index:2 !important;
+  width:100% !important;
+  max-width:none !important;
+  min-height:100vh !important;
+  min-height:100dvh !important;
+  margin:0 !important;
+  padding:35px 25px !important;
+  box-sizing:border-box !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  display:flex !important;
+  flex-direction:column !important;
+  justify-content:center !important;
 }
 
-/* LOGO DECORATIF */
 #activationGate > div::before {
-  content: "✦";
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 125px;
-  height: 125px;
-  margin: 0 auto 25px;
-  border-radius: 38px;
-  font-size: 75px;
-  color: #1764ee;
-  background: linear-gradient(145deg,#f7faff,#dce8ff);
-  box-shadow: 8px 8px 20px #bac9e2,
-             -8px -8px 20px white;
+  content:"✦";
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:145px;
+  height:145px;
+  flex-shrink:0;
+  margin:0 auto 35px;
+  border-radius:40px;
+  font-size:85px;
+  color:#1764ee;
+  background:linear-gradient(145deg,#f8fbff,#dce8ff);
+  box-shadow:10px 10px 25px #bdcce5,-10px -10px 25px white;
 }
 
-/* TITRE */
 #activationGate h2 {
-  font-size: 0 !important;
-  color: #101b40 !important;
-  margin: 15px 0 30px !important;
+  font-size:0 !important;
+  color:#101b40 !important;
+  text-align:center !important;
+  margin:15px 0 35px !important;
 }
 
 #activationGate h2::before {
-  content: "Welcome Back";
-  display: block;
-  font-size: 31px;
-  font-weight: 900;
-  margin-bottom: 12px;
+  content:"Welcome Back";
+  display:block;
+  font-size:34px;
+  font-weight:900;
+  margin-bottom:18px;
 }
 
 #activationGate h2::after {
-  content: "Sign in to continue";
-  display: block;
-  font-size: 15px;
-  font-weight: 500;
-  letter-spacing: 4px;
-  color: #66738e;
+  content:"Sign in to continue";
+  display:block;
+  font-size:15px;
+  font-weight:600;
+  letter-spacing:5px;
+  color:#66738e;
 }
 
-/* CHAMP DU CODE */
 #activationGate input {
-  width: 100% !important;
-  height: 65px !important;
-  box-sizing: border-box !important;
-  border: 1px solid rgba(255,255,255,.9) !important;
-  border-radius: 22px !important;
-  background: #e8efff !important;
-  color: #142653 !important;
-  text-align: center !important;
-  font-size: 22px !important;
-  letter-spacing: 8px !important;
-  box-shadow: inset 5px 5px 12px #c9d5eb,
-              inset -5px -5px 12px white !important;
-  outline: none !important;
+  width:100% !important;
+  height:70px !important;
+  box-sizing:border-box !important;
+  border:2px solid rgba(255,255,255,.9) !important;
+  border-radius:25px !important;
+  background:rgba(235,242,255,.7) !important;
+  color:#142653 !important;
+  text-align:center !important;
+  font-size:20px !important;
+  letter-spacing:5px !important;
+  box-shadow:inset 5px 5px 12px #c9d5eb,
+             inset -5px -5px 12px white !important;
 }
 
-/* BOUTON */
+#activationGate input::placeholder {
+  color:#66738e !important;
+  font-size:16px !important;
+  letter-spacing:2px !important;
+}
+
 #activationGate button {
-  width: 100% !important;
-  min-height: 65px !important;
-  margin-top: 25px !important;
-  border: 1px solid #9bcaff !important;
-  border-radius: 24px !important;
-  background: linear-gradient(110deg,#269aff,#0750e8,#3428d9) !important;
-  color: white !important;
-  font-size: 20px !important;
-  font-weight: 800 !important;
-  box-shadow: 0 12px 25px rgba(30,85,220,.35) !important;
+  width:100% !important;
+  min-height:72px !important;
+  margin-top:30px !important;
+  border:2px solid #9bcaff !important;
+  border-radius:35px !important;
+  background:linear-gradient(110deg,#269aff,#0750e8,#3428d9) !important;
+  color:white !important;
+  font-size:22px !important;
+  font-weight:800 !important;
+  box-shadow:0 12px 25px rgba(30,85,220,.35) !important;
 }
 
-/* ADAPTATION TELEPHONE */
-@media(max-width:480px) {
+#activationGate small {
+  margin-top:12px !important;
+  text-align:center !important;
+  color:#17264a !important;
+}
+
+@media(max-height:700px) {
   #activationGate > div {
-    max-width: 100% !important;
-    padding: 30px 20px !important;
+    padding:20px !important;
+  }
+  #activationGate > div::before {
+    width:100px;
+    height:100px;
+    margin-bottom:20px;
   }
 }
   </style>
