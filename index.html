@@ -6230,10 +6230,10 @@ try {
 
   } catch (error) {
 
-    console.error("Erreur de connexion Gmail :", error);
+  console.error("Erreur de connexion Gmail :", error);
 
-    message.textContent =
-      "Impossible de continuer. Vérifiez votre adresse et réessayez.";
+  message.textContent =
+    "Erreur : " + error.code + " — " + error.message;
 
   }
 
