@@ -6553,6 +6553,8 @@ async function chargerAppareilsAdmin() {
 
     const nom = document.createElement("p");
     nom.textContent = "📱 Appareil : " + (data.appareil || "Non identifié");
+    const pays = document.createElement("p");
+pays.textContent = "🌍 Pays : " + (data.pays || "Pays non disponible");
 
     const heure = document.createElement("p");
 
@@ -6630,7 +6632,7 @@ boutonAutoriser.onclick = async () => {
   await chargerAppareilsAdmin();
 };
 
-carte.append(nom, heure, statut, bouton, boutonAutoriser);
+carte.append(nom, pays, heure, statut, bouton, boutonAutoriser);
 liste.appendChild(carte);
   });
 }
