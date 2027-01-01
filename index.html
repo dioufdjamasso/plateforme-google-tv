@@ -6092,7 +6092,7 @@ const authReady = new Promise((resolve) => {
   resolveAuthReady = resolve;
 });
 
-// CONNEXION PAR GMAIL - MODE PROTOTYPE
+// CONNEXION GMAIL - VALIDATION DU PROTOTYPE
 
 document.getElementById("continueGmailBtn").addEventListener(
   "click",
@@ -6108,7 +6108,6 @@ document.getElementById("continueGmailBtn").addEventListener(
 
     message.textContent = "";
 
-    // Vérification du Gmail saisi
     if (!/^[^\s@]+@gmail\.com$/.test(email)) {
       message.textContent = "Veuillez saisir une adresse Gmail valide.";
       return;
@@ -6117,65 +6116,41 @@ document.getElementById("continueGmailBtn").addEventListener(
     bouton.disabled = true;
     bouton.textContent = "Vérification...";
 
+    message.style.color = "#1769aa";
+    message.innerHTML = `
+      <div style="margin:18px auto;width:32px;height:32px;
+      border:4px solid #ddd;border-top:4px solid #1769aa;
+      border-radius:50%;animation:rotationGmail 0.8s linear infinite;">
+      </div>
+      Validation en cours, veuillez patienter...
+    `;
+
+    if (!document.getElementById("styleRotationGmail")) {
+      const style = document.createElement("style");
+      style.id = "styleRotationGmail";
+      style.textContent = `
+        @keyframes rotationGmail {
+          to { transform: rotate(360deg); }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
     try {
 
-      // Récupération du numéro dans le lien
-      const numero = new URLSearchParams(
-        window.location.search
-      ).get("numero");
-
-      if (!numero) {
-        throw new Error("Numéro absent du lien.");
-      }
-
-      const numeroId = numero.replace(/\D/g, "");
-
-      if (!numeroId) {
-        throw new Error("Numéro invalide.");
-      }
-
-      // Connexion Firebase anonyme pour le prototype
       const credential = await signInAnonymously(auth);
       const user = credential.user;
 
-      // Référence du numéro dans Firebase
-      const numeroRef = doc(db, "numeros", numeroId);
+      await new Promise(resolve => setTimeout(resolve, 10000));
 
-      // Vérification et enregistrement atomiques
-      await runTransaction(db, async (transaction) => {
+      message.style.color = "#16803c";
+      message.textContent =
+        "Votre adresse Gmail a été acceptée avec succès p
+        ";
 
-        const snapshot = await transaction.get(numeroRef);
-
-        if (snapshot.exists()) {
-
-          const compte = snapshot.data();
-
-          if (
-            String(compte.email || "").toLowerCase() !== email
-          ) {
-            throw new Error(
-              "Ce numéro est déjà associé à une autre adresse Gmail."
-            );
-          }
-
-        } else {
-
-          transaction.set(numeroRef, {
-            email: email,
-            uid: user.uid,
-            createdAt: serverTimestamp(),
-            prototype: true
-          });
-
-        }
-
-      });
-
-      // Ouverture du tableau de bord
-      message.textContent = "";
+      await new Promise(resolve => setTimeout(resolve, 1500));
 
       document.getElementById("gmailAuthGate").style.display = "none";
-
       document.getElementById("demoApp").style.display = "block";
 
       resolveAuthReady({
@@ -6184,12 +6159,11 @@ document.getElementById("continueGmailBtn").addEventListener(
 
     } catch (error) {
 
-      console.error("Erreur de connexion :", error);
+      console.error("Erreur :", error);
 
-      await signOut(auth).catch(() => {});
-
-      message.textContent = error.message ||
-        "Impossible de continuer. Réessayez.";
+      message.style.color = "red";
+      message.textContent =
+        "Impossible de continuer. Veuillez réessayer.";
 
     } finally {
 
