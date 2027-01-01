@@ -6184,8 +6184,14 @@ try {
 
   await signOut(auth);
 
-  message.textContent =
-    "Vérification du numéro impossible. Réessayez.";
+  if (erreurNumero.code === "permission-denied") {
+    message.textContent =
+      "Ce numéro ne peut pas être associé à ce compte Gmail. Il est peut-être déjà associé à un autre compte.";
+  } else {
+    message.textContent =
+      "Vérification du numéro impossible. Vérifiez votre connexion et réessayez.";
+  }
+
   return;
 }
       localStorage.removeItem(emailKey);
