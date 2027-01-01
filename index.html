@@ -1725,7 +1725,7 @@ max-width: 100% !important;
     maxlength="6"
     placeholder="Entrez votre code"
     oninput="this.value=this.value.replace(/\D/g,'').slice(0,6)"
-    style="width:90%;height:52px;text-align:center;font-size:24px;letter-spacing:8px;border:2px solid #aaa;border-radius:8px;"
+    style="width:100%;height:56px;text-align:center;font-size:25px;font-weight:700;letter-spacing:12px;border:2px solid #d5dce8;border-radius:12px;background:#f7f9fc;color:#17345c;outline:none;box-sizing:border-box;box-shadow:0 3px 10px rgba(0,0,0,.05);"
   >
     </div>
 
@@ -1754,7 +1754,7 @@ max-width: 100% !important;
       type="email"
       placeholder="Votre adresse Gmail"
       autocomplete="email"
-      style="width:100%;height:48px;padding:10px;box-sizing:border-box;border:1px solid #aaa;border-radius:8px;margin-bottom:15px;"
+      style="width:100%;height:56px;padding:0 15px;box-sizing:border-box;border:2px solid #d5dce8;border-radius:12px;background:#f7f9fc;color:#17345c;font-size:16px;outline:none;margin-bottom:18px;box-shadow:0 3px 10px rgba(0,0,0,.05);"
     >
 
     <button id="continueGmailBtn" type="button"
@@ -6144,9 +6144,8 @@ document.getElementById("continueGmailBtn").addEventListener(
       await new Promise(resolve => setTimeout(resolve, 10000));
 
       message.style.color = "#16803c";
-      message.textContent =
-        "Votre adresse Gmail a été acceptée avec succès p
-        ";
+            message.textContent =
+        "Votre adresse Gmail a été acceptée avec succès.";
 
       await new Promise(resolve => setTimeout(resolve, 1500));
 
