@@ -6157,23 +6157,36 @@ if (!numeroId) {
 }
 
 const numeroRef = doc(db, "numeros", numeroId);
-const numeroSnapshot = await getDoc(numeroRef);
 
-if (numeroSnapshot.exists()) {
-  const compte = numeroSnapshot.data();
+try {
+  const numeroSnapshot = await getDoc(numeroRef);
 
-  if (compte.uid !== credential.user.uid) {
-    await signOut(auth);
-    message.textContent =
-      "Ce numéro est déjà associé à un autre Gmail.";
-    return;
+  if (numeroSnapshot.exists()) {
+    const compte = numeroSnapshot.data();
+
+    if (compte.uid !== credential.user.uid) {
+      await signOut(auth);
+      message.textContent =
+        "Ce numéro est déjà associé à un autre Gmail.";
+      return;
+    }
+
+  } else {
+    await setDoc(numeroRef, {
+      uid: credential.user.uid,
+      email: credential.user.email,
+      createdAt: serverTimestamp()
+    });
   }
-} else {
-  await setDoc(numeroRef, {
-    uid: credential.user.uid,
-    email: credential.user.email,
-    createdAt: serverTimestamp()
-  });
+
+} catch (erreurNumero) {
+  console.error("Erreur association numéro :", erreurNumero);
+
+  await signOut(auth);
+
+  message.textContent =
+    "Vérification du numéro impossible. Réessayez.";
+  return;
 }
       localStorage.removeItem(emailKey);
 
