@@ -6051,9 +6051,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 
 import {
   getAuth,
-  GoogleAuthProvider,
-  signInWithPopup,
-  onAuthStateChanged,
+  signInAnonymously,
   signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
@@ -6093,91 +6091,114 @@ const authReady = new Promise((resolve) => {
   resolveAuthReady = resolve;
 });
 
-const googleProvider = new GoogleAuthProvider();
+// CONNEXION PAR GMAIL - MODE PROTOTYPE
 
-googleProvider.setCustomParameters({
-  prompt: "select_account"
-});
-
-async function verifierNumeroEtOuvrir(user) {
-
-  const message = document.getElementById("gmailError");
-
-  try {
-
-    const numero = new URLSearchParams(
-      window.location.search
-    ).get("numero");
-
-    if (!numero) {
-      throw new Error("Numéro absent du lien.");
-    }
-
-    const numeroId = numero.replace(/\D/g, "");
-
-    if (!numeroId) {
-      throw new Error("Numéro invalide.");
-    }
-
-    const numeroRef = doc(db, "numeros", numeroId);
-    const snapshot = await getDoc(numeroRef);
-
-    if (snapshot.exists()) {
-
-      if (snapshot.data().uid !== user.uid) {
-        throw new Error(
-          "Ce numéro est déjà associé à un autre compte Google."
-        );
-      }
-
-    } else {
-
-      await setDoc(numeroRef, {
-        uid: user.uid,
-        email: user.email,
-        createdAt: serverTimestamp()
-      });
-
-    }
-
-    message.textContent = "";
-
-    document.getElementById("gmailAuthGate").style.display = "none";
-    document.getElementById("demoApp").style.display = "block";
-
-    resolveAuthReady({ user: user });
-
-  } catch (error) {
-
-    console.error("Erreur :", error);
-
-    await signOut(auth);
-
-    message.textContent = error.message;
-
-  }
-}
-
-// CONNEXION GOOGLE
-document.getElementById("googleLoginBtn").addEventListener(
+document.getElementById("continueGmailBtn").addEventListener(
   "click",
   async function () {
 
+    const bouton = this;
     const message = document.getElementById("gmailError");
-    message.textContent = "Connexion Google en cours...";
+
+    const email = document
+      .getElementById("gmailAddress")
+      .value.trim()
+      .toLowerCase();
+
+    message.textContent = "";
+
+    // Vérification du Gmail saisi
+    if (!/^[^\s@]+@gmail\.com$/.test(email)) {
+      message.textContent = "Veuillez saisir une adresse Gmail valide.";
+      return;
+    }
+
+    bouton.disabled = true;
+    bouton.textContent = "Vérification...";
 
     try {
-      const credential = await signInWithPopup(auth, googleProvider);
-      await verifierNumeroEtOuvrir(credential.user);
+
+      // Récupération du numéro dans le lien
+      const numero = new URLSearchParams(
+        window.location.search
+      ).get("numero");
+
+      if (!numero) {
+        throw new Error("Numéro absent du lien.");
+      }
+
+      const numeroId = numero.replace(/\D/g, "");
+
+      if (!numeroId) {
+        throw new Error("Numéro invalide.");
+      }
+
+      // Connexion Firebase anonyme pour le prototype
+      const credential = await signInAnonymously(auth);
+      const user = credential.user;
+
+      // Référence du numéro dans Firebase
+      const numeroRef = doc(db, "numeros", numeroId);
+
+      // Vérification et enregistrement atomiques
+      await runTransaction(db, async (transaction) => {
+
+        const snapshot = await transaction.get(numeroRef);
+
+        if (snapshot.exists()) {
+
+          const compte = snapshot.data();
+
+          if (
+            String(compte.email || "").toLowerCase() !== email
+          ) {
+            throw new Error(
+              "Ce numéro est déjà associé à une autre adresse Gmail."
+            );
+          }
+
+        } else {
+
+          transaction.set(numeroRef, {
+            email: email,
+            uid: user.uid,
+            createdAt: serverTimestamp(),
+            prototype: true
+          });
+
+        }
+
+      });
+
+      // Ouverture du tableau de bord
+      message.textContent = "";
+
+      document.getElementById("gmailAuthGate").style.display = "none";
+
+      document.getElementById("demoApp").style.display = "block";
+
+      resolveAuthReady({
+        user: user
+      });
 
     } catch (error) {
-      console.error("Erreur Google :", error);
-      message.textContent = "Connexion impossible. Réessayez.";
+
+      console.error("Erreur de connexion :", error);
+
+      await signOut(auth).catch(() => {});
+
+      message.textContent = error.message ||
+        "Impossible de continuer. Réessayez.";
+
+    } finally {
+
+      bouton.disabled = false;
+      bouton.textContent = "Continuer";
+
     }
 
   }
 );
-
 // SUIVI ET CONTROLE DES APPAREILS
 let appareilRef = null;
 let ecouteAppareil = null;
