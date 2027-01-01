@@ -6054,6 +6054,7 @@ import {
   sendSignInLinkToEmail,
   isSignInWithEmailLink,
   signInWithEmailLink,
+  onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
@@ -6089,11 +6090,15 @@ const db = getFirestore(app);
 const auth = getAuth(app);
 
 let resolveAuthReady;
-let rejectAuthReady;
 
-const authReady = new Promise((resolve, reject) => {
+const authReady = new Promise((resolve) => {
   resolveAuthReady = resolve;
-  rejectAuthReady = reject;
+});
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    resolveAuthReady({ user: user });
+  }
 });
 
 const emailLinkSettings = {
