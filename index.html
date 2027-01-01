@@ -1740,18 +1740,26 @@ max-width: 100% !important;
 
   </div>
 </div>
-<!-- CONNEXION GOOGLE -->
+<!-- CONNEXION PAR ADRESSE GMAIL -->
 <div id="gmailAuthGate" style="display:none;position:fixed;inset:0;background:#061a33;z-index:100004;align-items:center;justify-content:center;padding:20px;">
 
   <div style="background:white;color:#222;padding:25px;border-radius:15px;width:100%;max-width:350px;text-align:center;">
 
     <h2>Bienvenue sur Google TV</h2>
 
-    <p>Connectez-vous avec votre compte Google.</p>
+    <p>Saisissez votre adresse Gmail.</p>
 
-    <button id="googleLoginBtn" type="button"
+    <input
+      id="gmailAddress"
+      type="email"
+      placeholder="Votre adresse Gmail"
+      autocomplete="email"
+      style="width:100%;height:48px;padding:10px;box-sizing:border-box;border:1px solid #aaa;border-radius:8px;margin-bottom:15px;"
+    >
+
+    <button id="continueGmailBtn" type="button"
       style="padding:14px;width:100%;background:#1769aa;color:white;border:0;border-radius:8px;font-size:16px;">
-      🌐 Continuer avec Google
+      Continuer
     </button>
 
     <p id="gmailError" style="color:red;"></p>
