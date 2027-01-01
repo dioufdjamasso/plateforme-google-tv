@@ -6438,13 +6438,15 @@ const localisation = await obtenirPaysAppareil();
       }
 
       const data = snapshot.data();
-      if (!data.pays) {
+      if (!data.pays || data.pays === "Pays indisponible") {
   const localisation = await obtenirPaysAppareil();
 
+  if (localisation.pays !== "Pays indisponible") {
   await updateDoc(appareilRef, {
     pays: localisation.pays,
     codePays: localisation.codePays
   });
+  }
       }
 
 // ACTUALISER LE NOM DE L'APPAREIL
@@ -6636,6 +6638,15 @@ carte.append(nom, pays, heure, statut, bouton, boutonAutoriser);
 liste.appendChild(carte);
   });
 }
+    // ACTUALISATION AUTOMATIQUE DE L'ADMINISTRATION
+setInterval(() => {
+  if (
+    adminAuth.currentUser &&
+    adminAuth.currentUser.uid === "L9tTbl4mH5Y9izBuzYlLTxfxBNO2"
+  ) {
+    chargerAppareilsAdmin().catch(console.error);
+  }
+}, 15000);
 async function chargerCommentairesAdmin() {
   const liste = document.getElementById("adminCommentsList");
   liste.replaceChildren();
