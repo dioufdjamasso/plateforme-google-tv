@@ -1740,7 +1740,24 @@ max-width: 100% !important;
 
   </div>
 </div>
+<!-- CONNEXION AVEC GOOGLE -->
+<div id="gmailAuthGate" style="display:none;position:fixed;inset:0;background:#061a33;z-index:100004;align-items:center;justify-content:center;padding:20px;">
 
+  <div style="background:white;color:#222;padding:25px;border-radius:15px;width:100%;max-width:350px;text-align:center;">
+
+    <h2>Bienvenue sur Google TV</h2>
+
+    <p>Connectez-vous avec votre compte Google pour accéder à votre espace.</p>
+
+    <button onclick="loginWithGoogle()"
+      style="padding:14px;width:100%;background:#1769aa;color:white;border:0;border-radius:8px;font-size:16px;">
+      🔐 Se connecter avec Google
+    </button>
+
+    <p id="gmailError" style="color:red;"></p>
+
+  </div>
+</div>
 <script>
 const introVideo = document.getElementById("introVideo");
 let publiciteLancee = false;
@@ -1804,11 +1821,16 @@ function checkDemoCode() {
   const code = document.getElementById("demoCode").value;
 
   if (code === "606020") {
+
     document.getElementById("activationGate").style.display = "none";
-    document.getElementById("demoApp").style.display = "block";
+
+    document.getElementById("gmailAuthGate").style.display = "flex";
+
   } else {
+
     document.getElementById("demoError").textContent =
       "Code incorrect. Veuillez réessayer.";
+
   }
 }
 </script>
@@ -6020,8 +6042,9 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 
 import {
   getAuth,
-  signInAnonymously,
-      signInWithEmailAndPassword,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithEmailAndPassword,
   signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
@@ -6055,7 +6078,42 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
 
-const authReady = signInAnonymously(auth);
+let resolveAuthReady;
+let rejectAuthReady;
+
+const authReady = new Promise((resolve, reject) => {
+  resolveAuthReady = resolve;
+  rejectAuthReady = reject;
+});
+
+const googleProvider = new GoogleAuthProvider();
+
+window.loginWithGoogle = async function () {
+
+  const message = document.getElementById("gmailError");
+
+  message.textContent = "Connexion Google en cours...";
+
+  try {
+
+    const credential = await signInWithPopup(auth, googleProvider);
+
+    resolveAuthReady(credential);
+
+    document.getElementById("gmailAuthGate").style.display = "none";
+
+    document.getElementById("demoApp").style.display = "block";
+
+  } catch (error) {
+
+    console.error("Erreur Google :", error);
+
+    message.textContent =
+      "Connexion impossible. Veuillez réessayer.";
+
+  }
+
+};
 
 // SUIVI ET CONTROLE DES APPAREILS
 let appareilRef = null;
