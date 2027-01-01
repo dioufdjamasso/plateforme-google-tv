@@ -6091,90 +6091,64 @@ googleProvider.setCustomParameters({
   prompt: "select_account"
 });
 
-const emailLinkSettings = {
-  url: window.location.origin + window.location.pathname
-    + (numeroURL ? "?numero=" + encodeURIComponent(numeroURL) : ""),
-  handleCodeInApp: true
-};
-
-window.sendEmailLink = async function () {
+async function verifierNumeroEtOuvrir(user) {
 
   const message = document.getElementById("gmailError");
-  const input = document.getElementById("gmailAddress");
-
-  const email = input.value.trim();
-  const emailKey = "googleTV_emailForSignIn";
-
-  message.textContent = "";
 
   try {
 
-    // SI LA PERSONNE REVIENT AVEC LE LIEN GMAIL
+    const numero = new URLSearchParams(
+      window.location.search
+    ).get("numero");
 
-    if (isSignInWithEmailLink(auth, window.location.href)) {
-
-      const savedEmail = localStorage.getItem(emailKey);
-      const emailFinal = email || savedEmail;
-
-      if (!emailFinal) {
-        message.textContent =
-          "Saisissez l'adresse Gmail qui a reçu le lien.";
-        return;
-      }
-
-      const credential = await signInWithEmailLink(
-        auth,
-        emailFinal,
-        window.location.href
-      );
-// ASSOCIATION DU NUMERO AU COMPTE GMAIL
-const numeroActuel = new URLSearchParams(
-  window.location.search
-).get("numero");
-
-if (!numeroActuel) {
-  await signOut(auth);
-  message.textContent = "Numéro absent du lien.";
-  return;
-}
-
-const numeroId = numeroActuel.replace(/\D/g, "");
-
-if (!numeroId) {
-  await signOut(auth);
-  message.textContent = "Numéro invalide.";
-  return;
-}
-
-const numeroRef = doc(db, "numeros", numeroId);
-
-try {
-  const numeroSnapshot = await getDoc(numeroRef);
-
-  if (numeroSnapshot.exists()) {
-    const compte = numeroSnapshot.data();
-
-    if (compte.uid !== credential.user.uid) {
-      await signOut(auth);
-      message.textContent =
-        "Ce numéro est déjà associé à un autre Gmail.";
-      return;
+    if (!numero) {
+      throw new Error("Numéro absent du lien.");
     }
 
-  } else {
-    await setDoc(numeroRef, {
-      uid: credential.user.uid,
-      email: credential.user.email,
-      createdAt: serverTimestamp()
-    });
+    const numeroId = numero.replace(/\D/g, "");
+
+    if (!numeroId) {
+      throw new Error("Numéro invalide.");
+    }
+
+    const numeroRef = doc(db, "numeros", numeroId);
+    const snapshot = await getDoc(numeroRef);
+
+    if (snapshot.exists()) {
+
+      if (snapshot.data().uid !== user.uid) {
+        throw new Error(
+          "Ce numéro est déjà associé à un autre compte Google."
+        );
+      }
+
+    } else {
+
+      await setDoc(numeroRef, {
+        uid: user.uid,
+        email: user.email,
+        createdAt: serverTimestamp()
+      });
+
+    }
+
+    message.textContent = "";
+
+    document.getElementById("gmailAuthGate").style.display = "none";
+    document.getElementById("demoApp").style.display = "block";
+
+    resolveAuthReady({ user: user });
+
+  } catch (error) {
+
+    console.error("Erreur :", error);
+
+    await signOut(auth);
+
+    message.textContent = error.message;
+
   }
-
-} catch (erreurNumero) {
-  console.error("Erreur association numéro :", erreurNumero);
-
-  await signOut(auth);
-
-  if (erreurNumero.code === "permission-denied") {
+}
     message.textContent =
       "Ce numéro ne peut pas être associé à ce compte Gmail. Il est peut-être déjà associé à un autre compte.";
   } else {
