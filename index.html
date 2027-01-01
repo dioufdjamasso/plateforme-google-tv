@@ -6384,6 +6384,32 @@ async function obtenirNomAppareil() {
 
   return "Appareil non identifié";
 }
+  // DÉTECTION AUTOMATIQUE DU PAYS
+async function obtenirPaysAppareil() {
+  try {
+    const reponse = await fetch(
+      "https://ipapi.co/json/",
+      { cache: "no-store" }
+    );
+
+    if (!reponse.ok) throw new Error("Détection impossible");
+
+    const infos = await reponse.json();
+
+    return {
+      pays: infos.country_name || "Pays indisponible",
+      codePays: infos.country_code || ""
+    };
+
+  } catch (erreur) {
+    console.error("Erreur de détection du pays :", erreur);
+
+    return {
+      pays: "Pays indisponible",
+      codePays: ""
+    };
+  }
+}
 
 authReady.then(async (credential) => {
 
@@ -6397,19 +6423,29 @@ authReady.then(async (credential) => {
     async (snapshot) => {
 
       if (!snapshot.exists()) {
-
+const localisation = await obtenirPaysAppareil();
         await setDoc(appareilRef, {
-          uid: utilisateur.uid,
-          appareil: await obtenirNomAppareil(),
-          connecte: true,
-          deconnecte: false,
-          derniereActivite: serverTimestamp()
-        });
+  uid: utilisateur.uid,
+  appareil: await obtenirNomAppareil(),
+  pays: localisation.pays,
+  codePays: localisation.codePays,
+  connecte: true,
+  deconnecte: false,
+  derniereActivite: serverTimestamp()
+});
 
         return;
       }
 
       const data = snapshot.data();
+      if (!data.pays) {
+  const localisation = await obtenirPaysAppareil();
+
+  await updateDoc(appareilRef, {
+    pays: localisation.pays,
+    codePays: localisation.codePays
+  });
+      }
 
 // ACTUALISER LE NOM DE L'APPAREIL
 const nouveauNom = await obtenirNomAppareil();
