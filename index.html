@@ -6085,10 +6085,10 @@ const authReady = new Promise((resolve) => {
   resolveAuthReady = resolve;
 });
 
-onAuthStateChanged(auth, (user) => {
-  if (user) {
-    resolveAuthReady({ user: user });
-  }
+const googleProvider = new GoogleAuthProvider();
+
+googleProvider.setCustomParameters({
+  prompt: "select_account"
 });
 
 const emailLinkSettings = {
@@ -6229,31 +6229,25 @@ try {
 
 };
 
-// RECONNAÎTRE LE RETOUR DEPUIS GMAIL
+// CONNEXION GOOGLE
+document.getElementById("googleLoginBtn").addEventListener(
+  "click",
+  async function () {
 
-if (isSignInWithEmailLink(auth, window.location.href)) {
+    const message = document.getElementById("gmailError");
+    message.textContent = "Connexion Google en cours...";
 
-  document.getElementById("introScreen").style.display = "none";
+    try {
+      const credential = await signInWithPopup(auth, googleProvider);
+      await verifierNumeroEtOuvrir(credential.user);
 
-  document.getElementById("googleLogoScreen").style.display = "none";
+    } catch (error) {
+      console.error("Erreur Google :", error);
+      message.textContent = "Connexion impossible. Réessayez.";
+    }
 
-  document.getElementById("activationGate").style.display = "none";
-
-  document.getElementById("gmailAuthGate").style.display = "flex";
-
-  const savedEmail = localStorage.getItem(
-    "googleTV_emailForSignIn"
-  );
-
-  if (savedEmail) {
-    document.getElementById("gmailAddress").value = savedEmail;
-    window.sendEmailLink();
-  } else {
-    document.getElementById("gmailError").textContent =
-      "Saisissez l'adresse Gmail qui a reçu le lien.";
   }
-
-}
+);
 
 // SUIVI ET CONTROLE DES APPAREILS
 let appareilRef = null;
