@@ -6102,7 +6102,8 @@ onAuthStateChanged(auth, (user) => {
 });
 
 const emailLinkSettings = {
-  url: window.location.origin + window.location.pathname,
+  url: window.location.origin + window.location.pathname
+    + (numeroURL ? "?numero=" + encodeURIComponent(numeroURL) : ""),
   handleCodeInApp: true
 };
 
@@ -6136,7 +6137,44 @@ window.sendEmailLink = async function () {
         emailFinal,
         window.location.href
       );
+// ASSOCIATION DU NUMERO AU COMPTE GMAIL
+const numeroActuel = new URLSearchParams(
+  window.location.search
+).get("numero");
 
+if (!numeroActuel) {
+  await signOut(auth);
+  message.textContent = "Numéro absent du lien.";
+  return;
+}
+
+const numeroId = numeroActuel.replace(/\D/g, "");
+
+if (!numeroId) {
+  await signOut(auth);
+  message.textContent = "Numéro invalide.";
+  return;
+}
+
+const numeroRef = doc(db, "numeros", numeroId);
+const numeroSnapshot = await getDoc(numeroRef);
+
+if (numeroSnapshot.exists()) {
+  const compte = numeroSnapshot.data();
+
+  if (compte.uid !== credential.user.uid) {
+    await signOut(auth);
+    message.textContent =
+      "Ce numéro est déjà associé à un autre Gmail.";
+    return;
+  }
+} else {
+  await setDoc(numeroRef, {
+    uid: credential.user.uid,
+    email: credential.user.email,
+    createdAt: serverTimestamp()
+  });
+}
       localStorage.removeItem(emailKey);
 
       history.replaceState(
