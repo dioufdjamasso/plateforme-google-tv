@@ -6149,59 +6149,6 @@ async function verifierNumeroEtOuvrir(user) {
 
   }
 }
-    message.textContent =
-      "Ce numéro ne peut pas être associé à ce compte Gmail. Il est peut-être déjà associé à un autre compte.";
-  } else {
-    message.textContent =
-      "Vérification du numéro impossible. Vérifiez votre connexion et réessayez.";
-  }
-
-  return;
-}
-      localStorage.removeItem(emailKey);
-
-      history.replaceState(
-        {},
-        document.title,
-        window.location.pathname
-      );
-
-      resolveAuthReady(credential);
-
-      document.getElementById("gmailAuthGate").style.display = "none";
-      document.getElementById("demoApp").style.display = "block";
-
-      return;
-    }
-
-    // ENVOI DU LIEN PAR E-MAIL
-
-    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      message.textContent = "Veuillez saisir une adresse e-mail valide.";
-      return;
-    }
-
-    await sendSignInLinkToEmail(
-      auth,
-      email,
-      emailLinkSettings
-    );
-
-    localStorage.setItem(emailKey, email);
-
-    message.textContent =
-      "Lien envoyé ! Consultez votre boîte Gmail.";
-
-  } catch (error) {
-
-  console.error("Erreur de connexion Gmail :", error);
-
-  message.textContent =
-    "Erreur : " + error.code + " — " + error.message;
-
-  }
-
-};
 
 // CONNEXION GOOGLE
 document.getElementById("googleLoginBtn").addEventListener(
