@@ -6359,6 +6359,17 @@ function retirerBlocage() {
 async function obtenirNomAppareil() {
   const ua = navigator.userAgent;
 
+  try {
+    if (navigator.userAgentData) {
+      const infos = await navigator.userAgentData
+        .getHighEntropyValues(["model"]);
+
+      if (infos.model) return infos.model;
+    }
+  } catch (e) {
+    console.log("Modèle non disponible");
+  }
+
   const android = ua.match(
     /Android[^;]*;\s*([^;)]+?)(?:\s+Build\/[^)]*)?\)/i
   );
@@ -6369,7 +6380,7 @@ async function obtenirNomAppareil() {
 
   if (/iPhone/i.test(ua)) return "iPhone";
   if (/iPad/i.test(ua)) return "iPad";
-  if (/Android/i.test(ua)) return "Téléphone Android";
+  if (/Android/i.test(ua)) return "Android (modèle masqué)";
 
   return "Appareil non identifié";
 }
@@ -6400,10 +6411,17 @@ authReady.then(async (credential) => {
 
       const data = snapshot.data();
 
-// Compléter le nom si l'appareil n'est pas encore identifié
-if (!data.appareil) {
+// ACTUALISER LE NOM DE L'APPAREIL
+const nouveauNom = await obtenirNomAppareil();
+
+if (
+  !data.appareil ||
+  data.appareil === "Téléphone Android" ||
+  data.appareil === "Téléphone K" ||
+  data.appareil === "Appareil non identifié"
+) {
   await updateDoc(appareilRef, {
-    appareil: await obtenirNomAppareil(),
+    appareil: nouveauNom,
     derniereActivite: serverTimestamp()
   });
 }
