@@ -6471,12 +6471,11 @@ async function obtenirPaysAppareil() {
 authReady.then(async (credential) => {
 
   const utilisateur = credential.user;
-  // NOTIFICATION À CHAQUE OUVERTURE DU SITE
-try {
+  try {
   const nomAppareil = await obtenirNomAppareil();
   const localisation = await obtenirPaysAppareil();
 
-  await emailjs.send(
+  const resultat = await emailjs.send(
     "service_ug54qjw",
     "template_r7dhluq",
     {
@@ -6491,11 +6490,16 @@ try {
     }
   );
 
-    console.log("Notification envoyée.");
-  alert("EmailJS : envoi accepté.");
+  alert("EmailJS : envoi accepté !");
 
 } catch (erreurEmail) {
   console.error("Erreur EmailJS :", erreurEmail);
+
+  alert(
+    "Échec EmailJS : " +
+    (erreurEmail.text || erreurEmail.message || "Erreur inconnue")
+  );
+  }
 
   alert(
     "Échec EmailJS : " +
