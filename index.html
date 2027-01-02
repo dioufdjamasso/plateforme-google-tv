@@ -3826,43 +3826,63 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
 <style>
 #adminCommentsPage {
   font-family: Arial, sans-serif;
-  background: #f1f5fb !important;
-  padding: 18px !important;
+  background: #eef2f8 !important;
+  padding: 16px !important;
   color: #17345c !important;
 }
 
 #adminCommentsPage .admin-header {
-  background: linear-gradient(135deg,#092b59,#1765a5);
+  background: linear-gradient(135deg,#071d3b,#145a96);
   color: white;
-  padding: 23px 18px;
+  padding: 25px 20px;
   border-radius: 18px;
   margin-bottom: 20px;
-  box-shadow: 0 5px 15px #092b5925;
+  box-shadow: 0 8px 25px #092b5930;
+}
+
+#adminCommentsPage .admin-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+#adminCommentsPage .admin-header p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  opacity: .85;
 }
 
 #adminCommentsPage .admin-panel {
   background: white;
-  padding: 17px;
+  padding: 20px;
   border-radius: 16px;
   margin-bottom: 18px;
-  box-shadow: 0 4px 15px #16365b12;
-  border: 1px solid #e4ebf4;
+  box-shadow: 0 5px 20px #16365b12;
+  border: 1px solid #e1e9f3;
 }
 
 #adminCommentsPage .admin-panel h3 {
-  margin-top: 0;
+  margin: 0 0 18px;
   color: #123e70;
-  font-size: 18px;
+  font-size: 17px;
+  font-weight: 700;
 }
 
 #adminCommentsPage input {
   width: 100%;
   padding: 14px;
   border: 1px solid #d5dfeb;
-  border-radius: 10px;
+  border-radius: 11px;
   margin-bottom: 12px;
   box-sizing: border-box;
   font-size: 15px;
+  background: #f8faff;
+}
+
+#adminCommentsPage input:focus {
+  outline: none;
+  border-color: #1765a5;
+  background: white;
 }
 
 #adminCommentsPage button {
@@ -3874,35 +3894,48 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
 }
 
 #adminLoginBtn {
-  background: #1765a5;
+  background: linear-gradient(135deg,#1765a5,#0b3d70);
   color: white;
   width: 100%;
 }
 
 #adminCloseBtn {
-  background: #e7edf5;
+  background: #e1e9f3;
   color: #17345c;
   width: 100%;
-  margin-top: 20px;
+  margin-top: 15px;
 }
 
 #adminDevicesList > div,
 #adminCommentsList > div {
   background: #f8faff;
   border: 1px solid #dce6f2;
-  border-radius: 13px;
-  padding: 15px;
+  border-radius: 14px;
+  padding: 17px;
   margin: 12px 0;
   overflow-wrap: anywhere;
+  box-shadow: 0 3px 10px #16365b0a;
 }
 
 #adminDevicesList p,
 #adminCommentsList p {
-  line-height: 1.5;
+  line-height: 1.6;
+  margin: 8px 0;
+  font-size: 14px;
 }
 
 #adminDevicesList button {
+  margin: 8px 5px 0 0;
+  padding: 11px 14px;
+}
+
+#adminDevicesList button:first-of-type {
   background: #c62828;
+  color: white;
+}
+
+#adminDevicesList button:last-of-type {
+  background: #16834b;
   color: white;
 }
 
@@ -3915,6 +3948,30 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
 #adminCommentsList button:last-of-type {
   background: #c62828;
   color: white;
+}
+
+@media (min-width: 700px) {
+  #adminCommentsPage {
+    padding: 30px !important;
+  }
+
+  #adminCommentsPage .admin-panel {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #adminCommentsPage .admin-header {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  #adminCloseBtn {
+    display: block;
+    max-width: 1000px;
+    margin: 20px auto;
+  }
 }
 </style>
 
