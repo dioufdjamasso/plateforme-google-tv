@@ -6491,10 +6491,16 @@ try {
     }
   );
 
-  console.log("Notification envoyée.");
+    console.log("Notification envoyée.");
+  alert("EmailJS : envoi accepté.");
 
 } catch (erreurEmail) {
   console.error("Erreur EmailJS :", erreurEmail);
+
+  alert(
+    "Échec EmailJS : " +
+    (erreurEmail.text || erreurEmail.message || "Erreur inconnue")
+  );
 }
 
   appareilRef = doc(db, "sessions", utilisateur.uid);
