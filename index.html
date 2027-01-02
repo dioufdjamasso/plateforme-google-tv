@@ -6480,18 +6480,44 @@ authReady.then(async (credential) => {
     async (snapshot) => {
 
       if (!snapshot.exists()) {
-const localisation = await obtenirPaysAppareil();
-        await setDoc(appareilRef, {
-  uid: utilisateur.uid,
-  appareil: await obtenirNomAppareil(),
-  pays: localisation.pays,
-  codePays: localisation.codePays,
-  connecte: true,
-  deconnecte: false,
-  derniereActivite: serverTimestamp()
-});
 
-        return;
+  const localisation = await obtenirPaysAppareil();
+  const nomAppareil = await obtenirNomAppareil();
+
+  await setDoc(appareilRef, {
+    uid: utilisateur.uid,
+    appareil: nomAppareil,
+    pays: localisation.pays,
+    codePays: localisation.codePays,
+    connecte: true,
+    deconnecte: false,
+    derniereActivite: serverTimestamp()
+  });
+
+  // NOTIFICATION EMAILJS - NOUVELLE SESSION
+  try {
+    await emailjs.send(
+      "service_ug54qjw",
+      "template_r7dhluq",
+      {
+        name: nomAppareil,
+        time: new Date().toLocaleString("fr-FR"),
+        appareil: nomAppareil,
+        pays: localisation.pays,
+        date: new Date().toLocaleString("fr-FR")
+      },
+      {
+        publicKey: "Upslw62iaYWX2gPKx"
+      }
+    );
+
+    console.log("Notification de connexion envoyée.");
+
+  } catch (erreurEmail) {
+    console.error("Erreur EmailJS :", erreurEmail);
+  }
+
+  return;
       }
 
       const data = snapshot.data();
