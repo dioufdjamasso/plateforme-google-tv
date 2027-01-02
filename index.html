@@ -6501,12 +6501,6 @@ authReady.then(async (credential) => {
   );
   }
 
-  alert(
-    "Échec EmailJS : " +
-    (erreurEmail.text || erreurEmail.message || "Erreur inconnue")
-  );
-}
-
   appareilRef = doc(db, "sessions", utilisateur.uid);
 
   ecouteAppareil = onSnapshot(
