@@ -4013,15 +4013,13 @@ style="width:100%;padding:15px;margin:15px 0;background:#075bf5;color:white;bord
     <div id="adminMessage" style="margin-top:15px;"></div>
   </div>
 
-  <div class="admin-panel">
-    <h3>📱 Appareils connectés</h3>
+  <div class="admin-panel" id="adminDevicesPanel" style="display:none;">
     <div id="adminDevicesList">
       Chargement des appareils…
     </div>
   </div>
 
-  <div class="admin-panel">
-    <h3>💬 Commentaires en attente</h3>
+  <div class="admin-panel" id="adminCommentsPanel" style="display:none;">
     <div id="adminCommentsList"></div>
   </div>
 
@@ -6609,7 +6607,11 @@ adminLoginBtn.addEventListener("click", async () => {
     }
 
     message.textContent = "Connexion réussie.";
-    await chargerCommentairesAdmin();
+
+document.getElementById("adminDevicesPanel").style.display = "block";
+document.getElementById("adminCommentsPanel").style.display = "block";
+
+await chargerCommentairesAdmin();
 await chargerAppareilsAdmin();
 
   } catch (error) {
